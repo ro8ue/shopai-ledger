@@ -2,7 +2,7 @@
   "site": {
     "name": "Stillprice",
     "base_url": "https://stillprice.com",
-    "updated": "2026-11-19",
+    "updated": "2026-11-23",
     "contact": "alinkewu@gmail.com",
     "sizes": [
       {
@@ -105,14 +105,14 @@
       "site_url": "https://www.gorgias.com/",
       "shopify_url": "https://apps.shopify.com/helpdesk",
       "unconfirmed": [],
-      "notes": "Our estimates use Gorgias's monthly plan cards with AI Agent added (Starter $40, Basic $90, Pro $550, Advanced $1,430) and $1.50 per interaction past the included allowance. On annual billing, the same cards are Basic $77, Pro $471 and Advanced $1,227. Check your quote on gorgias.com. The plan card tooltip still says $1.50 per automated interaction past the limit. The comparison table lists $1.00, $0.90, $0.90 and $0.85 on Starter, Basic, Pro and Advanced. We use the card's overage rate.",
+      "notes": "Our estimates use Gorgias's monthly plan cards with AI Agent added (Starter $40, Basic $90, Pro $550, Advanced $1,430) and $1.50 per interaction past the included allowance. On annual billing, the same cards are Basic $77, Pro $471 and Advanced $1,227. Check your quote on gorgias.com. Since the 19 Nov page redesign the plan cards no longer show the $1.50 tooltip, but the page's own product data still says overage above the included allowance is billed at $1.50 per interaction. The comparison table lists $1.00, $0.90, $0.90 and $0.85 on Starter, Basic, Pro and Advanced. We use the card's overage rate.",
       "sources": [
         [
           "Gorgias pricing page",
           "https://www.gorgias.com/pricing"
         ]
       ],
-      "checked": "2026-11-19",
+      "checked": "2026-11-23",
       "affiliate_url": "https://partner.gorgias.com/7bk6ikez45x3",
       "ai_short": "$1.50 per automated interaction past the plan's included AI Agent block. The block is priced at $1.00 each on monthly contracts ($0.90 annual). Each interaction also counts as a ticket."
     },
@@ -121,65 +121,94 @@
       "name": "Tidio (Lyro AI Agent)",
       "type": "Live chat + AI agent",
       "model": "tidio",
-      "summary": "Live chat and helpdesk with Lyro, an AI agent sold as its own plan. Human and AI conversations are billed separately.",
-      "ai_billing": "Per Lyro conversation: any conversation with at least one Lyro reply counts once, whether or not it's resolved. Lyro plan: $39/mo for up to 200 Lyro conversations. Every account gets 50 Lyro conversations once.",
+      "summary": "Live chat and helpdesk with Lyro, an AI agent. Since November 2026, Lyro and your team share one monthly conversation quota.",
+      "ai_billing": "Per conversation: any conversation with at least one reply from Lyro or your team uses one unit of a shared monthly quota, resolved or not. With Lyro AI plans run from $39/mo for 50 conversations to $700/mo for 1,000 on monthly billing. Above 1,000, Plus is a quote.",
       "plans": [
         {
           "name": "Free",
           "monthly": 0,
           "annual": null,
-          "includes": "Live chat with 50 users, Flows for up to 100 visitors/mo"
+          "includes": "50 human conversations/mo, 100 Flows visitors/mo, plus a one time 50 Lyro conversations"
         },
         {
-          "name": "Customer Service (Starter)",
+          "name": "Starter (Human only)",
           "monthly": 29,
           "annual": 24.17,
-          "includes": "100 billable (human-replied) conversations"
+          "includes": "100 human conversations/mo, no Lyro ($290/yr billed annually)"
         },
         {
-          "name": "Customer Service (Growth)",
-          "monthly": 59,
-          "annual": 49.17,
-          "includes": "From 250 billable conversations (higher tiers priced on Tidio's site)"
+          "name": "Growth (Human only)",
+          "monthly": 49,
+          "annual": null,
+          "includes": "200 to 1,000 human conversations/mo for $49 to $199, no Lyro"
         },
         {
-          "name": "Lyro AI Agent",
+          "name": "Starter AI (With Lyro)",
           "monthly": 39,
           "annual": 32.5,
-          "includes": "Up to 200 Lyro conversations; larger tiers: check site"
+          "includes": "50 AI + human conversations/mo ($390/yr billed annually)"
         },
         {
-          "name": "Flows",
-          "monthly": 29,
-          "annual": 24.17,
-          "includes": "Automation flows for up to 40k visitors"
+          "name": "Growth AI (With Lyro)",
+          "monthly": 75,
+          "annual": 62.5,
+          "includes": "100 AI + human conversations/mo ($750/yr billed annually). Larger quotas monthly: 200 for $140, 300 for $210, 500 for $350, 750 for $525, 1,000 for $700"
         },
         {
           "name": "Plus",
           "monthly": 300,
           "annual": null,
-          "includes": "From $300/mo plus separate AI and human conversation charges; larger quotas custom"
+          "includes": "From $300/mo plus monthly usage, for more than 1,000 conversations; usage rates not public"
         }
       ],
       "params": {
-        "cs_starter": [
-          29,
-          100
+        "shared": [
+          [
+            50,
+            39,
+            "Starter AI"
+          ],
+          [
+            100,
+            75,
+            "Growth AI"
+          ],
+          [
+            200,
+            140,
+            "Growth AI"
+          ],
+          [
+            300,
+            210,
+            "Growth AI"
+          ],
+          [
+            500,
+            350,
+            "Growth AI"
+          ],
+          [
+            750,
+            525,
+            "Growth AI"
+          ],
+          [
+            1000,
+            700,
+            "Growth AI"
+          ]
         ],
-        "lyro": [
-          39,
-          200
-        ]
+        "plus_from": 300
       },
       "free_alt": "Shopify Inbox's free AI agent overlaps with Lyro for pre-sales and FAQ chat.",
       "pricing_url": "https://www.tidio.com/pricing/",
       "site_url": "https://www.tidio.com/",
       "shopify_url": "https://apps.shopify.com/tidio-chat",
       "unconfirmed": [
-        "Lyro tiers above 200 conversations/mo",
-        "Customer Service tiers above 250 conversations/mo"
+        "Plus usage rates above 1,000 conversations/mo"
       ],
-      "notes": "The annual prices ($24.17, $49.17, $32.50) are monthly equivalents of yearly billing. The monthly prices are from Tidio's Shopify App Store listing. On 8 Nov 2026 Tidio's own pricing page listed Lyro as starting at $32.50/mo from 50 Lyro conversations, while the Shopify listing still said Lyro is $39/mo for up to 200 conversations. We still use the Shopify monthly figures for the estimate. Plus is listed from $300/mo plus separate usage.",
+      "notes": "Tidio changed its pricing between our 19 and 23 Nov 2026 checks. Lyro is no longer a separate plan: With Lyro AI plans give Lyro and your team one shared monthly conversation quota (50, 100, 200, 300, 500, 750 or 1,000). Monthly prices are $39, $75, $140, $210, $350, $525 and $700, from the price table on Tidio's pricing page, and the Shopify App Store listing matches ($39 Starter AI, Growth AI $75 to $700). Annual billing is 2 months free ($390/yr for 50, $750/yr for 100). Human only plans cost less for the same quota ($29 for 100, $49 to $199 for 200 to 1,000). With automatic upgrades turned on, Tidio moves you to the next tier at 95% of your limit. Our estimates use monthly With Lyro AI prices.",
       "sources": [
         [
           "Tidio pricing page",
@@ -190,9 +219,9 @@
           "https://apps.shopify.com/tidio-chat"
         ]
       ],
-      "checked": "2026-11-16",
+      "checked": "2026-11-23",
       "affiliate_url": null,
-      "ai_short": "Per Lyro conversation ($39 for 200), human chats billed separately"
+      "ai_short": "Shared AI + human quota ($140 for 200, $700 for 1,000)"
     },
     {
       "slug": "intercom-fin",
@@ -247,7 +276,7 @@
           "https://apps.shopify.com/intercom"
         ]
       ],
-      "checked": "2026-11-16",
+      "checked": "2026-11-23",
       "affiliate_url": null,
       "ai_short": "$0.99 per Fin outcome, plus per-seat fee"
     },
@@ -302,7 +331,7 @@
           "https://www.zendesk.com/pricing/"
         ]
       ],
-      "checked": "2026-11-16",
+      "checked": "2026-11-23",
       "affiliate_url": null,
       "ai_short": "$2.00 per automated resolution PAYG ($1.50 committed), plus seats"
     },
@@ -365,7 +394,7 @@
           "https://blog.hubspot.com/service/hubspot-service-hub-pricing"
         ]
       ],
-      "checked": "2026-11-15",
+      "checked": "2026-11-23",
       "affiliate_url": null,
       "ai_short": "$0.50 per resolution via credits; Professional seats required"
     },
@@ -397,7 +426,7 @@
           "https://apps.shopify.com/inbox"
         ]
       ],
-      "checked": "2026-11-16",
+      "checked": "2026-11-23",
       "affiliate_url": null,
       "ai_short": "Free"
     },
@@ -453,7 +482,7 @@
           "https://www.richpanel.com/pricing"
         ]
       ],
-      "checked": "2026-11-15",
+      "checked": "2026-11-23",
       "affiliate_url": null,
       "ai_short": "$0.20 per AI-handled conversation, $200/mo minimum in the official calculator, plus seats"
     },
@@ -515,7 +544,7 @@
           "https://www.reamaze.com/pricing"
         ]
       ],
-      "checked": "2026-11-16",
+      "checked": "2026-11-23",
       "affiliate_url": null,
       "ai_short": "$0.85 per resolution after small per-user allowance, plus seats"
     },
@@ -565,7 +594,7 @@
           "https://www.freshworks.com/freshdesk/pricing/"
         ]
       ],
-      "checked": "2026-11-16",
+      "checked": "2026-11-23",
       "affiliate_url": null,
       "ai_short": "$49 per 100 AI sessions, plus seats"
     },
@@ -652,7 +681,7 @@
           "https://apps.shopify.com/zipchat"
         ]
       ],
-      "checked": "2026-11-16",
+      "checked": "2026-11-23",
       "affiliate_url": null,
       "ai_short": "Per AI reply (plan allowances; $49 per 250 extra)"
     },
@@ -696,7 +725,7 @@
           "https://www.siena.cx/pricing"
         ]
       ],
-      "checked": "2026-11-16",
+      "checked": "2026-11-23",
       "affiliate_url": null,
       "ai_short": "$0.90 per automated ticket + $750/mo platform fee"
     },
@@ -768,7 +797,7 @@
           "https://apps.shopify.com/chatty"
         ]
       ],
-      "checked": "2026-11-19",
+      "checked": "2026-11-23",
       "affiliate_url": null,
       "ai_short": "$0.075 per AI reply over the plan, up to a monthly cap you set"
     },
@@ -839,7 +868,7 @@
           "https://apps.shopify.com/helpcenter"
         ]
       ],
-      "checked": "2026-11-16",
+      "checked": "2026-11-23",
       "affiliate_url": null,
       "ai_short": "No AI agent fee; priced per ticket (AI FAQs)"
     },
@@ -855,7 +884,7 @@
           "name": "Free",
           "monthly": 0,
           "annual": null,
-          "includes": "150 AI replies/mo, then AI pauses, no card"
+          "includes": "Closed to new workspaces since 17 Nov 2026. Workspaces on Free before that keep 150 AI replies/mo"
         },
         {
           "name": "Starter",
@@ -919,19 +948,42 @@
       "site_url": "https://aide.app/",
       "shopify_url": null,
       "unconfirmed": [],
-      "notes": "Listing requested by Aide's founder. We checked every number on aide.app/pricing ourselves. Our estimate assumes at least one AI reply per conversation. Paid plan overages and caps were rechecked on 7 November 2026.",
+      "notes": "Listing requested by Aide's founder. We checked every number on aide.app/pricing ourselves. Our estimate assumes at least one AI reply per conversation. Since 17 Nov 2026 Aide has no free plan for new workspaces; every paid plan starts with a 7 day free trial (250, 1,000 or 3,750 AI replies). Paid plan prices, overages and caps were rechecked on 23 November 2026.",
       "sources": [
         [
           "Aide pricing page",
           "https://aide.app/pricing"
         ]
       ],
-      "checked": "2026-11-16",
+      "checked": "2026-11-23",
       "affiliate_url": null,
       "ai_short": "Per AI reply (allowances, then paid extras up to a cap)"
     }
   ],
   "changelog": [
+    {
+      "date": "2026-11-23",
+      "title": "Tidio changed prices: one shared quota for Lyro and your team",
+      "items": [
+        "Tidio's official pricing page no longer sells Lyro as a separate plan. With Lyro AI plans now give Lyro and your team one shared monthly conversation quota. Monthly prices: 50 conversations $39 (Starter AI), then Growth AI at 100 for $75, 200 for $140, 300 for $210, 500 for $350, 750 for $525 and 1,000 for $700. Annual billing is 2 months free ($390/yr for 50, $750/yr for 100). Above 1,000 conversations Tidio sells Plus, from $300/mo plus usage, with usage rates not public. Human only plans are $29 for 100 conversations and $49 to $199 for 200 to 1,000.",
+        "We previously listed Lyro at $39/mo for up to 200 Lyro conversations plus Customer Service Starter at $29 for 100 human conversations. New sample-store estimates (monthly): small store $140 (was $68), medium store $700 (was not public), large store still not public. Source: https://www.tidio.com/pricing/ and https://apps.shopify.com/tidio-chat, 23 Nov 2026."
+      ]
+    },
+    {
+      "date": "2026-11-23",
+      "title": "Aide closed its free plan to new workspaces",
+      "items": [
+        "Aide's official pricing page says the Free plan closed to new workspaces on 17 Nov 2026. Workspaces already on Free keep 150 AI replies a month. Paid plans are unchanged: Starter $39 with 1,000 AI replies, Pro $149 with 4,000 and Scale $499 with 15,000, each with a 7 day free trial. Our sample-store estimates did not use the free plan, so they are unchanged ($39, $39, $149). Source: https://aide.app/pricing, 23 Nov 2026."
+      ]
+    },
+    {
+      "date": "2026-11-23",
+      "title": "Weekly re-check: Tidio and Aide changed, everything else held",
+      "items": [
+        "We re-read the official pricing pages and Shopify App Store listings for the support and search apps we track. Apart from Tidio and Aide (separate entries), no plan prices or usage rates changed since the 16 Nov check. Gorgias, Richpanel (read in a browser: Pro $89 per agent, $0.20 per AI conversation), HubSpot (Professional $100 per seat, Customer Agent $0.50 per resolution), Intercom, Zendesk, Re:amaze, Freshdesk, Zipchat, Siena, Chatty, Helpcenter, Shopify Inbox, Searchanise, Rebuy, Boost, Fast Simon, Doofinder, Algolia, Wiser, LimeSpot, Shopify Search & Discovery, Athos and Nosto matched what we show.",
+        "Gorgias redesigned its pricing page on 19 Nov. Plan prices and included allowances are the same. The visible plan cards no longer show the $1.50 overage tooltip, while the page's product data still lists $1.50 per interaction past the allowance and the comparison table lists $1.00, $0.90, $0.90 and $0.85 per automated interaction. We keep $1.50 for usage past the allowance until Gorgias shows a different overage rate."
+      ]
+    },
     {
       "date": "2026-11-19",
       "title": "Chatty changed its overage meter from conversations to AI replies",

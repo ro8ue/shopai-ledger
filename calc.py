@@ -21,15 +21,16 @@ def gorgias(p, conv, seats, ai):
     return o
 
 def tidio(p, conv, seats, ai):
-    human = conv - ai; lyro_price, lyro_cap = p["lyro"]; cs_price, cs_cap = p["cs_starter"]
-    if conv <= lyro_cap and human <= cs_cap:
-        return dict(total=lyro_price + cs_price, plan="Lyro AI Agent + Customer Service Starter",
-            math=[f"Lyro conversations: all {conv:,} chats get a Lyro reply → Lyro plan {m(lyro_price)} (up to {lyro_cap})",
-                  f"Human-replied conversations: {human:,} → Customer Service Starter {m(cs_price)} (up to {cs_cap})",
-                  f"Total {m(lyro_price)} + {m(cs_price)} = {m(lyro_price+cs_price)}/mo"])
-    return dict(total=None, plan="Higher Lyro / Customer Service tiers",
-        math=[f"Needs about {conv:,} Lyro conversations and {human:,} human conversations a month.",
-              f"Tidio's public prices we could confirm stop at {lyro_cap} Lyro conversations ({m(lyro_price)}) and 250 human conversations (from $59). Not public, check site."])
+    for cap, price, name in p["shared"]:
+        if conv <= cap:
+            return dict(total=price, plan=f"{name} ({cap:,} conversations)",
+                math=[f"Lyro and your team share one quota: all {conv:,} conversations count, AI and human together",
+                      f"Smallest quota that fits: {cap:,} conversations on {name} → {m(price)}/mo (monthly billing; annual billing is 2 months free)",
+                      f"Total {m(price)}/mo"])
+    top = p["shared"][-1]
+    return dict(total=None, plan="Plus (quote)",
+        math=[f"Needs about {conv:,} conversations a month, AI and human together.",
+              f"Tidio's public quotas stop at {top[0]:,} conversations ({m(top[1])}/mo). Above that, Plus is from {m(p['plus_from'])}/mo plus usage, and the usage rates are not public. Not public, check site."])
 
 def intercom(p, conv, seats, ai):
     s = seats * p["seat"]; f = ai * p["fin"]

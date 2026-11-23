@@ -70,7 +70,7 @@ VERDICTS = {
  "gorgias-alternatives.html": dict(app="Gorgias alternatives", aff=False,
   suits="If you need a real helpdesk, Richpanel is $378 a month for our medium store. HubSpot, Re:amaze and Intercom Fin land between $420 and $573. All four are below Gorgias at $1,015. If you only need chat with AI, Zipchat is $300 at the same volume, far less than Gorgias. Chatty's sample-store bill is not public: extra usage is $0.075 per AI reply, up to a cap you set.",
   over="Anyone paying for a full helpdesk when Shopify Inbox would do. Inbox is free and now has an AI agent. On our numbers Siena AI is the priciest at medium ($1,200); Zendesk is about $1,118 medium and $4,295 for a large one.",
-  gotchas=["Seat based tools (Intercom, Zendesk, HubSpot, Re:amaze, Freshdesk, Richpanel) get expensive fast as your team grows.","Chat only tools (Zipchat, Chatty, Shopify Inbox) do not handle email tickets, so they are not a like for like swap.","Tidio's prices above the small store tier are not public, so we cannot rank it there."],
+  gotchas=["Seat based tools (Intercom, Zendesk, HubSpot, Re:amaze, Freshdesk, Richpanel) get expensive fast as your team grows.","Chat only tools (Zipchat, Chatty, Shopify Inbox) do not handle email tickets, so they are not a like for like swap.","Tidio's public prices stop at 1,000 conversations a month (Plus above that is a quote), so we cannot rank it for large stores."],
   bottom="Price the job you actually have. Most small stores are buying more helpdesk than they use."),
  "searchanise-pricing.html": dict(app="Searchanise", aff=True,
   suits="Most small and medium catalogs. You pay by product count only, and searches are unlimited, so a traffic spike or Black Friday does not raise the bill. On our numbers that is $19 for a small store, $39 for a medium store and $139 for a large one.",
@@ -466,6 +466,8 @@ page("principles.html", "Our Principles: How Stillprice Shows the Real Cost of S
 
 # ---- price moves (real changes and vendor replies, from the changelog in data/apps.json)
 MOVES = [
+ dict(date="2026-11-23", app="Tidio", kind="Price change", src=("Tidio pricing page", "https://www.tidio.com/pricing/"), cl="2026-11-23", title="Tidio changed", items=None),
+ dict(date="2026-11-23", app="Aide", kind="Plan change", src=("Aide pricing page", "https://aide.app/pricing"), cl="2026-11-23", title="Aide closed", items=None),
  dict(date="2026-11-19", app="Chatty", kind="Price change", src=("Chatty on Shopify App Store", "https://apps.shopify.com/chatty"), cl="2026-11-19", title="Chatty changed", items=None),
  dict(date="2026-11-15", app="Richpanel", kind="Price change", src=("Richpanel pricing page", "https://www.richpanel.com/pricing"), cl="2026-11-15", title="Weekly re-check: Richpanel", items=None),
  dict(date="2026-11-15", app="HubSpot Service Hub", kind="Price change", src=("HubSpot pricing page (monthly)", "https://www.hubspot.com/pricing/?term=monthly"), cl="2026-11-15", title="Weekly re-check: HubSpot", items=None),
