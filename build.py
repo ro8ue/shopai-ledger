@@ -31,7 +31,7 @@ def cell(o, mx, txt):
 CSS = (R / "design.css").read_text()  # edit design.css, not style.css (style.css is generated)
 HERO_END = "<!--/hero-->"
 
-NAV = [(SUPPORT, "Support apps"), (SLAND, "Search & recommendations"), ("essays.html", "Essays"), ("/stack-audit", "Stack Audit")]
+NAV = [(SUPPORT, "Support apps"), (SLAND, "Search & recommendations"), ("shopify-ai-email-sms-apps.html", "Email & SMS"), ("essays.html", "Essays"), ("/stack-audit", "Stack Audit")]
 def ld(*objs): return "".join('<script type="application/ld+json">' + json.dumps(o) + "</script>" for o in objs)
 def curl(fn):  # clean absolute URL for a generated page file name
     return S["base_url"] + "/" + ("" if fn == "index.html" else fn[:-5] if fn.endswith(".html") else fn)
@@ -183,7 +183,7 @@ SALTS = ["searchanise", "klevu", "boost-ai-search"]
 def sshort(a): return {"shopify-search-discovery": "Shopify Search & Discovery", "searchanise": "Searchanise", "boost-ai-search": "Boost", "fast-simon": "Fast Simon", "wiser": "Wiser", "limespot": "LimeSpot", "rebuy": "Rebuy", "klevu": "Klevu", "nosto": "Nosto"}.get(a["slug"], a["name"])
 scomp_links = "".join(f"<li><a href='{cslug(x,y)}'>{e(sshort(SBY[x]))} vs {e(sshort(SBY[y]))} pricing</a></li>" for x, y in SCOMPS) + "".join(f"<li><a href='{x}-alternatives.html'>{e(sshort(SBY[x]))} alternatives by real cost</a></li>" for x in SALTS)
 cats_html = (f"<div class='grid cats'><a class=card href='{SUPPORT}'><span class=idx>01 · Category</span><span class=go>→</span><b>AI customer support apps</b><p class=muted>{len(A)} helpdesks and AI agents (Gorgias, Tidio, Intercom Fin, Zendesk…) priced by conversations and AI resolutions.</p></a>"
-             f"<a class=card href='{SLAND}'><span class=idx>02 · Category</span><span class=go>→</span><b>AI search & recommendation apps</b><p class=muted>{len(SA)} search, filter and recommendation apps (Searchanise, Boost, Doofinder, Rebuy, LimeSpot…) priced by products, orders, revenue or searches.</p></a></div>")
+             f"<a class=card href='{SLAND}'><span class=idx>02 · Category</span><span class=go>→</span><b>AI search & recommendation apps</b><p class=muted>{len(SA)} search, filter and recommendation apps (Searchanise, Boost, Doofinder, Rebuy, LimeSpot…) priced by products, orders, revenue or searches.</p></a><a class=card href='shopify-ai-email-sms-apps.html'><span class=idx>03 · Category</span><span class=go>→</span><b>AI email & SMS apps</b><p class=muted>3 email and SMS apps (Klaviyo, Omnisend, Postscript) priced by contacts, profiles and texts sent.</p></a></div>")
 
 # ---- essays (data/essays.json); the homepage features the newest published one
 ESS = json.load(open(R / "data/essays.json")); ES = sorted(ESS["essays"], key=lambda x: x["iso"], reverse=True); FE = ES[0]
@@ -202,7 +202,7 @@ page("index.html", "Stillprice: What Shopify AI Apps Really Cost (Support, Searc
  f"Real monthly cost of {len(A)} AI support apps (Gorgias, Tidio Lyro, Intercom Fin, Zendesk…) and {len(SA)} AI search & recommendation apps (Searchanise, Boost, Doofinder, Rebuy, LimeSpot…) for Shopify at three store sizes, with the math and dated sources.",
  f"<section class='hero home'><div class=wrap><div><p class=eyebrow>( Shopify AI app pricing · checked {S['updated']} )</p><h1>What Shopify AI apps <em>really cost</em></h1><p class=lead>AI apps bill per resolution, per conversation, per search, per order or by your revenue, so the sticker price rarely matches the invoice. We read every official pricing page by hand and show the estimated monthly bill at three store sizes, with the math.</p>"
  f"<p style='margin:0'><a class='btn light' href='{SUPPORT}'>Compare support apps <span class=arr>→</span></a><a class='btn ghost' href='{SLAND}'>Search & recommendation apps</a></p><p class=hero-sub><a href='https://stillprice.substack.com/subscribe'>The Ledger, Mondays and Thursdays. Subscribe on Substack <span class=arr>→</span></a></p></div>{hero_ledger}</div>"
- f"<div class=wrap><div class=stats><div><b>{len(A)+len(SA)}</b><span>Apps tracked</span></div><div><b>2</b><span>Categories</span></div><div><b>3</b><span>Store sizes</span></div><div><b>{S['updated']}</b><span>Last checked</span></div></div></div>"
+ f"<div class=wrap><div class=stats><div><b>{len(A)+len(SA)}</b><span>Apps tracked</span></div><div><b>3</b><span>Categories</span></div><div><b>3</b><span>Store sizes</span></div><div><b>{S['updated']}</b><span>Last checked</span></div></div></div>"
  f"<div class=ticker><div class=wrap><span>Official pricing pages only</span><span>Read by hand</span><span>Every price dated</span><span>Math shown</span><span>Not public = we don't guess</span></div></div></section>{HERO_END}{featured_html}{cats_html}"
  f"{NEWS}",
  head=ld({"@context": "https://schema.org", "@type": "WebSite", "name": "Stillprice", "url": S["base_url"] + "/"}))
@@ -504,6 +504,12 @@ page("methodology.html", "How We Calculate Shopify AI App Costs | Stillprice", "
 <li>We pick the <b>cheapest published plan that covers the store</b> on the app's billing unit, at monthly-billing prices. If the store is above the largest published plan, or the vendor only quotes, we show <b>"Not public / check site"</b>.</li>
 <li>Algolia is pay-as-you-go: we price search requests on Grow Plus (its AI tier) and leave out recommendation requests, developer time and connectors.</li>
 <li>Excluded: taxes, setup/developer work, optional add-ons (e.g. premium support) and negotiated or annual discounts.</li></ul></div>
+<div class=box id=emailsms><h2 style="margin-top:0">Email and SMS apps: store sizes</h2><div class="sizes"><span><b>Small store</b>: 2,500 contacts, 25,000 emails/mo, 500 SMS subscribers, 3,000 US SMS/mo</span><span><b>Medium store</b>: 15,000 contacts, 150,000 emails/mo, 3,000 SMS subscribers, 18,000 US SMS/mo</span><span><b>Large store</b>: 75,000 contacts, 750,000 emails/mo, 15,000 SMS subscribers, 90,000 US SMS/mo</span></div>
+<p>Email and SMS apps count two things: <b>contacts</b> (or active profiles) and <b>sends</b>. The three sizes use the same order and revenue anchors as our search and recommendation stores (200 / 1,000 / 4,000 orders a month, $15,000 / $75,000 / $300,000 a month). The contact, email and SMS numbers are our assumptions, not vendor figures.</p>
+<ul><li>About <b>10 emails per contact per month</b>, across campaigns and automations. That fits inside Klaviyo's included send capacity (10 emails per profile) and under Omnisend Standard's credit cap (12 emails per contact).</li>
+<li>SMS subscribers are about <b>20% of the contact list</b>. Each one gets about <b>6 US texts per month</b>, single-segment SMS, no MMS.</li>
+<li>We use monthly list prices in USD and pick the cheapest published plan that covers the contact and send assumptions. We leave out taxes, optional short codes, optional AI add-ons and negotiated discounts. Where a vendor publishes average US carrier fees separately, we add them.</li>
+<li><b>Postscript</b> is priced as SMS only. It does not publish email rates (checked 24 Nov 2026), so we show email as "not published" and do not estimate it.</li></ul></div>
 <p>Spotted an error? <a href="mailto:{S['contact']}?subject=Stillprice%20correction">Email a correction</a>. App makers are welcome to send corrections too, and we'll verify them against your public pricing page.</p>""")
 
 # ---- disclosure
@@ -550,6 +556,7 @@ _audit = re.sub(r'href="([a-z][a-z0-9-]*)\.html(#[^"]*)?"',
                 lambda m: 'href="https://stillprice.com/' + ("" if m[1] == "index" else m[1]) + (m[2] or "") + '"', _audit_path.read_text())
 _audit_path.write_text(_audit)
 
+exec(open(R / "build_emailsms.py").read())  # Email & SMS category
 (O / "style.css").write_text(CSS)
 (O / "favicon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#0c0c0c"/><rect x="7" y="9" width="18" height="2.6" rx="1.3" fill="#f3efe6"/><rect x="7" y="14.7" width="11.5" height="2.6" rx="1.3" fill="#f3efe6"/><rect x="7" y="20.4" width="14.5" height="2.6" rx="1.3" fill="#f3efe6" fill-opacity=".55"/></svg>')
 (O / "404.html").write_text(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Not found | Stillprice</title><meta name="robots" content="noindex"><link rel="icon" href="/favicon.svg" type="image/svg+xml">{FONTS}<link rel="stylesheet" href="/style.css">{ANALYTICS}</head><body><section class="hero"><div class="wrap"><p class="eyebrow">( 404 )</p><h1>Page not <em>found</em></h1><p style="margin:0"><a class="btn light" href="/">Go to the Stillprice comparison</a></p></div></section></body></html>')

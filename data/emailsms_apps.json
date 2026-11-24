@@ -1,0 +1,173 @@
+{
+ "category": {
+  "slug": "shopify-ai-email-sms-apps",
+  "checked": "2026-11-24",
+  "sizes_locked": "2026-11-11",
+  "source_sheet": "/workspace/stillprice-emailsms-2026-11/price-sheet.md",
+  "sizes": [
+   {
+    "label": "Small",
+    "orders": 200,
+    "revenue": 15000,
+    "contacts": 2500,
+    "emails": 25000,
+    "sms_subs": 500,
+    "sms": 3000
+   },
+   {
+    "label": "Medium",
+    "orders": 1000,
+    "revenue": 75000,
+    "contacts": 15000,
+    "emails": 150000,
+    "sms_subs": 3000,
+    "sms": 18000
+   },
+   {
+    "label": "Large",
+    "orders": 4000,
+    "revenue": 300000,
+    "contacts": 75000,
+    "emails": 750000,
+    "sms_subs": 15000,
+    "sms": 90000
+   }
+  ]
+ },
+ "klaviyo": {
+  "checked": "2026-11-24",
+  "email_plan": {
+   "2500": 60,
+   "15000": 350,
+   "75000": 1070
+  },
+  "marketing_plan": {
+   "2500": 80,
+   "15000": 430,
+   "75000": 1275
+  },
+  "us_tollfree_ratio": 1.24,
+  "us_shortcode_ratio": 1.101,
+  "sms_spend_tiers_used": [
+   [
+    3660,
+    40
+   ],
+   [
+    4159,
+    45
+   ],
+   [
+    22854,
+    220
+   ],
+   [
+    113816,
+    1010
+   ]
+  ],
+  "sms_spend_examples": [
+   [
+    0,
+    417
+   ],
+   [
+    15,
+    1250
+   ],
+   [
+    50,
+    4663
+   ],
+   [
+    100,
+    9847
+   ],
+   [
+    200,
+    20652
+   ],
+   [
+    500,
+    54449
+   ]
+  ]
+ },
+ "omnisend": {
+  "checked": "2026-11-24",
+  "tiers_used": [
+   [
+    2001,
+    44,
+    59
+   ],
+   [
+    2501,
+    50,
+    70
+   ],
+   [
+    13501,
+    207,
+    348
+   ],
+   [
+    15001,
+    228,
+    372
+   ],
+   [
+    70001,
+    650,
+    1044
+   ],
+   [
+    75001,
+    700,
+    1102
+   ]
+  ],
+  "sms_rates": [
+   [
+    10,
+    0.009
+   ],
+   [
+    50,
+    0.0085
+   ],
+   [
+    1000,
+    0.008
+   ],
+   [
+    10000,
+    0.007
+   ]
+  ]
+ },
+ "postscript": {
+  "checked": "2026-11-24",
+  "email_rechecked": "2026-11-24",
+  "plans": {
+   "Starter": [
+    0,
+    0.009,
+    49
+   ],
+   "Growth": [
+    100,
+    0.008,
+    0
+   ],
+   "Professional": [
+    500,
+    0.007,
+    0
+   ]
+  },
+  "carrier_sms": 0.00435,
+  "ai_plan": 699,
+  "short_code": 750
+ }
+}
