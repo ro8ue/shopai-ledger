@@ -138,6 +138,8 @@ class DesignTests(unittest.TestCase):
             )
             if name == 'stack-audit.html':
                 wanted = False
+            if name in ('index.html', 'free-calculator.html', 'essays.html'):
+                wanted = True
             if wanted:
                 targets.append(name)
             else:
@@ -156,13 +158,18 @@ class DesignTests(unittest.TestCase):
             self.assertIn('you do not need a call, a store login or a card', text, name)
             table_at = text.find('</table>')
             cta_at = text.find(cta_mark)
-            self.assertNotEqual(table_at, -1, name)
-            self.assertGreater(cta_at, table_at, name)
+            if table_at != -1:
+                self.assertGreater(cta_at, table_at, name)
             self.assertNotIn('—', text[cta_at:cta_at + 800], name)
             self.assertNotIn('github.io', text[cta_at:cta_at + 800], name)
-        for name in ('index.html', 'essays.html', 'changelog.html', 'stack-audit.html',
-                     'principles.html', 'methodology.html', 'disclosure.html'):
+        for name in ('changelog.html', 'stack-audit.html', 'principles.html',
+                     'methodology.html', 'disclosure.html', 'advertise.html', '404.html'):
             self.assertNotIn(cta_mark, self.read(name), name)
+        home = self.read('index.html')
+        self.assertGreater(home.find(cta_mark), home.find("class='grid cats'"), 'index.html')
+        calc = self.read('free-calculator.html')
+        self.assertIn(cta_mark, calc)
+        self.assertGreater(calc.find(cta_mark), calc.find('calc.js'), 'free-calculator.html')
 
     def test_clean_links_jsonld_and_placeholders(self):
         for path in (ROOT / 'site').glob('*.html'):
@@ -196,7 +203,6 @@ class DesignTests(unittest.TestCase):
         self.assertIn('affiliate status never changes a verdict', searchanise)
         klevu = self.read('klevu-alternatives.html')
         self.assertNotIn('Try Klevu (affiliate link)', klevu)
-        self.assertNotIn("rel='sponsored noopener'", klevu)
 
     def test_methodology_includes_email_sms(self):
         text = self.read('methodology.html')
@@ -253,6 +259,110 @@ class DesignTests(unittest.TestCase):
         self.assertIn('The cheapest app in October may not be the cheapest in November', essays)
         sitemap = self.read('sitemap.xml')
         self.assertIn('https://stillprice.com/essays-black-friday-ai-app-bill', sitemap)
+
+
+    def test_best_value_block_on_comparison_pages(self):
+        site = ROOT / 'site'
+        wanted = []
+        for path in sorted(site.glob('*.html')):
+            name = path.name
+            if (
+                name.endswith('-pricing.html')
+                or name.endswith('-alternatives.html')
+                or name in (
+                    'shopify-ai-support-apps.html',
+                    'shopify-ai-search-apps.html',
+                    'shopify-ai-email-sms-apps.html',
+                )
+            ):
+                wanted.append(name)
+        self.assertTrue(wanted)
+        mark = "class='box best-value'"
+        allowed = {
+            'https://partner.gorgias.com/7bk6ikez45x3',
+            'https://searchanise.io/affiliate-program/get/?fpr=ali-922346',
+        }
+        for name in wanted:
+            text = self.read(name)
+            self.assertIn(mark, text, name)
+            self.assertEqual(text.count(mark), 1, name)
+            self.assertIn('Best value for your volume', text, name)
+            start = text.find(mark)
+            end = text.find("class='box audit-cta'", start)
+            box = text[start:end if end != -1 else start + 4000]
+            self.assertNotIn('—', box, name)
+            self.assertNotIn('github.io', box, name)
+            for href in re.findall(r"rel='sponsored noopener'[^>]*href='([^']+)'|href='([^']+)'[^>]*rel='sponsored noopener'", box):
+                url = href[0] or href[1]
+                self.assertIn(url, allowed, f'{name} unexpected affiliate {url}')
+            if '(affiliate link)' in box:
+                self.assertIn('affiliate disclosure', box, name)
+                self.assertIn('Affiliate status never changes a verdict', box, name)
+            table_at = text.find('</table>')
+            self.assertNotEqual(table_at, -1, name)
+            self.assertGreater(start, table_at, name)
+            if end != -1:
+                self.assertGreater(end, start, name)
+        for name in ('index.html', 'free-calculator.html', 'essays.html', 'changelog.html'):
+            self.assertNotIn(mark, self.read(name), name)
+
+    def test_best_value_uses_published_bills(self):
+        support = self.read('shopify-ai-support-apps.html')
+        start = support.find("class='box best-value'")
+        box = support[start:support.find("class='box audit-cta'", start)]
+        self.assertIn('Shopify Inbox is free at every size we track.', box)
+        self.assertIn('Aide is the lowest', box)
+        self.assertIn('$39', box)
+        self.assertIn('$149', box)
+        self.assertNotIn('Try Gorgias (affiliate link)', box)
+        self.assertNotIn('partner.gorgias.com', box)
+
+        search = self.read('shopify-ai-search-apps.html')
+        start = search.find("class='box best-value'")
+        box = search[start:search.find("class='box audit-cta'", start)]
+        self.assertIn('Shopify Search &amp; Discovery is free at every size we track.', box)
+        self.assertIn('Algolia is the lowest for a small store, at $8.75 a month', box)
+        self.assertIn('Searchanise is the lowest for a medium store, at $39 a month', box)
+        self.assertIn('Searchanise is the lowest for a large store, at $139 a month', box)
+        self.assertIn('Wiser is the lowest for a small store, at $19 a month', box)
+        self.assertIn('Rebuy is the lowest for a medium store, at $69 a month', box)
+        self.assertIn('Rebuy is the lowest for a large store, at $264 a month', box)
+        self.assertIn('Try Searchanise (affiliate link)', box)
+        self.assertIn('https://searchanise.io/affiliate-program/get/?fpr=ali-922346', box)
+        self.assertIn('affiliate disclosure', box)
+        self.assertNotIn('Try Rebuy (affiliate link)', box)
+        self.assertNotIn('Try Algolia (affiliate link)', box)
+
+        vs = self.read('gorgias-vs-tidio-pricing.html')
+        start = vs.find("class='box best-value'")
+        box = vs[start:vs.find("class='box audit-cta'", start)]
+        self.assertIn('Tidio is lower for a small store ($140 vs $195)', box)
+        self.assertIn('Tidio is lower for a medium store ($700 vs $1,015)', box)
+        self.assertIn('Gorgias is the only published bill for a large store, at $3,635 a month', box)
+        self.assertNotIn('Try Gorgias (affiliate link)', box)
+        self.assertNotIn('partner.gorgias.com', box)
+
+        free_vs = self.read('searchanise-vs-shopify-search-discovery-pricing.html')
+        start = free_vs.find("class='box best-value'")
+        box = free_vs[start:free_vs.find("class='box audit-cta'", start)]
+        self.assertIn('Shopify Search &amp; Discovery is lower', box)
+        self.assertNotIn('Try Searchanise (affiliate link)', box)
+
+        email = self.read('shopify-ai-email-sms-apps.html')
+        start = email.find("class='box best-value'")
+        box = email[start:email.find("class='box audit-cta'", start)]
+        self.assertIn('Omnisend is lower than Klaviyo at every size we track', box)
+        self.assertIn('$86 vs $105', box)
+        self.assertIn('$501 vs $570', box)
+        self.assertIn('$1,809 vs $2,080', box)
+        self.assertNotIn('Try Omnisend (affiliate link)', box)
+        self.assertNotIn('Try Klaviyo (affiliate link)', box)
+
+    def test_calculator_has_newsletter_band(self):
+        text = self.read('free-calculator.html')
+        self.assertIn('id="newsletter"', text)
+        self.assertIn('https://stillprice.substack.com/subscribe', text)
+        self.assertIn("class='box audit-cta'", text)
 
 
 

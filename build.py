@@ -111,14 +111,26 @@ def wants_audit_cta(fn):
     return (
         fn.endswith("-pricing.html")
         or fn.endswith("-alternatives.html")
+        or fn in (SUPPORT, SLAND, "shopify-ai-email-sms-apps.html",
+                  "index.html", "free-calculator.html", "essays.html")
+    )
+
+def wants_best_value(fn):
+    if fn in ("stack-audit.html", "index.html", "free-calculator.html", "essays.html"):
+        return False
+    return (
+        fn.endswith("-pricing.html")
+        or fn.endswith("-alternatives.html")
         or fn in (SUPPORT, SLAND, "shopify-ai-email-sms-apps.html")
     )
 
-def insert_audit_cta(rest):
+def insert_after_first_table(rest, chunk):
+    if not chunk:
+        return rest
     m = re.search(r"</table>(?:\s*</div>){1,2}", rest, re.I)
     if m:
-        return rest[:m.end()] + AUDIT_CTA + rest[m.end():]
-    return rest + AUDIT_CTA
+        return rest[:m.end()] + chunk + rest[m.end():]
+    return rest + chunk
 
 def page(fn, title, desc, body, head="", footer_checked=None, og_image=None):
     PAGES.append(fn)
@@ -129,8 +141,13 @@ def page(fn, title, desc, body, head="", footer_checked=None, og_image=None):
     hero, sep, rest = body.partition(HERO_END)
     if not sep: hero, rest = "", body
     rest = verdict(fn) + rest
+    extras = ""
+    if wants_best_value(fn):
+        extras += best_value_html(fn)
     if wants_audit_cta(fn):
-        rest = insert_audit_cta(rest)
+        extras += AUDIT_CTA
+    if extras:
+        rest = insert_after_first_table(rest, extras)
     if fn != "index.html":
         hero = re.sub(r"<h1>(.*?): (.*?)</h1>", r"<h1>\1: <em>\2</em></h1>", hero, count=1)
         if "essay-hero-media" in hero:
@@ -223,6 +240,267 @@ def stable(apps):
 SCOMPS = [("searchanise", "boost-ai-search"), ("rebuy", "limespot"), ("doofinder", "algolia"), ("doofinder", "searchanise"), ("searchanise", "fast-simon"), ("searchanise", "shopify-search-discovery")]
 SALTS = ["searchanise", "klevu", "boost-ai-search"]
 def sshort(a): return {"shopify-search-discovery": "Shopify Search & Discovery", "searchanise": "Searchanise", "boost-ai-search": "Boost", "fast-simon": "Fast Simon", "wiser": "Wiser", "limespot": "LimeSpot", "rebuy": "Rebuy", "klevu": "Klevu", "nosto": "Nosto"}.get(a["slug"], a["name"])
+
+# ---- Best value for your volume (data-backed; affiliate links only for the honest pick)
+SEARCH_FILTER_SLUGS = {"shopify-search-discovery", "searchanise", "boost-ai-search", "fast-simon", "doofinder", "algolia", "klevu"}
+SEARCH_REC_SLUGS = {"wiser", "limespot", "rebuy", "nosto"}
+BV_DISCLOSE = ("<p class=muted>We earn a commission if you sign up through a link labelled "
+               '"affiliate link", at no extra cost to you. Affiliate status never changes a verdict. '
+               "Read the <a href='disclosure.html'>affiliate disclosure</a>.</p>")
+
+def _bv_name(a):
+    slug = a.get("slug", "")
+    if slug in SBY:
+        return sshort(a)
+    if slug in BY:
+        return short(a)
+    return a["name"]
+
+def _bv_cheapest(apps, idx):
+    cands = [a for a in apps if a.get("est") and a["est"][idx]["total"] is not None]
+    if not cands:
+        return None
+    return min(cands, key=lambda a: (a["est"][idx]["total"], a["name"]))
+
+def _bv_buttons(winners, aff_slugs):
+    seen, parts, used_aff = set(), [], False
+    for a in winners:
+        if not a or a.get("slug") in seen:
+            continue
+        seen.add(a["slug"])
+        nm = _bv_name(a)
+        parts.append(f"<a class=btn href='{a['slug']}-pricing.html'>{e(nm)} on Stillprice</a>")
+        official = a.get("pricing_url") or a.get("site_url")
+        if official:
+            parts.append(f"<a class='btn alt' href='{e(official)}' rel='nofollow noopener' target='_blank'>{e(nm)} official pricing</a>")
+        if a["slug"] in aff_slugs and a.get("affiliate_url"):
+            parts.append(f"<a class='btn alt' href='{e(a['affiliate_url'])}' rel='sponsored noopener' target='_blank'>Try {e(nm)} (affiliate link)</a>")
+            used_aff = True
+    if not parts:
+        return "", False
+    return "<p>" + "".join(parts) + "</p>", used_aff
+
+def _bv_box(paragraphs, winners, aff_slugs, extra=""):
+    body = "".join(f"<p>{p}</p>" for p in paragraphs if p) + extra
+    btns, used_aff = _bv_buttons(winners, aff_slugs)
+    if used_aff:
+        body += BV_DISCLOSE
+    return f"<div class='box best-value'><h2>Best value for your volume</h2>{body}{btns}</div>"
+
+def _bv_support_category():
+    free = next((a for a in A if a["model"] == "free"), None)
+    paid = [a for a in A if a["model"] != "free"]
+    winners = [free] if free else []
+    parts = []
+    if free and all(o["total"] == 0 for o in free["est"]):
+        parts.append(f"{e(_bv_name(free))} is free at every size we track.")
+    paid_bits = []
+    for i, s in enumerate(SIZES):
+        w = _bv_cheapest(paid, i)
+        if not w:
+            paid_bits.append((None, f"we do not have a published paid bill for a {s['label'].lower()}"))
+            continue
+        winners.append(w)
+        paid_bits.append((w["slug"], f"{e(_bv_name(w))} is the lowest at {e(money(w['est'][i]))} a month for a {s['label'].lower()} ({s['conv']:,} conversations)"))
+    if paid_bits:
+        slugs = {s for s, _ in paid_bits if s}
+        if len(slugs) == 1 and all(s for s, _ in paid_bits):
+            w = next(a for a in winners if a and a["slug"] in slugs)
+            sizes_txt = ", ".join(
+                f"{e(money(w['est'][i]))} a month for a {s['label'].lower()} ({s['conv']:,} conversations)"
+                for i, s in enumerate(SIZES)
+            )
+            # Oxford comma: a, b and c
+            if sizes_txt.count(", ") >= 1:
+                head, tail = sizes_txt.rsplit(", ", 1)
+                sizes_txt = f"{head} and {tail}"
+            parts.append(f"Among paid support apps with a published bill, {e(_bv_name(w))} is the lowest: {sizes_txt}.")
+        else:
+            parts.append("Among paid support apps with a published bill, " + "; ".join(txt for _, txt in paid_bits) + ".")
+    parts.append("Chat-only tools and full helpdesks are not always a like-for-like swap. Apps with no published sample-store bill are left out of the ranking.")
+    return _bv_box(parts, winners, aff_slugs=set())
+
+def _bv_search_split(apps=None, include_free=True):
+    apps = list(apps or SA)
+    filt = [a for a in apps if a["slug"] in SEARCH_FILTER_SLUGS]
+    rec = [a for a in apps if a["slug"] in SEARCH_REC_SLUGS]
+    free = next((a for a in filt if a["model"] == "free"), None)
+    winners, aff, parts = [], set(), []
+    if include_free and free and all(o["total"] == 0 for o in free["est"]):
+        parts.append(f"{e(_bv_name(free))} is free at every size we track.")
+        winners.append(free)
+    def _paid_sentence(group, job):
+        bits = []
+        local = []
+        for i, s in enumerate(SSIZES):
+            w = _bv_cheapest([a for a in group if a["model"] != "free"], i)
+            if not w:
+                continue
+            local.append(w)
+            bits.append(f"{e(_bv_name(w))} is the lowest for a {s['label'].lower()}, at {e(smoney(w['est'][i]))} a month")
+            if w.get("affiliate_url"):
+                # Honest pick only when it beat, or was the only, published paid bill at that size
+                aff.add(w["slug"])
+        if not bits:
+            return None, []
+        sentence = f"Among paid {job} with a published bill, " + "; ".join(bits) + "."
+        return sentence, local
+    s1, w1 = _paid_sentence(filt, "search and filter apps")
+    if s1:
+        if any(a["slug"] == "algolia" for a in w1):
+            s1 += " Algolia's figure is pay-as-you-go search requests on Grow Plus and leaves out recommendation requests, developer time and connectors."
+        parts.append(s1)
+        winners.extend(w1)
+    s2, w2 = _paid_sentence(rec, "recommendation and upsell apps")
+    if s2:
+        parts.append(s2)
+        winners.extend(w2)
+    if not parts:
+        return ""
+    if filt and rec:
+        parts.append("Search and filter apps are not always a like-for-like swap with recommendation tools. Apps with no published sample-store bill are left out of the ranking.")
+    else:
+        parts.append("Apps with no published sample-store bill are left out of the ranking.")
+    return _bv_box(parts, winners, aff)
+
+def _bv_vs(a, b, sizes, unit_note=""):
+    lines, winners, aff = [], [], set()
+    comparable = 0
+    for i, s in enumerate(sizes):
+        ta = a["est"][i]["total"]
+        tb = b["est"][i]["total"]
+        lab = s["label"].lower()
+        if ta is None and tb is None:
+            lines.append(f"We do not have a published bill for either app for a {lab}.")
+        elif ta is None:
+            lines.append(f"{e(_bv_name(b))} is the only published bill for a {lab}, at {e(m(tb))} a month.")
+            winners.append(b)
+        elif tb is None:
+            lines.append(f"{e(_bv_name(a))} is the only published bill for a {lab}, at {e(m(ta))} a month.")
+            winners.append(a)
+        elif ta < tb:
+            comparable += 1
+            lines.append(f"{e(_bv_name(a))} is lower for a {lab} ({e(m(ta))} vs {e(m(tb))}).")
+            winners.append(a)
+            if a.get("affiliate_url"):
+                aff.add(a["slug"])
+        elif tb < ta:
+            comparable += 1
+            lines.append(f"{e(_bv_name(b))} is lower for a {lab} ({e(m(tb))} vs {e(m(ta))}).")
+            winners.append(b)
+            if b.get("affiliate_url"):
+                aff.add(b["slug"])
+        else:
+            comparable += 1
+            lines.append(f"Both come to {e(m(ta))} a month for a {lab}.")
+    if not winners and not any("both come" in x.lower() for x in lines):
+        return ""
+    intro = "On our published bills, " + " ".join(lines)
+    if unit_note:
+        intro += " " + unit_note
+    return _bv_box([intro], winners, aff)
+
+def _bv_lookup(slug):
+    if slug in BY:
+        return BY[slug]
+    if slug in SBY:
+        return SBY[slug]
+    return None
+
+def _bv_parse_vs(fn):
+    if not fn.endswith("-pricing.html") or "-vs-" not in fn:
+        return None
+    core = fn[: -len("-pricing.html")]
+    a, b = core.split("-vs-", 1)
+    return a, b
+
+def _bv_email_apps():
+    if "KL" not in globals() or "OL" not in globals():
+        return None
+    def pack(slug, name, totals, official):
+        return dict(slug=slug, name=name, pricing_url=official, affiliate_url=None,
+                    est=[{"total": t} for t in totals])
+    kl = pack("klaviyo", "Klaviyo", [x["total"] for x in KL], "https://www.klaviyo.com/pricing")
+    om = pack("omnisend", "Omnisend", [x["total"] for x in OL], "https://www.omnisend.com/pricing")
+    ps = pack("postscript", "Postscript", [x["Starter"]["total"] for x in PL], "https://postscript.io/pricing")
+    om_sms = pack("omnisend", "Omnisend", [x["sms"] for x in OL], "https://www.omnisend.com/pricing")
+    return kl, om, ps, om_sms
+
+def _bv_email_category():
+    packed = _bv_email_apps()
+    if not packed:
+        return ""
+    kl, om, ps, _ = packed
+    sizes = [{"label": s["label"] + " store"} for s in ES_]
+    bits = []
+    winners = []
+    for i, s in enumerate(sizes):
+        # Like for like: Klaviyo Email+SMS vs Omnisend Pro+SMS. Postscript is SMS only.
+        if om["est"][i]["total"] < kl["est"][i]["total"]:
+            w, oth = om, kl
+        else:
+            w, oth = kl, om
+        winners.append(w)
+        bits.append(f"{e(_bv_name(w))} is lower than {e(_bv_name(oth))} for a {s['label'].lower()} ({e(m(w['est'][i]['total']))} vs {e(m(oth['est'][i]['total']))})")
+    if len({w["slug"] for w in winners}) == 1:
+        w = winners[0]
+        oth = kl if w["slug"] == "omnisend" else om
+        sizes_txt = ", ".join(
+            f"{e(m(w['est'][i]['total']))} vs {e(m(oth['est'][i]['total']))} for a {s['label'].lower()}"
+            for i, s in enumerate(sizes)
+        )
+        if sizes_txt.count(", ") >= 1:
+            head, tail = sizes_txt.rsplit(", ", 1)
+            sizes_txt = f"{head} and {tail}"
+        para = (f"Among email and SMS apps we can compare like for like, {e(_bv_name(w))} is lower than {e(_bv_name(oth))} at every size we track: "
+                + sizes_txt + ". Postscript is priced as SMS only, so it is not in that email and SMS total.")
+    else:
+        para = ("Among email and SMS apps we can compare like for like, " + "; ".join(bits)
+                + ". Postscript is priced as SMS only, so it is not in that email and SMS total.")
+    return _bv_box([para], winners, aff_slugs=set())
+
+def best_value_html(fn):
+    vs = _bv_parse_vs(fn)
+    if vs:
+        a, b = vs
+        left, right = _bv_lookup(a), _bv_lookup(b)
+        if left and right:
+            sizes = SIZES if left["slug"] in BY else SSIZES
+            note = ""
+            if left["slug"] == "algolia" or right["slug"] == "algolia":
+                note = "Algolia's figure is pay-as-you-go search requests on Grow Plus and leaves out recommendation requests, developer time and connectors."
+            return _bv_vs(left, right, sizes, note)
+        packed = _bv_email_apps()
+        if packed:
+            kl, om, ps, om_sms = packed
+            email = {"klaviyo": kl, "omnisend": om, "postscript": ps}
+            if a in email and b in email:
+                if {a, b} == {"omnisend", "postscript"}:
+                    # SMS line only, as on the vs page
+                    return _bv_vs(om_sms, ps, [{"label": s["label"] + " store"} for s in ES_],
+                                  "This is the SMS line only. Omnisend also needs its Pro plan to send SMS. Postscript is priced as SMS only.")
+                if {a, b} == {"klaviyo", "postscript"}:
+                    return _bv_vs(kl, ps, [{"label": s["label"] + " store"} for s in ES_],
+                                  "Klaviyo's figure is email plus US SMS. Postscript is priced as SMS only, so this is not a like-for-like total.")
+                return _bv_vs(email[a], email[b], [{"label": s["label"] + " store"} for s in ES_])
+        return ""
+    if fn == SUPPORT or fn.endswith("-alternatives.html") and fn.startswith("gorgias"):
+        return _bv_support_category()
+    if fn in (SLAND, "searchanise-alternatives.html", "klevu-alternatives.html", "boost-ai-search-alternatives.html"):
+        return _bv_search_split()
+    if fn == "shopify-ai-email-sms-apps.html" or fn in ("klaviyo-pricing.html", "omnisend-pricing.html", "postscript-pricing.html"):
+        return _bv_email_category()
+    if fn.endswith("-pricing.html"):
+        slug = fn[: -len("-pricing.html")]
+        if slug in BY:
+            return _bv_support_category()
+        if slug in SBY:
+            # Show the job this app belongs to, plus the free official option when it is search.
+            if slug in SEARCH_REC_SLUGS:
+                rec = [a for a in SA if a["slug"] in SEARCH_REC_SLUGS]
+                return _bv_search_split(rec, include_free=False)
+            return _bv_search_split([a for a in SA if a["slug"] in SEARCH_FILTER_SLUGS])
+    return ""
 scomp_links = "".join(f"<li><a href='{cslug(x,y)}'>{e(sshort(SBY[x]))} vs {e(sshort(SBY[y]))} pricing</a></li>" for x, y in SCOMPS) + "".join(f"<li><a href='{x}-alternatives.html'>{e(sshort(SBY[x]))} alternatives by real cost</a></li>" for x in SALTS)
 cats_html = (f"<div class='grid cats'><a class=card href='{SUPPORT}'><span class=idx>01 · Category</span><span class=go>→</span><b>AI customer support apps</b><p class=muted>{len(A)} helpdesks and AI agents (Gorgias, Tidio, Intercom Fin, Zendesk…) priced by conversations and AI resolutions.</p></a>"
              f"<a class=card href='{SLAND}'><span class=idx>02 · Category</span><span class=go>→</span><b>AI search & recommendation apps</b><p class=muted>{len(SA)} search, filter and recommendation apps (Searchanise, Boost, Doofinder, Rebuy, LimeSpot…) priced by products, orders, revenue or searches.</p></a><a class=card href='shopify-ai-email-sms-apps.html'><span class=idx>03 · Category</span><span class=go>→</span><b>AI email & SMS apps</b><p class=muted>3 email and SMS apps (Klaviyo, Omnisend, Postscript) priced by contacts, profiles and texts sent.</p></a></div>")
@@ -585,7 +863,8 @@ page("free-calculator.html", "Free AI Support Cost Calculator for Shopify | Stil
 <div id=c-full><h2>Every app, cheapest first</h2><p class=muted>Tap an app to see the math. List prices, monthly billing unless noted. Prices checked by hand {_asof}. Not public means the vendor does not publish a price at that size.</p><div id=c-rows class=crows></div>
 <p style="margin-top:18px"><a class="btn light" href="downloads/Stillprice-AI-Support-Cost-Calculator-LITE.xlsx" data-umami-event="lite-download" download>Download the spreadsheet <span class=arr>→</span></a></p></div>
 <p class=muted>Assumes every AI touched conversation is billed (resolution based apps may bill less). Taxes, setup and add-ons not included. See <a href="methodology.html">how we calculate</a>.</p>
-<script>window.SP_APPS={json.dumps(_capps)};</script><script src="calc.js" defer></script>""")
+<script>window.SP_APPS={json.dumps(_capps)};</script><script src="calc.js" defer></script>
+""" + NEWS)
 
 # Stack Audit uses the shared site chrome.
 page("stack-audit.html", "Stillprice Stack Audit | Shopify support and search app review",
