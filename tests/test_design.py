@@ -286,7 +286,7 @@ class DesignTests(unittest.TestCase):
             text = self.read(name)
             self.assertIn(mark, text, name)
             self.assertEqual(text.count(mark), 1, name)
-            self.assertIn('Best value for your volume', text, name)
+            self.assertIn('Lowest published bill for your volume', text, name)
             start = text.find(mark)
             end = text.find("class='box audit-cta'", start)
             box = text[start:end if end != -1 else start + 4000]
@@ -357,6 +357,24 @@ class DesignTests(unittest.TestCase):
         self.assertIn('$1,809 vs $2,080', box)
         self.assertNotIn('Try Omnisend (affiliate link)', box)
         self.assertNotIn('Try Klaviyo (affiliate link)', box)
+
+        ps = self.read('klaviyo-vs-postscript-pricing.html')
+        start = ps.find("class='box best-value'")
+        box = ps[start:ps.find("class='box audit-cta'", start)]
+        self.assertIn("Postscript's published bill is lower at each size we track", box)
+        self.assertIn('$49 vs $105', box)
+        self.assertIn('$240.30 vs $570', box)
+        self.assertIn('$1,201.50 vs $2,080', box)
+        self.assertIn('These totals are not like-for-like, because Klaviyo includes email plus US SMS', box)
+        self.assertNotIn('Postscript is lower for a small store', box)
+
+        alg = self.read('doofinder-vs-algolia-pricing.html')
+        start = alg.find("class='box best-value'")
+        box = alg[start:alg.find("class='box audit-cta'", start)]
+        self.assertIn('Algolia is lower for a small store ($8.75 vs $186)', box)
+        self.assertIn('Algolia is lower for a medium store ($87.50 vs $186)', box)
+        self.assertIn('For a large store, Algolia is lower on published prices ($376.25 vs $436), before the costs listed in the caveat.', box)
+        self.assertNotIn('Algolia is lower for a large store', box)
 
     def test_calculator_has_newsletter_band(self):
         text = self.read('free-calculator.html')

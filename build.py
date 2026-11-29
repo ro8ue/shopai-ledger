@@ -241,7 +241,7 @@ SCOMPS = [("searchanise", "boost-ai-search"), ("rebuy", "limespot"), ("doofinder
 SALTS = ["searchanise", "klevu", "boost-ai-search"]
 def sshort(a): return {"shopify-search-discovery": "Shopify Search & Discovery", "searchanise": "Searchanise", "boost-ai-search": "Boost", "fast-simon": "Fast Simon", "wiser": "Wiser", "limespot": "LimeSpot", "rebuy": "Rebuy", "klevu": "Klevu", "nosto": "Nosto"}.get(a["slug"], a["name"])
 
-# ---- Best value for your volume (data-backed; affiliate links only for the honest pick)
+# ---- Lowest published bill for your volume (data-backed; affiliate links only for the honest pick)
 SEARCH_FILTER_SLUGS = {"shopify-search-discovery", "searchanise", "boost-ai-search", "fast-simon", "doofinder", "algolia", "klevu"}
 SEARCH_REC_SLUGS = {"wiser", "limespot", "rebuy", "nosto"}
 BV_DISCLOSE = ("<p class=muted>We earn a commission if you sign up through a link labelled "
@@ -269,7 +269,7 @@ def _bv_buttons(winners, aff_slugs):
             continue
         seen.add(a["slug"])
         nm = _bv_name(a)
-        parts.append(f"<a class=btn href='{a['slug']}-pricing.html'>{e(nm)} on Stillprice</a>")
+        parts.append(f"<a class=btn href='{a['slug']}-pricing.html'>See {e(nm)} on Stillprice</a>")
         official = a.get("pricing_url") or a.get("site_url")
         if official:
             parts.append(f"<a class='btn alt' href='{e(official)}' rel='nofollow noopener' target='_blank'>{e(nm)} official pricing</a>")
@@ -285,7 +285,7 @@ def _bv_box(paragraphs, winners, aff_slugs, extra=""):
     btns, used_aff = _bv_buttons(winners, aff_slugs)
     if used_aff:
         body += BV_DISCLOSE
-    return f"<div class='box best-value'><h2>Best value for your volume</h2>{body}{btns}</div>"
+    return f"<div class='box best-value'><h2>Lowest published bill for your volume</h2>{body}{btns}</div>"
 
 def _bv_support_category():
     free = next((a for a in A if a["model"] == "free"), None)
@@ -343,7 +343,7 @@ def _bv_search_split(apps=None, include_free=True):
                 aff.add(w["slug"])
         if not bits:
             return None, []
-        sentence = f"Among paid {job} with a published bill, " + "; ".join(bits) + "."
+        sentence = f"Among paid {job} with a published bill, " + ". ".join(bits) + "."
         return sentence, local
     s1, w1 = _paid_sentence(filt, "search and filter apps")
     if s1:
@@ -363,6 +363,17 @@ def _bv_search_split(apps=None, include_free=True):
         parts.append("Apps with no published sample-store bill are left out of the ranking.")
     return _bv_box(parts, winners, aff)
 
+
+def _bv_cmp_line(winner, other, tw, to, lab, idx, sizes):
+    # For Algolia vs Doofinder at large volume, the published gap is narrow and
+    # Algolia's figure leaves costs out, so we do not use a bare "is lower".
+    slugs = {winner.get("slug"), other.get("slug")}
+    last = idx == len(sizes) - 1
+    if slugs == {"algolia", "doofinder"} and last:
+        return (f"For a {lab}, {e(_bv_name(winner))} is lower on published prices "
+                f"({e(m(tw))} vs {e(m(to))}), before the costs listed in the caveat.")
+    return f"{e(_bv_name(winner))} is lower for a {lab} ({e(m(tw))} vs {e(m(to))})."
+
 def _bv_vs(a, b, sizes, unit_note=""):
     lines, winners, aff = [], [], set()
     comparable = 0
@@ -380,13 +391,13 @@ def _bv_vs(a, b, sizes, unit_note=""):
             winners.append(a)
         elif ta < tb:
             comparable += 1
-            lines.append(f"{e(_bv_name(a))} is lower for a {lab} ({e(m(ta))} vs {e(m(tb))}).")
+            lines.append(_bv_cmp_line(a, b, ta, tb, lab, i, sizes))
             winners.append(a)
             if a.get("affiliate_url"):
                 aff.add(a["slug"])
         elif tb < ta:
             comparable += 1
-            lines.append(f"{e(_bv_name(b))} is lower for a {lab} ({e(m(tb))} vs {e(m(ta))}).")
+            lines.append(_bv_cmp_line(b, a, tb, ta, lab, i, sizes))
             winners.append(b)
             if b.get("affiliate_url"):
                 aff.add(b["slug"])
@@ -480,8 +491,18 @@ def best_value_html(fn):
                     return _bv_vs(om_sms, ps, [{"label": s["label"] + " store"} for s in ES_],
                                   "This is the SMS line only. Omnisend also needs its Pro plan to send SMS. Postscript is priced as SMS only.")
                 if {a, b} == {"klaviyo", "postscript"}:
-                    return _bv_vs(kl, ps, [{"label": s["label"] + " store"} for s in ES_],
-                                  "Klaviyo's figure is email plus US SMS. Postscript is priced as SMS only, so this is not a like-for-like total.")
+                    sizes = [{"label": s["label"] + " store"} for s in ES_]
+                    bits = []
+                    for i, s in enumerate(sizes):
+                        bits.append(f"{e(m(ps['est'][i]['total']))} vs {e(m(kl['est'][i]['total']))} for a {s['label'].lower()}")
+                    sizes_txt = ", ".join(bits)
+                    if sizes_txt.count(", ") >= 1:
+                        head, tail = sizes_txt.rsplit(", ", 1)
+                        sizes_txt = f"{head} and {tail}"
+                    para = (f"Postscript's published bill is lower at each size we track: {sizes_txt}. "
+                            "These totals are not like-for-like, because Klaviyo includes email plus US SMS "
+                            "and Postscript is priced as SMS only.")
+                    return _bv_box([para], [ps, kl], aff_slugs=set())
                 return _bv_vs(email[a], email[b], [{"label": s["label"] + " store"} for s in ES_])
         return ""
     if fn == SUPPORT or fn.endswith("-alternatives.html") and fn.startswith("gorgias"):

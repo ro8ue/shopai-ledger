@@ -963,6 +963,14 @@
   "changelog": [
     {
       "date": "2026-11-29",
+      "title": "Lowest published bill block added to pricing and comparison pages",
+      "items": [
+        "Pricing, comparison, alternatives and category hub pages now include a short block after the main table that names the lowest published bill at our three store sizes. Affiliate links appear only when that app is the honest pick, and never change a verdict.",
+        "The existing Stack Audit box is now also on the homepage, the essays index and the free calculator. The calculator also has the Ledger signup band."
+      ]
+    },
+    {
+      "date": "2026-11-29",
       "title": "Stack Audit offer added to pricing and comparison pages",
       "items": [
         "Every pricing, comparison, alternatives and category hub page now includes a short Stack Audit box after the main table. The audit is a written review of a merchant's Shopify support and search app stack. The usual price is $149 one time, and the fee is waived for the first requests."
