@@ -962,6 +962,15 @@
   ],
   "changelog": [
     {
+      "date": "2026-11-29",
+      "title": "Correction: our under-$50 support essay now uses 23 Nov prices",
+      "items": [
+        "Our essay \"AI support under $50 a month?\" (29 Oct 2026) still showed Chatty at $59.99 for the small store and $199 for the medium store, with extra AI conversations at $0.40 each. Chatty's meter changed on 19 Nov: extra AI replies are $0.075 each, up to a monthly cap you set, and Chatty does not publish replies per conversation. The essay now shows Chatty as not public, the same as its pricing page.",
+        "The same essay still showed Tidio at $68 for the small store. It now uses the 23 Nov shared-quota prices: $140 for the small store and $700 for the medium store. We also corrected Aide's allowance to 1,000 AI replies a month, as on its pricing page. Its $39 estimate is unchanged.",
+        "The Chatty pricing page summary line now reads correctly. No prices changed on any pricing page in this update."
+      ]
+    },
+    {
       "date": "2026-11-23",
       "title": "Tidio changed prices: one shared quota for Lyro and your team",
       "items": [

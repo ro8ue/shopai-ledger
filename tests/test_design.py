@@ -175,11 +175,13 @@ class DesignTests(unittest.TestCase):
         self.assertTrue((ROOT / 'site' / 'essays-ai-support-under-50-a-month-1456x816.png').exists())
         self.assertIn('a paid AI agent can sit under $50', under)
         self.assertIn('Aide Starter is $39', under)
-        self.assertIn('Correction, 15 Nov 2026', under)
+        self.assertIn('Correction, 29 Nov 2026', under)
+        self.assertNotIn('Chatty</a>: $59.99', under)
+        self.assertIn('$0.075', under)
         self.assertIn('a paid AI agent can come in under $50', under)
         self.assertNotIn('DRAFT ONLY', under)
         self.assertNotIn('nothing paid with a real AI agent comes in under $50', under)
-        self.assertIn('Prices checked 15 Nov 2026', under)
+        self.assertIn('Prices checked 23 Nov 2026', under)
 
     def test_black_friday_essay_is_featured_with_header(self):
         page = self.read('essays-black-friday-ai-app-bill.html')
