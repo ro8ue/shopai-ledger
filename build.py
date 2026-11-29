@@ -97,6 +97,29 @@ def verdict(fn):
     return (f"<div class='box verdict'><p class=eyebrow style='color:inherit;opacity:.6;margin:0 0 6px'>( Our verdict )</p><h2 style='margin-top:0'>Honest take: {e(v['app'])}</h2>"
             f"<p><b>Who it suits.</b> {e(v['suits'])}</p><p><b>{e(over_lab)}</b> {e(v['over'])}</p><p><b>Gotchas.</b></p><ul>{g}</ul><p><b>Bottom line.</b> {e(v['bottom'])}</p>"
             "<p class=muted style='font-size:14px'>Opinion, written by a person. Numbers come from the estimates on this site. <a href='principles.html'>Affiliate status never changes a verdict.</a></p></div>")
+AUDIT_CTA = (
+    "<div class='box audit-cta'><h2>Get a written Stack Audit</h2>"
+    "<p>We review your Shopify support and search app stack and send a written report "
+    "within 48 hours of receiving your complete details. The usual price is $149 one time, "
+    "but the fee is waived for the first requests, and no call, store login or card is needed.</p>"
+    "<p><a class='btn' href='/stack-audit'>Request a free Stack Audit <span class=arr>→</span></a></p></div>"
+)
+
+def wants_audit_cta(fn):
+    if fn == "stack-audit.html":
+        return False
+    return (
+        fn.endswith("-pricing.html")
+        or fn.endswith("-alternatives.html")
+        or fn in (SUPPORT, SLAND, "shopify-ai-email-sms-apps.html")
+    )
+
+def insert_audit_cta(rest):
+    m = re.search(r"</table>(?:\s*</div>){1,2}", rest, re.I)
+    if m:
+        return rest[:m.end()] + AUDIT_CTA + rest[m.end():]
+    return rest + AUDIT_CTA
+
 def page(fn, title, desc, body, head="", footer_checked=None, og_image=None):
     PAGES.append(fn)
     url = curl(fn)
@@ -106,6 +129,8 @@ def page(fn, title, desc, body, head="", footer_checked=None, og_image=None):
     hero, sep, rest = body.partition(HERO_END)
     if not sep: hero, rest = "", body
     rest = verdict(fn) + rest
+    if wants_audit_cta(fn):
+        rest = insert_audit_cta(rest)
     if fn != "index.html":
         hero = re.sub(r"<h1>(.*?): (.*?)</h1>", r"<h1>\1: <em>\2</em></h1>", hero, count=1)
         if "essay-hero-media" in hero:

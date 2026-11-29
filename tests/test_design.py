@@ -44,7 +44,7 @@ class DesignTests(unittest.TestCase):
         self.assertNotIn('class=cmp', home)
         nav = re.search(r'<nav class="main"[^>]*>(.*?)</nav>', home).group(1)
         self.assertEqual(re.findall(r'href="([^"]+)"', nav), [
-            '/shopify-ai-support-apps', '/shopify-ai-search-apps', '/essays', '/stack-audit'])
+            '/shopify-ai-support-apps', '/shopify-ai-search-apps', '/shopify-ai-email-sms-apps', '/essays', '/stack-audit'])
         self.assertIn('>Subscribe</a>', home)
         self.assertNotIn("href='#support'", home)
         self.assertIn('shopify-ai-support-apps', self.read('sitemap.xml'))
@@ -121,6 +121,48 @@ class DesignTests(unittest.TestCase):
         self.assertIn(form, text)
         self.assertIn('border-radius:var(--r)', self.read('stack-audit.css'))
 
+    def test_stack_audit_cta_on_comparison_pages(self):
+        site = ROOT / 'site'
+        targets = []
+        skipped = []
+        for path in sorted(site.glob('*.html')):
+            name = path.name
+            wanted = (
+                name.endswith('-pricing.html')
+                or name.endswith('-alternatives.html')
+                or name in (
+                    'shopify-ai-support-apps.html',
+                    'shopify-ai-search-apps.html',
+                    'shopify-ai-email-sms-apps.html',
+                )
+            )
+            if name == 'stack-audit.html':
+                wanted = False
+            if wanted:
+                targets.append(name)
+            else:
+                skipped.append(name)
+        self.assertTrue(targets)
+        cta_mark = "class='box audit-cta'"
+        for name in targets:
+            text = self.read(name)
+            self.assertIn(cta_mark, text, name)
+            self.assertEqual(text.count(cta_mark), 1, name)
+            self.assertIn("href='/stack-audit'", text, name)
+            self.assertIn('$149', text[text.find(cta_mark):text.find(cta_mark) + 800], name)
+            self.assertIn('fee is waived for the first requests', text, name)
+            self.assertIn('48 hours', text, name)
+            self.assertIn('no call, store login or card is needed', text, name)
+            table_at = text.find('</table>')
+            cta_at = text.find(cta_mark)
+            self.assertNotEqual(table_at, -1, name)
+            self.assertGreater(cta_at, table_at, name)
+            self.assertNotIn('—', text[cta_at:cta_at + 800], name)
+            self.assertNotIn('github.io', text[cta_at:cta_at + 800], name)
+        for name in ('index.html', 'essays.html', 'changelog.html', 'stack-audit.html',
+                     'principles.html', 'methodology.html', 'disclosure.html'):
+            self.assertNotIn(cta_mark, self.read(name), name)
+
     def test_clean_links_jsonld_and_placeholders(self):
         for path in (ROOT / 'site').glob('*.html'):
             text = path.read_text()
@@ -155,11 +197,11 @@ class DesignTests(unittest.TestCase):
         self.assertNotIn('Try Klevu (affiliate link)', klevu)
         self.assertNotIn("rel='sponsored noopener'", klevu)
 
-    def test_methodology_holds_email_sms(self):
+    def test_methodology_includes_email_sms(self):
         text = self.read('methodology.html')
-        self.assertNotIn('id=emailsms', text)
-        self.assertNotIn('Postscript', text)
-        self.assertNotIn('2,500 contacts', text)
+        self.assertIn('id=emailsms', text)
+        self.assertIn('Postscript', text)
+        self.assertIn('2,500 contacts', text)
         self.assertTrue((ROOT / 'held' / 'methodology-email-sms-section.html').exists())
 
     def test_search_essay_uses_brent_header(self):

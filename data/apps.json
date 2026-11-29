@@ -963,6 +963,13 @@
   "changelog": [
     {
       "date": "2026-11-29",
+      "title": "Stack Audit offer added to pricing and comparison pages",
+      "items": [
+        "Every pricing, comparison, alternatives and category hub page now includes a short Stack Audit box after the main table. The audit is a written review of a merchant's Shopify support and search app stack. The usual price is $149 one time, and the fee is waived for the first requests."
+      ]
+    },
+    {
+      "date": "2026-11-29",
       "title": "Correction: our under-$50 support essay now uses 23 Nov prices",
       "items": [
         "Our essay \"AI support under $50 a month?\" (29 Oct 2026) still showed Chatty at $59.99 for the small store and $199 for the medium store, with extra AI conversations at $0.40 each. Chatty's meter changed on 19 Nov: extra AI replies are $0.075 each, up to a monthly cap you set, and Chatty does not publish replies per conversation. The essay now shows Chatty as not public, the same as its pricing page.",
