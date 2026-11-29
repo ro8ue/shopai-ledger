@@ -99,9 +99,9 @@ def verdict(fn):
             "<p class=muted style='font-size:14px'>Opinion, written by a person. Numbers come from the estimates on this site. <a href='principles.html'>Affiliate status never changes a verdict.</a></p></div>")
 AUDIT_CTA = (
     "<div class='box audit-cta'><h2>Get a written Stack Audit</h2>"
-    "<p>We review your Shopify support and search app stack and send a written report "
-    "within 48 hours of receiving your complete details. The usual price is $149 one time, "
-    "but the fee is waived for the first requests, and no call, store login or card is needed.</p>"
+    "<p>We review the support and search apps in your Shopify store and send you a written report "
+    "within 48 hours of getting your complete details. It is usually $149 one time. "
+    "For the first requests the fee is waived, and you do not need a call, a store login or a card.</p>"
     "<p><a class='btn' href='/stack-audit'>Request a free Stack Audit <span class=arr>→</span></a></p></div>"
 )
 
