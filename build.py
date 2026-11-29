@@ -158,6 +158,23 @@ def sortkey(a):
     t = a["est"][1]["total"]; return (t is None, t if t is not None else 0)
 ordered = sorted(A, key=sortkey)
 
+def _join(xs): return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+def cost_sentence(nm, a, fmt, html=True, billing=True):  # shared "costs X a month for a small store..." line; never renders a missing price as if it were an amount
+    E_ = e if html else (lambda t: t)
+    labels = ["a small store", "a medium store", "a large store"]
+    known = [(labels[i], o) for i, o in enumerate(a["est"]) if o["total"] is not None]
+    missing = [labels[i] for i, o in enumerate(a["est"]) if o["total"] is None]
+    if known:
+        parts = [f"{fmt(o)} a month for {l}" if k == 0 else f"{fmt(o)} for {l}" for k, (l, o) in enumerate(known)]
+        out = f"On our assumptions, {E_(nm)} costs {_join(parts)}."
+        if missing: out += f" The price for {_join(missing)} is not public, so we do not estimate it."
+        return out
+    paid = [x["monthly"] for x in a.get("plans", []) if x.get("monthly")]
+    out = f"We do not estimate a monthly bill for {E_(nm)}, because the bill for our sample stores is not public."
+    if paid: out += f" Paid plans start at {m(min(paid))} a month."
+    if billing and a.get("ai_short"): out += f" How it bills: {E_(a['ai_short'])}."
+    return out
+def _lc(t): return t[0].lower() + t[1:] if t.startswith(("On our", "We do not")) else t
 COMPS = [("gorgias", "tidio"), ("gorgias", "intercom-fin"), ("zendesk", "gorgias"), ("intercom-fin", "zendesk"), ("tidio", "shopify-inbox"), ("gorgias", "richpanel"), ("gorgias", "reamaze"), ("gorgias", "freshdesk"), ("richpanel", "reamaze")]
 def vs_btns(*apps):  # official pricing links stay clean; affiliate is a separate labelled rel=sponsored button
     return "<p>" + "".join(f"<a class=btn href='{e(a['pricing_url'])}' rel='nofollow noopener' target='_blank'>{e(a['_n'])} official pricing</a>" + (f"<a class='btn alt' href='{e(a['affiliate_url'])}' rel='sponsored noopener' target='_blank'>Try {e(a['_n'])} (affiliate link)</a>" if a.get("affiliate_url") else "") for a in apps) + "</p>"
@@ -239,16 +256,15 @@ for a in A:
     unc = ("<div class=callout><b>Not confirmed / not public:</b><ul>" + "".join(f"<li>{e(u)}</li>" for u in a["unconfirmed"]) + "</ul>Check the vendor's site for these.</div>") if a["unconfirmed"] else ""
     srcs = "".join(f"<li><a href='{e(u)}' rel='nofollow noopener' target='_blank'>{e(l)}</a> (checked {hd(a['checked'])})</li>" for l, u in a["sources"])
     fa = f"<div class=box><b>Free Shopify alternative:</b> {e(a['free_alt'])} {'<a href=\"shopify-inbox-pricing.html\">See Shopify Inbox pricing</a>.' if a['model']!='free' else ''}</div>" if a.get("free_alt") else ""
-    faq = [(f"How much does {nm} cost per month?", f"On our assumptions, about {money(a['est'][0])} for a small store ({SIZES[0]['conv']} conversations), {money(a['est'][1])} for a medium store and {money(a['est'][2])} for a large store. Prices checked {hd(a['checked'])}."),
+    faq = [(f"How much does {nm} cost per month?", cost_sentence(nm, a, money, html=False) + (f" Our small store has {SIZES[0]['conv']} conversations a month." if a['est'][0]['total'] is not None else "") + f" Prices checked {hd(a['checked'])}."),
            (f"How does {nm} charge for AI?", a["ai_billing"])]
     _cheap = [o for o in ordered if o is not a and o["model"] != "free" and o["est"][1]["total"] is not None][:1]
-    _mm = lambda o: money(o) if o["total"] is not None else "a quote (price not public)"
     _alts = ("<a href='gorgias-alternatives.html'>compare Gorgias alternatives by real cost</a>" if a["slug"] == "gorgias"
              else "see <a href='gorgias-alternatives.html'>all support apps by real cost</a>")
-    qa = (f"<div class=box><b>Short answer:</b> on our assumptions, {e(nm)} costs {_mm(a['est'][0])} a month for a small store, {_mm(a['est'][1])} for a medium store and {_mm(a['est'][2])} for a large store. "
+    qa = ("<div class=box><b>Short answer:</b> " + _lc(cost_sentence(nm, a, money)) + " "
           + (f"For a medium store, the lowest priced paid support app we track is <a href='{_cheap[0]['slug']}-pricing.html'>{e(short(_cheap[0]))}</a> at {money(_cheap[0]['est'][1])}. " if _cheap else "")
           + f"Run your own volume through the <a href='free-calculator.html'>free calculator</a>, or {_alts}.</div>")
-    faq.append((f"Is {nm} worth it?", f"It depends on volume. At {_mm(a['est'][1])} a month for a medium store on our assumptions, compare it with the other {len(A)-1} support apps we track and check what your own conversation count would cost."))
+    faq.append((f"Is {nm} worth it?", (f"It depends on volume. At {money(a['est'][1])} a month for a medium store on our assumptions, compare it with" if a['est'][1]['total'] is not None else "It depends on volume. The medium-store bill is not public, so compare the published plans with") + f" the other {len(A)-1} support apps we track and check what your own conversation count would cost."))
     page(f"{a['slug']}-pricing.html", f"{nm} Pricing 2026: Real Monthly Cost, Plans & Is It Worth It | Stillprice",
      f"{nm} pricing for Shopify: " + (f"about {money(a['est'][1])}/mo for a medium store on our assumptions." if a["est"][1]["total"] is not None else f"about {money(a['est'][0])}/mo for a small store on our assumptions." if a["est"][0]["total"] is not None else (f"paid plans from {m(min(x['monthly'] for x in a['plans'] if x.get('monthly')))}/mo, " if any(x.get('monthly') for x in a['plans']) else "") + f"{a['ai_short']}. Sample-store bill not public.") + f" Plans, how AI is billed, cheaper alternatives and the math. Checked {a['checked']}.",
      f"<h1>{e(nm)} pricing: what it really costs a Shopify store</h1><p class=lead>{e(a['summary'])}</p><p class=metaline>{conf(a)}{flag(a)}<span class=muted>Price checked {hd(a['checked'])} on {e(nm)}'s official pricing page.</span></p>{HERO_END}{qa}"
@@ -328,7 +344,7 @@ for a in SA:
     unc = ("<div class=callout><b>Not confirmed / not public:</b><ul>" + "".join(f"<li>{e(u)}</li>" for u in a["unconfirmed"]) + "</ul>Check the vendor's site for these.</div>") if a["unconfirmed"] else ""
     srcs = "".join(f"<li><a href='{e(u)}' rel='nofollow noopener' target='_blank'>{e(l)}</a> (checked {hd(a['checked'])})</li>" for l, u in a["sources"])
     fa = (f"<div class=box><b>Free Shopify alternative:</b> {e(a['free_alt'])} <a href='shopify-search-discovery-pricing.html'>See Shopify Search & Discovery pricing</a>.</div>" if a["model"] != "free" else "")
-    faq = [(f"How much does {nm} cost per month?", f"On our assumptions: {smoney(a['est'][0])} for a small store, {smoney(a['est'][1])} for a medium store and {smoney(a['est'][2])} for a large store. Prices checked {a['checked']}."),
+    faq = [(f"How much does {nm} cost per month?", cost_sentence(nm, a, smoney, html=False, billing=False) + f" Prices checked {a['checked']}."),
            (f"How does {nm} charge?", a["ai_billing"])]
     if a["slug"] == "searchanise":
         qa = ("<div class=box><b>Short answer:</b> on our assumptions, Searchanise costs $19 a month for a small store, $39 for a medium store and $139 for a large store. "
@@ -337,8 +353,8 @@ for a in SA:
               "<a href='searchanise-alternatives.html'>Searchanise alternatives</a>.</div>")
         plus_note = "<p>Shopify Plus stores pay $49/mo for Basic ($492/year), not $19. These estimates use standard-store prices.</p>"
     else:
-        qa = (f"<div class=box><b>Short answer:</b> on our assumptions, {e(nm)} costs {smoney(a['est'][0])} a month for a small store, {smoney(a['est'][1])} for a medium store and {smoney(a['est'][2])} for a large store. "
-              f"It bills on {e(a['unit'].lower())}. Compare it with the free <a href='shopify-search-discovery-pricing.html'>Shopify Search & Discovery</a>.</div>")
+        qa = ("<div class=box><b>Short answer:</b> " + _lc(cost_sentence(nm, a, smoney, billing=False)) + " "
+              + ({"quote": "It is sold by quote only. ", "free": "It is free. "}.get(a['unit'].lower()) or f"It bills on {e(a['unit'][:1].lower() + a['unit'][1:])}. ") + ("" if a["model"] == "free" else "Compare it with the free <a href='shopify-search-discovery-pricing.html'>Shopify Search & Discovery</a>.") + "</div>")
         plus_note = ""
     page(f"{a['slug']}-pricing.html", f"{nm} Pricing 2026: Plans & Real Monthly Cost for Shopify Stores | Stillprice",
      f"{nm} pricing explained: plans, what it bills on ({a['unit'].lower()}), and the estimated monthly cost for small, medium and large Shopify stores, with the math. Checked {a['checked']}.",
