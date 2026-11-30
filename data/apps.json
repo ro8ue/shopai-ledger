@@ -2,7 +2,7 @@
   "site": {
     "name": "Stillprice",
     "base_url": "https://stillprice.com",
-    "updated": "2026-11-23",
+    "updated": "2026-11-30",
     "contact": "alinkewu@gmail.com",
     "sizes": [
       {
@@ -112,7 +112,7 @@
           "https://www.gorgias.com/pricing"
         ]
       ],
-      "checked": "2026-11-23",
+      "checked": "2026-11-30",
       "affiliate_url": "https://partner.gorgias.com/7bk6ikez45x3",
       "ai_short": "$1.50 per automated interaction past the plan's included AI Agent block. The block is priced at $1.00 each on monthly contracts ($0.90 annual). Each interaction also counts as a ticket."
     },
@@ -219,7 +219,7 @@
           "https://apps.shopify.com/tidio-chat"
         ]
       ],
-      "checked": "2026-11-23",
+      "checked": "2026-11-30",
       "affiliate_url": null,
       "ai_short": "Shared AI + human quota ($140 for 200, $700 for 1,000)"
     },
@@ -276,7 +276,7 @@
           "https://apps.shopify.com/intercom"
         ]
       ],
-      "checked": "2026-11-23",
+      "checked": "2026-11-30",
       "affiliate_url": null,
       "ai_short": "$0.99 per Fin outcome, plus per-seat fee"
     },
@@ -331,7 +331,7 @@
           "https://www.zendesk.com/pricing/"
         ]
       ],
-      "checked": "2026-11-23",
+      "checked": "2026-11-30",
       "affiliate_url": null,
       "ai_short": "$2.00 per automated resolution PAYG ($1.50 committed), plus seats"
     },
@@ -394,7 +394,7 @@
           "https://blog.hubspot.com/service/hubspot-service-hub-pricing"
         ]
       ],
-      "checked": "2026-11-23",
+      "checked": "2026-11-30",
       "affiliate_url": null,
       "ai_short": "$0.50 per resolution via credits; Professional seats required"
     },
@@ -426,7 +426,7 @@
           "https://apps.shopify.com/inbox"
         ]
       ],
-      "checked": "2026-11-23",
+      "checked": "2026-11-30",
       "affiliate_url": null,
       "ai_short": "Free"
     },
@@ -482,7 +482,7 @@
           "https://www.richpanel.com/pricing"
         ]
       ],
-      "checked": "2026-11-23",
+      "checked": "2026-11-30",
       "affiliate_url": null,
       "ai_short": "$0.20 per AI-handled conversation, $200/mo minimum in the official calculator, plus seats"
     },
@@ -544,7 +544,7 @@
           "https://www.reamaze.com/pricing"
         ]
       ],
-      "checked": "2026-11-23",
+      "checked": "2026-11-30",
       "affiliate_url": null,
       "ai_short": "$0.85 per resolution after small per-user allowance, plus seats"
     },
@@ -594,7 +594,7 @@
           "https://www.freshworks.com/freshdesk/pricing/"
         ]
       ],
-      "checked": "2026-11-23",
+      "checked": "2026-11-30",
       "affiliate_url": null,
       "ai_short": "$49 per 100 AI sessions, plus seats"
     },
@@ -681,7 +681,7 @@
           "https://apps.shopify.com/zipchat"
         ]
       ],
-      "checked": "2026-11-23",
+      "checked": "2026-11-30",
       "affiliate_url": null,
       "ai_short": "Per AI reply (plan allowances; $49 per 250 extra)"
     },
@@ -725,7 +725,7 @@
           "https://www.siena.cx/pricing"
         ]
       ],
-      "checked": "2026-11-23",
+      "checked": "2026-11-30",
       "affiliate_url": null,
       "ai_short": "$0.90 per automated ticket + $750/mo platform fee"
     },
@@ -734,8 +734,8 @@
       "name": "Chatty AI Chatbot & Live Chat",
       "type": "AI chatbot + live chat",
       "model": "chatty",
-      "summary": "Shopify-native AI chatbot and live chat. Plans include an AI conversation allowance. Extra AI replies are $0.075 each, up to a monthly cap you set.",
-      "ai_billing": "Plans include an AI conversation allowance, and extra AI replies cost $0.075 each, up to a monthly cap you set. Chatty does not publish how many replies a conversation uses, so we cannot turn the meter into a sample-store bill.",
+      "summary": "Shopify-native AI chatbot and live chat priced by AI conversations, with unlimited human conversations. Extra AI conversations are $0.40 each.",
+      "ai_billing": "Per AI conversation: plans include an allowance, and extra AI conversations cost $0.40 each. You can set a spending limit in the app.",
       "plans": [
         {
           "name": "Free",
@@ -780,26 +780,27 @@
             1000
           ]
         ],
-        "reply_unit": 0.075
+        "unit": 0.4
       },
       "free_alt": "Shopify Inbox's free AI agent overlaps for basic product Q&A.",
       "pricing_url": "https://apps.shopify.com/chatty",
       "site_url": "https://apps.shopify.com/chatty",
       "shopify_url": "https://apps.shopify.com/chatty",
-      "unconfirmed": [
-        "How many AI replies a conversation uses",
-        "The monthly cap you set"
-      ],
-      "notes": "The annual prices are the yearly price divided by 12 ($203.88, $707.88 and $2,039.88 per year). Extra usage is $0.075 per AI reply over the plan, up to a monthly cap you set. Because Chatty does not publish replies per conversation, sample-store estimates are not public.",
+      "unconfirmed": [],
+      "notes": "The annual prices are the yearly price divided by 12 ($203.88, $707.88 and $2,039.88 per year). Extra usage is $0.40 per AI conversation over the plan, the same on Basic, Pro and Plus. In our 16 to 24 Nov checks Chatty billed $0.075 per AI reply instead. On 30 Nov both its pricing page and its Shopify App Store listing were back to $0.40 per AI conversation.",
       "sources": [
         [
           "Chatty on Shopify App Store",
           "https://apps.shopify.com/chatty"
+        ],
+        [
+          "Chatty pricing page",
+          "https://chatty.net/pricing/"
         ]
       ],
-      "checked": "2026-11-23",
+      "checked": "2026-11-30",
       "affiliate_url": null,
-      "ai_short": "$0.075 per AI reply over the plan, up to a monthly cap you set"
+      "ai_short": "Per AI conversation (plan allowances; $0.40 extra)"
     },
     {
       "slug": "helpcenter",
@@ -868,7 +869,7 @@
           "https://apps.shopify.com/helpcenter"
         ]
       ],
-      "checked": "2026-11-23",
+      "checked": "2026-11-30",
       "affiliate_url": null,
       "ai_short": "No AI agent fee; priced per ticket (AI FAQs)"
     },
@@ -955,12 +956,30 @@
           "https://aide.app/pricing"
         ]
       ],
-      "checked": "2026-11-23",
+      "checked": "2026-11-30",
       "affiliate_url": null,
       "ai_short": "Per AI reply (allowances, then paid extras up to a cap)"
     }
   ],
   "changelog": [
+    {
+      "date": "2026-11-30",
+      "title": "Chatty moved its overage back to $0.40 per AI conversation",
+      "items": [
+        "Chatty's pricing page and its Shopify App Store listing now price extra usage at $0.40 per AI conversation over the plan, on Basic, Pro and Plus. In our checks from 16 Nov to 24 Nov both pages said $0.075 per AI reply, up to a monthly cap you set. Plan prices are unchanged: Basic $19.99 with 100 AI conversations a month, Pro $68.99 with 500, and Plus $199 with 1,000.",
+        "Because the meter counts conversations again, we can publish sample-store bills: small store $59.99 (Basic, 100 extra conversations at $0.40), medium store $199 (Plus), large store $1,399 (Plus, 3,000 extra conversations at $0.40). For the last week these showed as not public.",
+        "Sources: https://chatty.net/pricing/ and https://apps.shopify.com/chatty, checked 30 Nov 2026."
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "title": "Weekly re-check: Chatty changed, everything else held",
+      "items": [
+        "We reread the official pricing pages of all 14 support apps, 11 search and recommendation apps and the 3 email and SMS apps. Chatty is the only price or plan change (see the entry above).",
+        "Richpanel (Pro $89 monthly or $69 annual per seat, Pro Max $119 or $99, $0.20 per AI conversation), HubSpot ($10, $100 and $175 seat prices, $0.50 per resolution), Gorgias, Tidio, Aide and LimeSpot's full tier tables are unchanged. Intercom redesigned its pricing page; seat prices and the $0.99 Fin outcome are unchanged.",
+        "All check dates are now 30 Nov 2026."
+      ]
+    },
     {
       "date": "2026-11-29",
       "title": "Lowest published bill block added to pricing and comparison pages",
