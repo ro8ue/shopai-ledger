@@ -76,6 +76,9 @@ def zipchat(p, conv, seats, ai):
     return dict(total=p["scale_plus_annual"], plan="Scale Plus (annual)", math=[f"{conv:,} conversations exceeds Scale (~2,500). Scale Plus covers ~6,000 → {m(p['scale_plus_annual'])}/mo billed annually (monthly-billing price not public)."])
 
 def siena(p, conv, seats, ai):
+    if p.get("platform") is None:
+        return dict(total=None, plan="Quote only",
+            math=["Siena no longer publishes prices. Its pricing page is a quote form (Siena OS per ticket, your agents, deployment), with no dollar figures. Not public, check site."])
     u = ai * p["unit"]
     return dict(total=p["platform"] + u, plan="Platform + automation pack",
         math=[f"Platform fee {m(p['platform'])}", f"Automated tickets: {ai:,} × {m(p['unit'])} = {m(u)}", f"Total {m(p['platform']+u)}/mo + support/implementation (not public)"])

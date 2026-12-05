@@ -2,7 +2,7 @@
   "site": {
     "name": "Stillprice",
     "base_url": "https://stillprice.com",
-    "updated": "2026-11-30",
+    "updated": "2026-12-05",
     "contact": "alinkewu@gmail.com",
     "sizes": [
       {
@@ -112,7 +112,7 @@
           "https://www.gorgias.com/pricing"
         ]
       ],
-      "checked": "2026-11-30",
+      "checked": "2026-12-05",
       "affiliate_url": "https://partner.gorgias.com/7bk6ikez45x3",
       "ai_short": "$1.50 per automated interaction past the plan's included AI Agent block. The block is priced at $1.00 each on monthly contracts ($0.90 annual). Each interaction also counts as a ticket."
     },
@@ -219,7 +219,7 @@
           "https://apps.shopify.com/tidio-chat"
         ]
       ],
-      "checked": "2026-11-30",
+      "checked": "2026-12-05",
       "affiliate_url": null,
       "ai_short": "Shared AI + human quota ($140 for 200, $700 for 1,000)"
     },
@@ -276,7 +276,7 @@
           "https://apps.shopify.com/intercom"
         ]
       ],
-      "checked": "2026-11-30",
+      "checked": "2026-12-05",
       "affiliate_url": null,
       "ai_short": "$0.99 per Fin outcome, plus per-seat fee"
     },
@@ -331,7 +331,7 @@
           "https://www.zendesk.com/pricing/"
         ]
       ],
-      "checked": "2026-11-30",
+      "checked": "2026-12-05",
       "affiliate_url": null,
       "ai_short": "$2.00 per automated resolution PAYG ($1.50 committed), plus seats"
     },
@@ -394,7 +394,7 @@
           "https://blog.hubspot.com/service/hubspot-service-hub-pricing"
         ]
       ],
-      "checked": "2026-11-30",
+      "checked": "2026-12-05",
       "affiliate_url": null,
       "ai_short": "$0.50 per resolution via credits; Professional seats required"
     },
@@ -426,7 +426,7 @@
           "https://apps.shopify.com/inbox"
         ]
       ],
-      "checked": "2026-11-30",
+      "checked": "2026-12-05",
       "affiliate_url": null,
       "ai_short": "Free"
     },
@@ -436,19 +436,13 @@
       "type": "Helpdesk + AI agent",
       "model": "richpanel",
       "summary": "Ecommerce helpdesk sold per seat, with AI billed on a token meter rather than per resolution.",
-      "ai_billing": "Customer Service AI is billed at $0.20 per AI-handled conversation. The official pricing page's calculator script still applies a $200/mo minimum. Helpdesk seats are priced separately; we use Pro, the cheapest published seat plan, at $89/mo ($69/mo billed annually).",
+      "ai_billing": "Richpanel now sells one plan: helpdesk seats plus metered AI. Customer Service AI works out to about $0.20 per AI-handled conversation (AI credits are $0.50 each on an annual commitment, $0.60 on monthly), with a $200/mo AI minimum and top-ups in $100 blocks. Helpdesk seats are $119/mo each on monthly billing ($99/mo on annual).",
       "plans": [
         {
-          "name": "Pro",
-          "monthly": 89,
-          "annual": 69,
-          "includes": "Per agent. Cheapest published helpdesk plan. Yearly contracts also offered at $69/mo ($828/yr)"
-        },
-        {
-          "name": "Pro Max",
+          "name": "Helpdesk seat",
           "monthly": 119,
           "annual": 99,
-          "includes": "Per agent. Multiple brands, advanced analytics and more channels. Annual $99/mo ($1,188/yr)"
+          "includes": "Per helpdesk seat. One plan with the helpdesk and metered AI. Annual commitment $99/seat/mo"
         },
         {
           "name": "Enterprise",
@@ -460,11 +454,17 @@
           "name": "Customer Service AI",
           "monthly": null,
           "annual": null,
-          "includes": "$0.20 per AI-handled conversation. The official page's calculator script still uses a $200/mo minimum"
+          "includes": "About $0.20 per AI-handled conversation. AI credits $0.60 each monthly, $0.50 annual. $200/mo AI minimum, top-ups in $100 blocks"
+        },
+        {
+          "name": "Returns & Exchanges",
+          "monthly": 99,
+          "annual": null,
+          "includes": "Paid add-on, from $99/mo. Not included in our sample-store estimates"
         }
       ],
       "params": {
-        "seat": 89,
+        "seat": 119,
         "ai_min": 200,
         "per_conv": 0.2
       },
@@ -473,18 +473,18 @@
       "site_url": "https://www.richpanel.com/",
       "shopify_url": null,
       "unconfirmed": [
-        "The $200/mo AI minimum is in the official page's calculator script, not on the Customer Service AI add-on card itself."
+        "The per-conversation AI cost on monthly billing. Richpanel's \"about $0.20 a conversation\" is tied to the $0.50 annual credit; monthly credits are $0.60, so a monthly-billed AI line would be higher."
       ],
-      "notes": "We use Pro at $89/mo, the cheapest published helpdesk seat. Pro Max is $119/mo, which was the only seat price we listed before this check. The add-on card says $0.20 per AI-handled conversation. The page's own calculator script still has a $200 floor and a 1.2 monthly multiplier; we keep the $200 minimum and use the published $0.20 rate. We did not see the old $0.60-per-credit token meter, or a public Returns & Exchanges price of $99/mo, on this check.",
+      "notes": "On 5 Dec 2026 Richpanel replaced its Pro ($89/mo) and Pro Max ($119/mo) seat plans with one plan: $119 per helpdesk seat per month, or $99 on an annual commitment, plus metered AI. We use the $119 monthly seat, $0.20 per AI-handled conversation and the $200/mo AI minimum, the same method as before, so the bills are comparable with earlier weeks. Richpanel's FAQ says one seat plus the AI minimum starts at $299/mo on an annual commitment.",
       "sources": [
         [
           "Richpanel pricing page",
           "https://www.richpanel.com/pricing"
         ]
       ],
-      "checked": "2026-11-30",
+      "checked": "2026-12-05",
       "affiliate_url": null,
-      "ai_short": "$0.20 per AI-handled conversation, $200/mo minimum in the official calculator, plus seats"
+      "ai_short": "About $0.20 per AI-handled conversation, $200/mo AI minimum, plus $119 seats"
     },
     {
       "slug": "reamaze",
@@ -544,7 +544,7 @@
           "https://www.reamaze.com/pricing"
         ]
       ],
-      "checked": "2026-11-30",
+      "checked": "2026-12-05",
       "affiliate_url": null,
       "ai_short": "$0.85 per resolution after small per-user allowance, plus seats"
     },
@@ -594,7 +594,7 @@
           "https://www.freshworks.com/freshdesk/pricing/"
         ]
       ],
-      "checked": "2026-11-30",
+      "checked": "2026-12-05",
       "affiliate_url": null,
       "ai_short": "$49 per 100 AI sessions, plus seats"
     },
@@ -681,7 +681,7 @@
           "https://apps.shopify.com/zipchat"
         ]
       ],
-      "checked": "2026-11-30",
+      "checked": "2026-12-05",
       "affiliate_url": null,
       "ai_short": "Per AI reply (plan allowances; $49 per 250 extra)"
     },
@@ -690,44 +690,47 @@
       "name": "Siena AI",
       "type": "AI agent platform",
       "model": "siena",
-      "summary": "AI agent platform for ecommerce brands, with a monthly platform fee plus a per-automated-ticket price.",
-      "ai_billing": "$0.90 per automated ticket, on top of a $750/mo platform fee. Support and implementation are priced separately (not public).",
+      "summary": "AI agent platform for ecommerce brands. Prices are no longer public: Siena quotes each brand through a form on its pricing page.",
+      "ai_billing": "Not public. Siena's pricing page is now a \"Get pricing\" form with no dollar figures. It describes a quote in three parts: Siena OS (priced per ticket across your full volume), your agents (pay for work, with the rate dropping as volume grows) and deployment (a forward-deployed team).",
       "plans": [
         {
-          "name": "Platform fee",
-          "monthly": 750,
-          "annual": null,
-          "includes": "Core AI engine, unlimited sandbox"
-        },
-        {
-          "name": "Automation Pack",
+          "name": "Siena OS",
           "monthly": null,
           "annual": null,
-          "includes": "$0.90 per automated ticket"
+          "includes": "Not public. Priced per ticket across your full volume (quote)"
+        },
+        {
+          "name": "Your agents",
+          "monthly": null,
+          "annual": null,
+          "includes": "Not public. Pay for work; the rate drops as volume grows (quote)"
+        },
+        {
+          "name": "Deployment",
+          "monthly": null,
+          "annual": null,
+          "includes": "Not public. Forward-deployed team (quote)"
         }
       ],
-      "params": {
-        "platform": 750,
-        "unit": 0.9
-      },
+      "params": {},
       "free_alt": null,
       "pricing_url": "https://www.siena.cx/pricing",
       "site_url": "https://www.siena.cx/",
       "shopify_url": null,
       "unconfirmed": [
-        "Support & implementation fees",
+        "All prices: Siena's pricing page is a quote form with no dollar figures",
         "Whether a helpdesk is also required for your setup"
       ],
-      "notes": "Siena sends a final quote on request.",
+      "notes": "Until 30 Nov 2026 Siena published a $750/mo platform fee plus $0.90 per automated ticket, which gave our sample stores bills of $840, $1,200 and $2,550 a month. On 5 Dec 2026 those figures were gone from the official pricing page, so we no longer estimate a bill. Siena sends a quote on request.",
       "sources": [
         [
           "Siena pricing page",
           "https://www.siena.cx/pricing"
         ]
       ],
-      "checked": "2026-11-30",
+      "checked": "2026-12-05",
       "affiliate_url": null,
-      "ai_short": "$0.90 per automated ticket + $750/mo platform fee"
+      "ai_short": "Not public (quote only)"
     },
     {
       "slug": "chatty",
@@ -798,7 +801,7 @@
           "https://chatty.net/pricing/"
         ]
       ],
-      "checked": "2026-11-30",
+      "checked": "2026-12-05",
       "affiliate_url": null,
       "ai_short": "Per AI conversation (plan allowances; $0.40 extra)"
     },
@@ -869,7 +872,7 @@
           "https://apps.shopify.com/helpcenter"
         ]
       ],
-      "checked": "2026-11-30",
+      "checked": "2026-12-05",
       "affiliate_url": null,
       "ai_short": "No AI agent fee; priced per ticket (AI FAQs)"
     },
@@ -956,12 +959,41 @@
           "https://aide.app/pricing"
         ]
       ],
-      "checked": "2026-11-30",
+      "checked": "2026-12-05",
       "affiliate_url": null,
       "ai_short": "Per AI reply (allowances, then paid extras up to a cap)"
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-05",
+      "title": "Richpanel moved to one plan: $119 per helpdesk seat",
+      "items": [
+        "Richpanel's pricing page now sells one plan, \"your helpdesk and AI\": $119 per helpdesk seat a month, or $99 on an annual commitment, plus metered AI. On 30 Nov the cheapest published seat was Pro at $89 a month ($69 annual), with Pro Max at $119 ($99 annual).",
+        "AI is still about $0.20 per AI-handled conversation, with a $200 a month AI minimum. AI credits are $0.50 each on annual billing and $0.60 on monthly; the $0.20 figure is tied to the annual credit, and we keep it so the bills compare with earlier weeks. Returns & Exchanges is public again, from $99 a month (an add-on, not in our estimates).",
+        "Sample-store bills on our usual method (monthly seats, $0.20 per conversation, $200 AI floor): small store $319, up from $289; medium store $438, up from $378; large store $1,395, up from $1,245.",
+        "Source: https://www.richpanel.com/pricing, checked 5 Dec 2026."
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "title": "Siena AI took its prices off its pricing page",
+      "items": [
+        "Siena's pricing page is now a \"Get pricing\" form with no dollar figures. It describes a quote in three parts: Siena OS (priced per ticket across your full volume), your agents (pay for work) and deployment.",
+        "On 30 Nov the page still listed a $750 a month platform fee plus $0.90 per automated ticket, which gave our sample stores bills of $840, $1,200 and $2,550. Those bills are no longer public, so Siena now shows as not public at every store size. We will not guess them.",
+        "Source: https://www.siena.cx/pricing, checked 5 Dec 2026."
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "title": "Weekly re-check: Richpanel and Siena changed, everything else held",
+      "items": [
+        "We reread the official pricing pages of all 14 support apps, 11 search and recommendation apps and the 3 email and SMS apps. Richpanel and Siena are the only price or plan changes (see the entries above); the other 26 apps are at the same published prices as 30 Nov.",
+        "Intercom's Shopify App Store listing now redirects to apps.shopify.com/fin and is titled Fin AI Agent & Intercom. Seat prices ($39, $99 and $139) and the $0.99 Fin outcome are unchanged.",
+        "The homepage now counts all 28 apps we track. It said 25, which left out Klaviyo, Omnisend and Postscript.",
+        "All check dates are now 5 Dec 2026."
+      ]
+    },
     {
       "date": "2026-11-30",
       "title": "Chatty moved its overage back to $0.40 per AI conversation",
