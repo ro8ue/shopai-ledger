@@ -969,7 +969,7 @@
       "type": "AI customer service agent (chat, email, SMS, voice)",
       "model": "merrows",
       "summary": "AI customer service agent for web chat and email (optional SMS and voice), billed in monthly credits with no seat fees. It's an AI layer, not a full helpdesk.",
-      "ai_billing": "Per credit, charged only when the AI resolves a conversation or hands it to your team. Web chat or email is 1 credit, an SMS thread 2, a phone call 3 per started 10 minutes; a quick hang-up or a failure costs 0. Each plan includes a monthly credit pool, then extra credits bill at the plan rate with no cap. Free pauses at 100 credits.",
+      "ai_billing": "Per credit, charged only when the AI resolves a conversation or hands it to your team. Web chat or email is 1 credit, an SMS thread 2, a phone call 3 per started 10 minutes; a quick hang-up or a failure costs 0. Each plan includes a monthly credit pool, then extra credits bill at the plan rate. Free pauses at 100 credits.",
       "plans": [
         {
           "name": "Free",
