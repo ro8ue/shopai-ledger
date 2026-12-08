@@ -962,9 +962,101 @@
       "checked": "2026-12-05",
       "affiliate_url": null,
       "ai_short": "Per AI reply (allowances, then paid extras up to a cap)"
+    },
+    {
+      "slug": "merrows",
+      "name": "Merrows",
+      "type": "AI customer service agent (chat, email, SMS, voice)",
+      "model": "merrows",
+      "summary": "AI customer service agent for web chat and email (optional SMS and voice), billed in monthly credits with no seat fees. It's an AI layer, not a full helpdesk.",
+      "ai_billing": "Per credit, charged only when the AI resolves a conversation or hands it to your team. Web chat or email is 1 credit, an SMS thread 2, a phone call 3 per started 10 minutes; a quick hang-up or a failure costs 0. Each plan includes a monthly credit pool, then extra credits bill at the plan rate. Free pauses at 100 credits.",
+      "plans": [
+        {
+          "name": "Free",
+          "monthly": 0,
+          "annual": null,
+          "includes": "100 credits (about 100 chat or email conversations)/mo, then pauses with no overage"
+        },
+        {
+          "name": "Starter",
+          "monthly": 99,
+          "annual": 79,
+          "includes": "250 credits (about 250 chat or email conversations)/mo, then $0.45 each"
+        },
+        {
+          "name": "Growth",
+          "monthly": 399,
+          "annual": 319,
+          "includes": "1,200 credits (about 1,200 chat or email conversations)/mo, then $0.38 each"
+        },
+        {
+          "name": "Scale",
+          "monthly": 999,
+          "annual": 799,
+          "includes": "3,500 credits (about 3,500 chat or email conversations)/mo, then $0.32 each"
+        },
+        {
+          "name": "Enterprise",
+          "monthly": null,
+          "annual": null,
+          "includes": "Quoted, committed allotment, invoiced directly"
+        }
+      ],
+      "params": {
+        "plans": [
+          [
+            "Free",
+            0,
+            100,
+            0
+          ],
+          [
+            "Starter",
+            99,
+            250,
+            0.45
+          ],
+          [
+            "Growth",
+            399,
+            1200,
+            0.38
+          ],
+          [
+            "Scale",
+            999,
+            3500,
+            0.32
+          ]
+        ]
+      },
+      "free_alt": "Merrows' own Free plan covers 100 chat or email conversations a month; Shopify Inbox is free for basic chat.",
+      "pricing_url": "https://www.merrows.ai/en/pricing",
+      "site_url": "https://www.merrows.ai/",
+      "shopify_url": null,
+      "unconfirmed": [],
+      "notes": "Listing requested by Merrows' founder. We checked every number on merrows.ai/en/pricing ourselves on 8 Dec 2026. Our estimate is chat and email only, monthly billing, one credit per conversation, and assumes every conversation is billed. Merrows only bills a credit when the AI resolves a conversation or hands it to a person, so real bills can be lower. SMS (+$29 a month), voice (+$49) and a phone line (+$69) are optional add-ons and are not in our estimates. Merrows also sells one-time credit reload packs (100 credits for $39, 300 for $99, 1,000 for $290), which we don't use in the estimates. Paid plans start with a 14-day free trial.",
+      "sources": [
+        [
+          "Merrows pricing page",
+          "https://www.merrows.ai/en/pricing"
+        ]
+      ],
+      "checked": "2026-12-08",
+      "affiliate_url": null,
+      "ai_short": "Per credit, only when AI resolves or hands off (plan allowances, then $0.32 to $0.45 each)"
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-08",
+      "title": "New support app: Merrows",
+      "items": [
+        "Added Merrows, an AI customer service agent for chat and email (with optional SMS and voice) billed in credits with no seat fees. A credit is charged only when the AI resolves a conversation or hands it to a person. Plans: Free (100 credits, then it pauses), Starter $99 (250 credits, then $0.45 each), Growth $399 (1,200 credits, then $0.38 each) and Scale $999 (3,500 credits, then $0.32 each); yearly $79, $319 and $799 a month.",
+        "Estimates on our usual method (chat and email only, monthly billing, one credit per conversation): small store $99, medium store $399, large store $1,159. Listed at the request of Merrows' founder. Source: https://www.merrows.ai/en/pricing, checked 8 Dec 2026.",
+        "The homepage now counts 29 apps we track."
+      ]
+    },
     {
       "date": "2026-12-05",
       "title": "Richpanel moved to one plan: $119 per helpdesk seat",
