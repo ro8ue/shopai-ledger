@@ -127,3 +127,27 @@ def aide(p, conv, seats, ai):
         o["math"] = list(o["math"]) + [f"Cheapest plan at this size: {o['plan']}, for {m(o['total'])}/mo in total"]
     return o
 MODELS["aide"] = aide
+
+def merrows(p, conv, seats, ai):
+    credits = conv  # chat/email only: 1 credit per conversation the AI resolves or hands off; we assume every conversation is billed
+    opts = []
+    for name, price, included, over_rate in p["plans"]:
+        extra = max(0, credits - included)
+        if extra == 0:
+            opts.append(dict(total=price, plan=name, math=[f"{conv:,} chat or email conversations at 1 credit each = {credits:,} credits, which fits {name} ({included:,} credits/mo included) → {m(price)}/mo (monthly billing, no seat fees, chat and email only)"]))
+            continue
+        if not over_rate:
+            continue  # Free pauses at its allowance, with no overage
+        extra_cost = extra * over_rate
+        total = price + extra_cost
+        opts.append(dict(total=total, plan=name, math=[
+            f"{name} {m(price)}/mo includes {included:,} credits",
+            f"{conv:,} chat or email conversations at 1 credit each = {credits:,} credits → {extra:,} extra × {m(over_rate)} = {m(extra_cost)}",
+            f"Total {m(price)} + {m(extra_cost)} = {m(total)}/mo (monthly billing, no seat fees, chat and email only)."]))
+    if not opts:
+        return dict(total=None, plan="Above published paid plans", math=["This volume is above the published paid plans. Enterprise is quoted."])
+    o = cheapest(opts)
+    if len(opts) > 1:
+        o["math"] = list(o["math"]) + [f"Cheapest plan at this size: {o['plan']}, for {m(o['total'])}/mo in total"]
+    return o
+MODELS["merrows"] = merrows
