@@ -65,7 +65,7 @@
           "https://help.shopify.com/en/manual/online-store/storefront-search/search-and-discovery-modify-search"
         ]
       ],
-      "checked": "2026-12-05",
+      "checked": "2026-12-14",
       "affiliate_url": "",
       "unit": "Free"
     },
@@ -188,7 +188,7 @@
           "https://apps.shopify.com/searchanise"
         ]
       ],
-      "checked": "2026-12-05",
+      "checked": "2026-12-14",
       "affiliate_url": "https://searchanise.io/affiliate-program/get/?fpr=ali-922346",
       "unit": "Products"
     },
@@ -261,7 +261,7 @@
           "https://support.boostcommerce.net/en/articles/12545618-gmv-based-pricing-plan-overview"
         ]
       ],
-      "checked": "2026-12-05",
+      "checked": "2026-12-14",
       "affiliate_url": "",
       "unit": "Monthly GMV"
     },
@@ -347,7 +347,7 @@
           "https://www.fastsimon.com/pricing/"
         ]
       ],
-      "checked": "2026-12-05",
+      "checked": "2026-12-14",
       "affiliate_url": "",
       "unit": "Sessions"
     },
@@ -422,7 +422,7 @@
           "https://www.doofinder.com/en/pricing"
         ]
       ],
-      "checked": "2026-12-05",
+      "checked": "2026-12-14",
       "affiliate_url": "",
       "unit": "Requests"
     },
@@ -479,7 +479,7 @@
           "https://www.algolia.com/pricing"
         ]
       ],
-      "checked": "2026-12-05",
+      "checked": "2026-12-14",
       "affiliate_url": "",
       "unit": "Search requests"
     },
@@ -587,7 +587,7 @@
           "https://apps.shopify.com/recommended-products-wiser"
         ]
       ],
-      "checked": "2026-12-05",
+      "checked": "2026-12-14",
       "affiliate_url": "",
       "unit": "Orders"
     },
@@ -596,162 +596,40 @@
       "name": "LimeSpot AI Bundles & Upsells",
       "type": "AI personalization, recommendations & bundles",
       "model": "limespot",
-      "summary": "AI recommendations, bundles and upsells. Turbo is priced by orders and isn't available on Shopify Plus. Max (segmentation, A/B tests, email/SMS personalization) is priced by Online Store revenue.",
-      "ai_billing": "Turbo is priced by Online Store orders/30 days (not for Shopify Plus): free to 10, $9.99 to 100, $19.99 to 250, $34.99 to 350, $49.99 to 500, $124.99 to 750, $149.99 to 1,000, $249.99 to 1,500, $299.99 to 2,000, $499.99 to 3,000, $649.99 to 4,000, $799.99 to 5,000, $1,249.99 to 7,500, $1,749.99 to 10,000, $2,499.99 above 10,000. Max is priced by Online Store revenue/30 days: $50 up to $15K, $75 to $25K, $150 to $50K, $225 to $75K, $300 to $100K, $375 to $200K, $525 to $400K, and so on up to $3,200 for $5M.",
-      "ai_short": "Turbo by orders ($0–$2,499.99); Max by revenue ($50–$3,200)",
+      "summary": "AI recommendations, bundles and upsells. LimeSpot now sells one plan, Growth Agents (the LimeSpot Assistant, every Agent and every tool), priced on Online Store revenue per 30 days.",
+      "ai_billing": "LimeSpot's separate Turbo (by orders) and Max (by revenue) price tables are gone from its pricing pages. It now sells one plan, Growth Agents, priced on Online Store revenue per 30 days, with a 15-day free trial. We could read two prices: $199 a month for up to $50,000 of revenue (limespot.com/shopify) and 'starting at $79/month for up to $25K' of revenue (Shopify App Store listing, which says the exact price shows on the approval page). The slider steps above $50,000 load only in a browser, so we do not have them.",
+      "ai_short": "One plan by revenue: from $79 (up to $25K), $199 (up to $50K)",
       "plans": [
         {
-          "name": "Turbo Free",
-          "monthly": 0,
+          "name": "Growth Agents (up to $25K revenue/30 days)",
+          "monthly": 79,
           "annual": null,
-          "includes": "Up to 10 orders/mo; not for Shopify Plus"
+          "includes": "Listed as 'starting at $79/month' on the Shopify App Store; exact price shows on the approval page; 15-day free trial"
         },
         {
-          "name": "Turbo",
-          "monthly": 9.99,
+          "name": "Growth Agents (up to $50K revenue/30 days)",
+          "monthly": 199,
           "annual": null,
-          "includes": "Order tiers from $9.99 (to 100) up to $2,499.99 (10,001+); full table on LimeSpot's Shopify page"
+          "includes": "$199 a month on limespot.com; Assistant, every Agent and every tool included; 15-day free trial"
         },
         {
-          "name": "Max",
-          "monthly": 50,
-          "annual": null,
-          "includes": "From $50 (up to $15K revenue/30 days); $150 at $50K; $225 at $75K; $525 at $400K; $1,500 at $2M"
-        },
-        {
-          "name": "Max $5M+",
+          "name": "Growth Agents (above $50K revenue)",
           "monthly": null,
           "annual": null,
-          "includes": "Contact us"
+          "includes": "Slider price not in the page we can read; check site"
         }
       ],
       "params": {
-        "turbo": [
-          [
-            10,
-            0
-          ],
-          [
-            100,
-            9.99
-          ],
-          [
-            250,
-            19.99
-          ],
-          [
-            350,
-            34.99
-          ],
-          [
-            500,
-            49.99
-          ],
-          [
-            750,
-            124.99
-          ],
-          [
-            1000,
-            149.99
-          ],
-          [
-            1500,
-            249.99
-          ],
-          [
-            2000,
-            299.99
-          ],
-          [
-            3000,
-            499.99
-          ],
-          [
-            4000,
-            649.99
-          ],
-          [
-            5000,
-            799.99
-          ],
-          [
-            7500,
-            1249.99
-          ],
-          [
-            10000,
-            1749.99
-          ],
-          [
-            10001,
-            2499.99
-          ]
-        ],
-        "max": [
-          [
-            15000,
-            50
-          ],
+        "agents": [
           [
             25000,
-            75
+            79,
+            true
           ],
           [
             50000,
-            150
-          ],
-          [
-            75000,
-            225
-          ],
-          [
-            100000,
-            300
-          ],
-          [
-            200000,
-            375
-          ],
-          [
-            400000,
-            525
-          ],
-          [
-            500000,
-            600
-          ],
-          [
-            600000,
-            650
-          ],
-          [
-            700000,
-            700
-          ],
-          [
-            800000,
-            750
-          ],
-          [
-            900000,
-            800
-          ],
-          [
-            1000000,
-            850
-          ],
-          [
-            2000000,
-            1500
-          ],
-          [
-            3500000,
-            2400
-          ],
-          [
-            5000000,
-            3200
+            199,
+            false
           ]
         ]
       },
@@ -759,24 +637,20 @@
       "pricing_url": "https://limespot.com/shopify",
       "shopify_url": "https://apps.shopify.com/limespot",
       "unconfirmed": [],
-      "notes": "Turbo and Max tiers read from the sliders on LimeSpot's Shopify pricing page (https://limespot.com/shopify), which LimeSpot support (Shihab) pointed us to by email on 19 Oct 2026. We pick the cheaper of Turbo (by orders) and Max (by revenue) for each store size. Turbo is not available on Shopify Plus. On 19 Oct 2026 the page also advertised 50% off for life for new sign-ups; our estimates use list prices.",
+      "notes": "On 14 Dec 2026 LimeSpot's Turbo and Max tables were replaced by one plan, Growth Agents, priced on Online Store revenue per 30 days. Before that, from 19 Oct to 5 Dec, we read Turbo and Max from the sliders on https://limespot.com/shopify (LimeSpot support pointed us there on 19 Oct 2026). We only read two prices from the new plan: $199 for up to $50,000 revenue (limespot.com/shopify) and 'starting at $79' for up to $25K (Shopify App Store listing). The other slider steps are not in the page we can read, so medium and large stores show as not public.",
       "sources": [
         [
-          "LimeSpot Shopify pricing page (Turbo + Max sliders)",
+          "LimeSpot pricing page (Growth Agents slider)",
           "https://limespot.com/shopify"
-        ],
-        [
-          "LimeSpot pricing page (Max tiers also listed)",
-          "https://www.limespot.com/pricing"
         ],
         [
           "Shopify App Store listing",
           "https://apps.shopify.com/limespot"
         ]
       ],
-      "checked": "2026-12-05",
+      "checked": "2026-12-14",
       "affiliate_url": "",
-      "unit": "Orders / revenue"
+      "unit": "Revenue"
     },
     {
       "slug": "rebuy",
@@ -885,7 +759,7 @@
           "https://apps.shopify.com/rebuy"
         ]
       ],
-      "checked": "2026-12-05",
+      "checked": "2026-12-14",
       "affiliate_url": "",
       "unit": "Orders"
     },
@@ -951,7 +825,7 @@
           "https://apps.shopify.com/klevu-smart-search"
         ]
       ],
-      "checked": "2026-12-05",
+      "checked": "2026-12-14",
       "affiliate_url": "",
       "unit": "Quote"
     },
@@ -1011,7 +885,7 @@
           "https://apps.shopify.com/nosto-personalization-for-shopify"
         ]
       ],
-      "checked": "2026-12-05",
+      "checked": "2026-12-14",
       "affiliate_url": "",
       "unit": "Quote"
     }
