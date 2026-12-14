@@ -597,39 +597,91 @@
       "type": "AI personalization, recommendations & bundles",
       "model": "limespot",
       "summary": "AI recommendations, bundles and upsells. LimeSpot now sells one plan, Growth Agents (the LimeSpot Assistant, every Agent and every tool), priced on Online Store revenue per 30 days.",
-      "ai_billing": "LimeSpot's separate Turbo (by orders) and Max (by revenue) price tables are gone from its pricing pages. It now sells one plan, Growth Agents, priced on Online Store revenue per 30 days, with a 15-day free trial. We could read two prices: $199 a month for up to $50,000 of revenue (limespot.com/shopify) and 'starting at $79/month for up to $25K' of revenue (Shopify App Store listing, which says the exact price shows on the approval page). The slider steps above $50,000 load only in a browser, so we do not have them.",
-      "ai_short": "One plan by revenue: from $79 (up to $25K), $199 (up to $50K)",
+      "ai_billing": "LimeSpot's separate Turbo (by orders) and Max (by revenue) price tables are gone from its pricing pages. It now sells one plan, Growth Agents, priced on Online Store revenue per 30 days, with a 15-day free trial and no contracts. The slider on limespot.com/shopify has eight steps: $79 up to $25,000 of revenue, $199 up to $50,000, $299 up to $85,000, $549 up to $170,000, $899 up to $420,000, $1,299 up to $850,000, $2,499 up to $1,700,000 and $5,499 over $1,700,000. Its Shopify App Store listing shows 'starting at $79/month for up to $25K'.",
+      "ai_short": "One plan by revenue: $79 (up to $25K) to $5,499 (over $1.7M)",
       "plans": [
         {
           "name": "Growth Agents (up to $25K revenue/30 days)",
           "monthly": 79,
           "annual": null,
-          "includes": "Listed as 'starting at $79/month' on the Shopify App Store; exact price shows on the approval page; 15-day free trial"
+          "includes": "Assistant, every Agent and every tool; 15-day free trial; Shopify listing says 'starting at $79/month'"
         },
         {
-          "name": "Growth Agents (up to $50K revenue/30 days)",
+          "name": "Growth Agents (up to $50K)",
           "monthly": 199,
           "annual": null,
-          "includes": "$199 a month on limespot.com; Assistant, every Agent and every tool included; 15-day free trial"
+          "includes": "Up to $50,000 revenue/30 days"
         },
         {
-          "name": "Growth Agents (above $50K revenue)",
-          "monthly": null,
+          "name": "Growth Agents (up to $85K)",
+          "monthly": 299,
           "annual": null,
-          "includes": "Slider price not in the page we can read; check site"
+          "includes": "Up to $85,000 revenue/30 days"
+        },
+        {
+          "name": "Growth Agents (up to $170K)",
+          "monthly": 549,
+          "annual": null,
+          "includes": "Up to $170,000 revenue/30 days"
+        },
+        {
+          "name": "Growth Agents (up to $420K)",
+          "monthly": 899,
+          "annual": null,
+          "includes": "Up to $420,000 revenue/30 days"
+        },
+        {
+          "name": "Growth Agents (up to $850K)",
+          "monthly": 1299,
+          "annual": null,
+          "includes": "Up to $850,000 revenue/30 days"
+        },
+        {
+          "name": "Growth Agents (up to $1.7M)",
+          "monthly": 2499,
+          "annual": null,
+          "includes": "Up to $1,700,000 revenue/30 days"
+        },
+        {
+          "name": "Growth Agents (over $1.7M)",
+          "monthly": 5499,
+          "annual": null,
+          "includes": "Over $1,700,000 revenue/30 days"
         }
       ],
       "params": {
         "agents": [
           [
             25000,
-            79,
-            true
+            79
           ],
           [
             50000,
-            199,
-            false
+            199
+          ],
+          [
+            85000,
+            299
+          ],
+          [
+            170000,
+            549
+          ],
+          [
+            420000,
+            899
+          ],
+          [
+            850000,
+            1299
+          ],
+          [
+            1700000,
+            2499
+          ],
+          [
+            null,
+            5499
           ]
         ]
       },
@@ -637,7 +689,7 @@
       "pricing_url": "https://limespot.com/shopify",
       "shopify_url": "https://apps.shopify.com/limespot",
       "unconfirmed": [],
-      "notes": "On 14 Dec 2026 LimeSpot's Turbo and Max tables were replaced by one plan, Growth Agents, priced on Online Store revenue per 30 days. Before that, from 19 Oct to 5 Dec, we read Turbo and Max from the sliders on https://limespot.com/shopify (LimeSpot support pointed us there on 19 Oct 2026). We only read two prices from the new plan: $199 for up to $50,000 revenue (limespot.com/shopify) and 'starting at $79' for up to $25K (Shopify App Store listing). The other slider steps are not in the page we can read, so medium and large stores show as not public.",
+      "notes": "On 14 Dec 2026 LimeSpot's Turbo and Max tables were replaced by one plan, Growth Agents, priced on Online Store revenue per 30 days. Before that, from 19 Oct to 5 Dec, we read Turbo and Max from the sliders on https://limespot.com/shopify (LimeSpot support pointed us there on 19 Oct 2026). All eight Growth Agents slider steps were read in a browser on 14 Dec 2026: $79 / $199 / $299 / $549 / $899 / $1,299 / $2,499 / $5,499. No annual price, overage or per-order fee was shown. Our estimates pick the step that covers the store's revenue.",
       "sources": [
         [
           "LimeSpot pricing page (Growth Agents slider)",

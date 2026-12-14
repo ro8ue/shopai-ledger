@@ -21,15 +21,12 @@ def algolia(p, s, i):
 
 def limespot(p, s, i):
     rev = s["revenue"]
-    for cap, price, starting in p["agents"]:
-        if rev <= cap:
-            lines = [f"Your store: {m(rev)} revenue/mo", f"Growth Agents, up to {m(cap)} revenue/30 days: {m(price)}/mo"]
-            if starting:
-                lines.append("LimeSpot's Shopify listing says 'starting at' this price; the exact price shows on the approval page.")
-            return dict(total=price, plan="Growth Agents", math=lines)
-    cap, price, _ = p["agents"][-1]
-    return dict(total=None, plan="Growth Agents (above published steps)", math=[f"Your store: {m(rev)} revenue/mo",
-        f"LimeSpot now sells one plan, Growth Agents, priced on revenue. We could read {m(price)}/mo up to {m(cap)}; the steps above that load only in a browser. Not public, check site."])
+    for cap, price in p["agents"]:
+        if cap is None or rev <= cap:
+            band = f"over {m(p['agents'][-2][0])}" if cap is None else f"up to {m(cap)}"
+            return dict(total=price, plan="Growth Agents", math=[f"Your store: {m(rev)} revenue/mo",
+                f"Growth Agents, {band} revenue/30 days: {m(price)}/mo (priced on revenue, monthly billing)."])
+    raise ValueError("no LimeSpot band")
 
 def quote(p, s, i):
     return dict(total=p["totals"][i], plan=p["plans"][i], math=[p["msgs"][i]])
