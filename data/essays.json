@@ -1,6 +1,403 @@
 {
   "essays": [
     {
+      "slug": "an-annual-discount-is-not-20-off",
+      "date": "19 Dec 2026",
+      "iso": "2026-12-19",
+      "kind": "Thursday deep-dive",
+      "title": "An annual discount is not 20% off your bill",
+      "html_title": "An annual discount is not 20% off your bill | Stillprice",
+      "description": "What paying a year up front saves a medium Shopify store on eight support apps, and why the meter decides it",
+      "thesis": "What paying a year up front saves a medium Shopify store on eight support apps, and why the meter decides it",
+      "dek": "What paying a year up front saves a medium Shopify store on eight support apps, and why the meter decides it",
+      "checked": "14 Dec 2026",
+      "conflict": "Gorgias and Searchanise are affiliate apps for us. Merrows and Aide were listed at their founders' request. Affiliate status never changes prices, verdicts or sort order.",
+      "substack": "https://stillprice.substack.com/p/an-annual-discount-is-not-20-off",
+      "sections": [
+        [
+          "_intro",
+          [
+            "Pay Merrows for the year and our medium store saves $960. Pay Intercom for the year and the same store saves $240. Re:amaze saves it $69.60.",
+            "All three print an annual discount on their pricing page. Merrows says 20%. Intercom says 26% on a seat. Re:amaze says 10%. The percentage is real. It just applies to a different share of each bill.",
+            "December is when a lot of stores decide whether to lock in next year. So we priced the same store both ways."
+          ]
+        ],
+        [
+          "What the discount actually covers",
+          [
+            "An annual price discounts the plan: the seat or the monthly fee. It does not, on any page we read, discount the usage meter. Intercom shows Fin at $0.99 per outcome on monthly and annual billing alike. Re:amaze charges $0.85 per extra AI resolution on every plan. Gorgias lists $1.50 per AI interaction past the allowance, and we found no lower annual rate. Merrows says annual billing \"takes 20 percent off the plan price\" and doesn't say the extra-credit rate changes.",
+            "So the question is not how big the discount is. It's how much of your bill is plan, and how much is meter."
+          ]
+        ],
+        [
+          "The medium store, both ways",
+          [
+            "Our medium store has 1,000 conversations a month, 2 agents, and an AI that handles half of them. All figures are USD, from official pricing pages read on 16 Dec 2026. Totals and savings are our arithmetic.",
+            "Where the plan is the bill:",
+            "<ul><li>Merrows Growth: $399 a month, or $319 billed annually. $960 a year saved.</li><li>Zipchat Pro: $300, or $240. $720 a year saved.</li><li>Chatty Plus: $199, or $169.99 a month charged once a year ($2,039.88). $348.12 a year saved.</li><li>HelpCenter Advanced: $70 a month, or $700 a year. $140 a year saved.</li><li>Aide Starter: $39, or $31 ($372 a year). $96 a year saved.</li></ul>",
+            "On these five the saving is close to the number on the toggle, because the plan is the whole bill.",
+            "Where the meter is the bill:",
+            "<ul><li>Gorgias Pro: $1,015 a month. That is $550 for the plan and $465 for 310 AI interactions past the 190 included. Annual Pro is $471, so the bill would be $936. $948 a year saved, under 8% of the bill.</li><li>Intercom Essential: $573 a month. That is 2 seats at $39 and 500 Fin outcomes at $0.99, which is $495. Annual seats are $348 a year, or $29 a month, so the bill would be $553. $240 a year saved, about 3.5%.</li><li>Re:amaze Basic: $474.50 a month. That is 2 seats at $29 and 490 AI resolutions at $0.85, which is $416.50. Annual seats are $26.10, so the bill would be $468.70. $69.60 a year saved, about 1%.</li></ul>",
+            "Gorgias saves the most dollars in the second group because its plan fee is big. It still saves a smaller share of the bill than any app in the first."
+          ]
+        ],
+        [
+          "Intercom's new-customer price",
+          [
+            "Intercom's page currently shows Essential at $19 a seat on annual billing for new customers, a 35% saving it says applies \"for as long as you remain subscribed.\" At that price our medium store's bill is $533. That's $40 a month less than monthly billing, and $495 of the $533 is still Fin."
+          ]
+        ],
+        [
+          "Some apps don't give you the choice",
+          [
+            "LimeSpot's Growth Agents plan shows a monthly price only, set by Online Store revenue per 30 days. Wiser's page shows monthly tiers by store orders and no annual price. Gorgias's Starter is billed monthly, cancel anytime.",
+            "Zipchat goes the other way at the top. Scale Plus, which is where our large store (4,000 conversations) lands, is $960 a month billed annually, $11,520 for the year. We found no monthly price for it."
+          ]
+        ],
+        [
+          "My verdict",
+          [
+            "Opinion, written by a person. The numbers come from the estimates on this site.",
+            "If your bill is mostly plan, as it is on Merrows, Zipchat, Chatty, HelpCenter and Aide at our sizes, annual billing is a real saving, and close to the headline percentage. If you've used the app for a few months and the plan still fits, take it.",
+            "If your bill is mostly meter, as it is on Intercom, Re:amaze and Gorgias once the AI is busy, annual billing saves you a sliver and commits you to the seats or plan for a year. The meter is where your money goes, and paying up front doesn't touch it.",
+            "Before you click the toggle, split last month's invoice into two lines: the plan, and everything metered. Multiply the plan line by the discount. That's your real saving. Then ask the vendor two things: does the annual price change the overage rate, and can you drop a seat or a plan mid-term?",
+            "An annual plan discounts what you promised to pay. The meter bills what actually happened.",
+            "Prices are from official pricing pages and Shopify App Store listings, read on 16 Dec 2026, in USD. Our medium store is 1,000 conversations a month, 2 agents and a 50% AI-handled rate, which is our assumption. Try your own volume in the <a href=\"/free-calculator\">free calculator</a>, and see each app's full math on <a href=\"/\">stillprice.com</a>.",
+            "If you're setting next year's tool budget, get the next Stillprice breakdown every Thursday."
+          ]
+        ]
+      ],
+      "related": [
+        [
+          "shopify-ai-support-apps.html",
+          "Shopify AI support apps (all 13 compared)"
+        ],
+        [
+          "merrows-pricing.html",
+          "Merrows pricing"
+        ],
+        [
+          "intercom-fin-pricing.html",
+          "Intercom Fin pricing"
+        ],
+        [
+          "reamaze-pricing.html",
+          "Re:amaze pricing"
+        ],
+        [
+          "gorgias-pricing.html",
+          "Gorgias pricing"
+        ]
+      ]
+    },
+    {
+      "slug": "swap-limespot-for-rebuy-and-save",
+      "date": "17 Dec 2026",
+      "iso": "2026-12-17",
+      "kind": "Stack Swap",
+      "title": "Swap LimeSpot for Rebuy and save $210 a month",
+      "html_title": "Swap LimeSpot for Rebuy and save $210 a month | Stillprice",
+      "description": "On published prices, a medium store pays $299 for LimeSpot and $89 for Rebuy's closest package. Small and large stores save $34 and $555.",
+      "thesis": "On published prices, a medium store pays $299 for LimeSpot and $89 for Rebuy's closest package. Small and large stores save $34 and $555.",
+      "dek": "On published prices, a medium store pays $299 for LimeSpot and $89 for Rebuy's closest package. Small and large stores save $34 and $555.",
+      "checked": "14 Dec 2026",
+      "conflict": "Searchanise and Gorgias are affiliate apps for us. Neither LimeSpot nor Rebuy is an affiliate. Affiliate status never changes prices, verdicts or sort order.",
+      "substack": "https://stillprice.substack.com/p/swap-limespot-for-rebuy-and-save",
+      "sections": [
+        [
+          "_intro",
+          [
+            "A store doing $75,000 a month in revenue and 1,000 orders pays LimeSpot <b>$299</b> a month. Rebuy's Cart &amp; Merchandising package, its recommendations-and-bundles product, is <b>$89</b> at 1,000 orders. That's <b>$210</b> a month, or $2,520 a year.",
+            "LimeSpot moved to one plan last week, and every one of our sample bills went up. If you run it for recommendations, upsells and bundles, here's what the same job costs on Rebuy, in numbers.",
+            "<b>1. The two price lists</b>",
+            "LimeSpot sells one plan, Growth Agents, priced on Online Store revenue per 30 days: $79 up to $25,000, $199 up to $50,000, $299 up to $85,000, $549 up to $170,000, $899 up to $420,000, and higher steps after that. It includes the LimeSpot Assistant and every Agent: recommendations, upsells, bundles, audiences and more. 15-day free trial.",
+            "Rebuy sells packages, each priced by your store's average monthly Shopify orders. Cart &amp; Merchandising (Smart Cart, merchandising widgets, dynamic bundles) is $45 up to 500 orders, $89 at 1,000 and $344 at 4,000. 14-day free trial.",
+            "<b>2. Our three stores</b>",
+            "<ul><li>Small ($15,000 revenue, 200 orders): LimeSpot $79, Rebuy $45. <b>$34 a month</b> less.</li><li>Medium ($75,000 revenue, 1,000 orders): LimeSpot $299, Rebuy $89. <b>$210 a month</b> less.</li><li>Large ($300,000 revenue, 4,000 orders): LimeSpot $899, Rebuy $344. <b>$555 a month</b> less.</li></ul>",
+            "<b>3. Add Rebuy search and it's still cheaper</b>",
+            "LimeSpot's plan has no separate search product to compare. If you also want Rebuy's Search &amp; Collections, it's $69 at 1,000 orders. Both packages together are $158 before any bundle discount, still $141 under LimeSpot's $299. Rebuy says you save up to 30% when you bundle, and its page shows an annual billing option at 10% off. We used list prices.",
+            "<b>4. It isn't a like-for-like swap</b>",
+            "LimeSpot's $299 buys every Agent it sells. Its plan lists email, SMS, content personalization and A/B tests too, though some of those Agents are marked coming soon. Rebuy's $89 buys one package. If you use LimeSpot's other Agents, price the Rebuy packages you'd need, or the separate tools, before you switch. And neither page tells you which one sells more for your store. We haven't tested that.",
+            "<b>5. The two meters move differently</b>",
+            "LimeSpot follows revenue. Rebuy follows orders. A store with a high average order value pays more on LimeSpot for the same orders. A store with lots of small orders pays more on Rebuy for the same revenue. Run your own numbers through both before you decide.",
+            "<b>What to do this week</b>",
+            "<ol><li>Look up last month's Online Store revenue and your average monthly orders in Shopify admin.</li><li>Find your LimeSpot step and your Rebuy row. The gap is your saving.</li><li>List the LimeSpot Agents you actually use. If it's recommendations and bundles, Cart &amp; Merchandising covers the same ground.</li><li>Start Rebuy's 14-day trial before you cancel LimeSpot, so nothing goes dark.</li></ol>",
+            "Every number, with sources: <a href=\"/rebuy-vs-limespot-pricing\">Rebuy vs LimeSpot pricing on Stillprice</a> &#183; <a href=\"/shopify-ai-search-apps\">All search &amp; recommendation apps, three store sizes</a>",
+            "Sources: <a href=\"https://limespot.com/shopify\" rel=\"noopener\" target=\"_blank\">limespot.com/shopify</a> and <a href=\"https://apps.shopify.com/limespot\" rel=\"noopener\" target=\"_blank\">apps.shopify.com/limespot</a>, read 16 Dec 2026 (the $299 and $899 steps are from our browser read of every slider step on 14 Dec 2026). <a href=\"https://www.rebuyengine.com/pricing\" rel=\"noopener\" target=\"_blank\">rebuyengine.com/pricing</a> and <a href=\"https://apps.shopify.com/rebuy\" rel=\"noopener\" target=\"_blank\">apps.shopify.com/rebuy</a>, read 16 Dec 2026. Savings, yearly figures and the $158 combined price are our arithmetic.",
+            "See you Monday, Ali"
+          ]
+        ]
+      ],
+      "related": [
+        [
+          "rebuy-vs-limespot-pricing.html",
+          "Rebuy vs LimeSpot pricing"
+        ],
+        [
+          "rebuy-pricing.html",
+          "Rebuy pricing"
+        ],
+        [
+          "limespot-pricing.html",
+          "LimeSpot pricing"
+        ],
+        [
+          "rebuy-alternatives.html",
+          "Rebuy alternatives by real cost"
+        ],
+        [
+          "shopify-ai-search-apps.html",
+          "Shopify AI search & recommendation apps"
+        ]
+      ]
+    },
+    {
+      "slug": "searchanises-70-off-ends-24-dec-read",
+      "date": "16 Dec 2026",
+      "iso": "2026-12-16",
+      "kind": "The Fine Print",
+      "title": "Searchanise’s 70% off ends 24 Dec. Read the catch",
+      "html_title": "Searchanise’s 70% off ends 24 Dec. Read the catch | Stillprice",
+      "description": "It's the first month only, for new users. After that a 5,000-product store is on Essential at $39 a month.",
+      "thesis": "It's the first month only, for new users. After that a 5,000-product store is on Essential at $39 a month.",
+      "dek": "It's the first month only, for new users. After that a 5,000-product store is on Essential at $39 a month.",
+      "checked": "14 Dec 2026",
+      "conflict": "Searchanise and Gorgias are affiliate apps for us. This post links to official pages with no tracking, and affiliate status never changes prices, verdicts or sort order.",
+      "substack": "https://stillprice.substack.com/p/searchanises-70-off-ends-24-dec-read",
+      "sections": [
+        [
+          "_intro",
+          [
+            "Searchanise's 70% off covers <b>one month</b>, for <b>new users only</b>, and ends <b>24 Dec 2026</b>. From month two, a 5,000-product store pays the <b>$39</b> Essential list price, or <b>$33</b> a month if it pays <b>$396</b> for the year.",
+            "The banner on <a href=\"https://searchanise.io/pricing/\" rel=\"noopener\" target=\"_blank\">Searchanise's pricing page</a> this morning reads: \"70% off your first month. New users only &#8226; Ends December 24, 2026.\" The code is printed right under it: 70OFFDEC26.",
+            "It's a real discount. It's also smaller than it looks. Here is the fine print, in numbers.",
+            "<b>1. It's one month. The bill is every month.</b>",
+            "Searchanise bills by product count, not by searches. List prices, monthly billing, read on 16 Dec 2026:",
+            "<ul><li>Basic: $19 (up to 1,500 products)</li><li>Essential: $39 (up to 7,500)</li><li>Advanced: $89</li><li>Growth: $139</li><li>Pro: $209</li><li>Premium: $349</li></ul>",
+            "Our medium sample store has 5,000 products, so it lands on Essential at $39. The promo changes one of those months. The other eleven are full price.",
+            "<b>2. Annual billing beats the promo over a year.</b>",
+            "Essential is $39 a month, or $396 a year ($33 a month). Paying monthly for 12 months is 12 &#215; $39 = $468. Annual is $396. That's <b>$72 a year</b> saved, every year, with no deadline. 70% off one $39 month is, by definition, less than one $39 month, so it can't match $72.",
+            "The banner doesn't say whether the code works on annual plans. Check at checkout before you assume it does.",
+            "<b>3. There's already a 14-day free trial.</b>",
+            "Every paid plan on the <a href=\"https://apps.shopify.com/searchanise\" rel=\"noopener\" target=\"_blank\">Shopify App Store listing</a> shows a 14-day free trial. If you're only testing, the trial may be all you need. The banner doesn't say how the code and the trial combine, so read checkout carefully.",
+            "<b>4. Watch the product cliff.</b>",
+            "The tiers jump with catalog size. At 7,501 products you move from $39 to $89. If your catalog is near a line, count before you pick a plan, not after the first invoice.",
+            "<b>5. You might not need a paid plan at all.</b>",
+            "Stores with up to 25 products fit Searchanise's free plan. And if you only need filters, synonyms and boosts, Shopify Search &amp; Discovery does that for $0.",
+            "<b>What to do today</b>",
+            "<ol><li>Count your active products in Shopify admin. That number picks your tier.</li><li>If you only need filters and synonyms, try Shopify Search &amp; Discovery first. It's free.</li><li>If you want Searchanise, start the 14-day trial before 24 Dec so the code is still live when you decide.</li><li>If you'll keep it, compare 12 &#215; the monthly price with the annual price. On Essential, that gap is $72.</li></ol>",
+            "Every number, with sources: <a href=\"/searchanise-pricing\">Searchanise pricing on Stillprice</a> &#183; <a href=\"/shopify-ai-search-apps\">All search &amp; recommendation apps, three store sizes</a>",
+            "Sources, read on 16 Dec 2026: <a href=\"https://searchanise.io/pricing/\" rel=\"noopener\" target=\"_blank\">searchanise.io/pricing</a> (banner, code, monthly and annual prices) and <a href=\"https://apps.shopify.com/searchanise\" rel=\"noopener\" target=\"_blank\">apps.shopify.com/searchanise</a> (product limits, $396 a year, 14-day trial). The $468 and $72 figures are our arithmetic.",
+            "See you Thursday, Ali"
+          ]
+        ]
+      ],
+      "related": [
+        [
+          "searchanise-pricing.html",
+          "Searchanise pricing"
+        ],
+        [
+          "searchanise-alternatives.html",
+          "Searchanise alternatives by real cost"
+        ],
+        [
+          "doofinder-vs-searchanise-pricing.html",
+          "Doofinder vs Searchanise pricing"
+        ],
+        [
+          "shopify-ai-search-apps.html",
+          "Shopify AI search & recommendation apps"
+        ]
+      ]
+    },
+    {
+      "slug": "merrows-has-no-seat-fee-and-a-medium",
+      "date": "10 Dec 2026",
+      "iso": "2026-12-10",
+      "kind": "Thursday deep-dive",
+      "title": "Merrows has no seat fee, and a medium store still pays $399",
+      "html_title": "Merrows has no seat fee, and a medium store still pays $399 | Stillprice",
+      "description": "What billing in credits does to a Shopify support bill, next to apps that charge per seat",
+      "thesis": "What billing in credits does to a Shopify support bill, next to apps that charge per seat",
+      "dek": "What billing in credits does to a Shopify support bill, next to apps that charge per seat",
+      "checked": "8 Dec 2026",
+      "conflict": "Merrows was listed at its founder's request and is not a Stillprice affiliate. Gorgias and Searchanise are affiliate apps for us. Affiliate status never changes prices, verdicts or sort order.",
+      "substack": "https://stillprice.substack.com/p/merrows-has-no-seat-fee-and-a-medium",
+      "sections": [
+        [
+          "_intro",
+          [
+            "Hire a third agent and Richpanel's bill for our medium store goes from $438 to $557. HubSpot goes from $420 to $520. Intercom goes from $573 to $612. Merrows stays at $399.",
+            "That is what a credit meter does. We added <a href=\"/merrows-pricing\">Merrows</a> to the ledger on 8 Dec. It charges nothing per seat, so your team size never reaches the invoice. Your customers do."
+          ]
+        ],
+        [
+          "How a credit is counted",
+          [
+            "A web chat or email conversation is 1 credit. An SMS thread is 2. A phone call is 3 for every started 10 minutes, and a quick hang-up or a failure costs 0. A credit is charged only when the AI resolves the conversation or hands it to your team.",
+            "Each plan includes a monthly pool of credits, then extras bill at the plan rate:",
+            "<ul><li>Free: $0, 100 credits, then the AI pauses. There is no overage.</li><li>Starter: $99, 250 credits, then $0.45 each.</li><li>Growth: $399, 1,200 credits, then $0.38 each.</li><li>Scale: $999, 3,500 credits, then $0.32 each.</li></ul>",
+            "Annual billing is $79, $319 and $799 a month. Every figure below is monthly billing."
+          ]
+        ],
+        [
+          "The three store bills",
+          [
+            "On our usual method, which is chat and email only, one credit per conversation, and every conversation billed:",
+            "<ul><li>Small store, 200 conversations: $99. Starter covers 200 of its 250 credits.</li><li>Medium store, 1,000 conversations: $399. Growth covers 1,000 of its 1,200 credits. Starter plus extras would be $436.50.</li><li>Large store, 4,000 conversations: $1,159. Scale's $999 covers 3,500 credits. The other 500 cost $0.32 each, or $160.</li></ul>"
+          ]
+        ],
+        [
+          "Where seats stop mattering",
+          [
+            "Same medium store, 1,000 conversations, from one agent to five:",
+            "<ul><li>Richpanel: $319 to $795. Seats are $119 each, plus the $200 AI minimum.</li><li>HubSpot: $320 to $720. Seats are $100 each.</li><li>Intercom: $534 to $690. Seats are $39 each.</li><li>Merrows: $399 at every headcount.</li></ul>",
+            "With one agent, Richpanel and HubSpot are cheaper than Merrows. At two agents both are over it: $438 and $420. Intercom is over it at one.",
+            "At our large store, with 5 agents and 4,000 conversations, the gap is wider. Merrows is $1,159. Richpanel is $1,395, HubSpot $1,470 and Intercom $2,175."
+          ]
+        ],
+        [
+          "That is not a like-for-like comparison",
+          [
+            "Richpanel, HubSpot and Intercom are helpdesks. They hold your inbox, your tickets and your agents. Merrows is an AI layer, not a full helpdesk, so its $399 sits on top of wherever your team answers. Shopify Inbox is free for basic chat. Gorgias has no per-agent fee either, and its medium-store bill is $1,015.",
+            "The closer comparison is the other apps we track that do not charge per seat. At the medium store:",
+            "<ul><li>Aide: $39</li><li>Chatty: $199</li><li>Zipchat: $300</li><li>Merrows: $399</li></ul>",
+            "At the small store it is Aide $39, Chatty $59.99, Zipchat $80 and Merrows $99. At the large store it is Aide $149, Zipchat $960, Merrows $1,159 and Chatty $1,399.",
+            "So Merrows is the dearest of the four at small and medium sizes, and third at large. That says nothing about how well any of them answers. We have not tested that, and a pricing page cannot."
+          ]
+        ],
+        [
+          "A credit is not a conversation",
+          [
+            "Our $399 assumes the AI touches all 1,000 conversations. Merrows bills only when it resolves one or hands it off. If the AI engages 500 of the 1,000, that is 500 credits, which is Starter at $99 plus 250 extras at $0.45: $211.50. The real bill sits somewhere between the two, and only an invoice will tell you where.",
+            "The channel matters just as much. A thousand SMS threads are 2,000 credits. That is Growth at $399 plus 800 extras at $0.38, or $703, before the $29 SMS add-on. Voice is a $49 add-on and a phone line is $69.",
+            "Watch the plan steps too. Starter plus extras costs more than Growth from 917 conversations a month. Growth plus extras costs more than Scale from 2,779.",
+            "Merrows also sells one-time reload packs: $39 for 100 credits, $99 for 300 and $290 for 1,000. That works out to $0.39, $0.33 and $0.29 a credit, under Starter's $0.45 extra rate. We keep them out of every bill above, because our estimates follow the monthly plans."
+          ]
+        ],
+        [
+          "My verdict",
+          [
+            "Opinion, written by a person. The numbers come from the estimates on this site.",
+            "If your team is growing faster than your order volume, a credit meter is the one that does not charge you for hiring. From two agents up, Merrows undercuts Richpanel and HubSpot on our medium store, but only if you also have somewhere to answer tickets.",
+            "If you have one agent, a seat app is cheaper. In our medium store that is Richpanel at $319 or HubSpot at $320.",
+            "If all you want is an AI layer, Merrows costs more than three other apps at small and medium sizes on our numbers. Ask what the extra money buys before you pay it.",
+            "Before you decide, count the conversations your AI would actually touch, split them by channel, and ask any credit-based app what counts as a hand-off. Then ask whether reload packs are used before the extra-credit rate or after it.",
+            "A seat meter charges you for hiring. A credit meter charges you for being asked.",
+            "Prices are from official pricing pages, monthly billing in USD. Merrows was checked on 8 Dec 2026 and the other apps on 5 Dec 2026. Our stores are 200, 1,000 and 4,000 conversations with 1, 2 and 5 agents. Try your own volume in the <a href=\"/free-calculator\">free calculator</a>, and see the full math on the <a href=\"/merrows-pricing\">Merrows page</a>.",
+            "If you are weighing AI support before January, get the next Stillprice breakdown every Thursday."
+          ]
+        ]
+      ],
+      "related": [
+        [
+          "merrows-pricing.html",
+          "Merrows pricing"
+        ],
+        [
+          "richpanel-pricing.html",
+          "Richpanel pricing"
+        ],
+        [
+          "hubspot-service-hub-pricing.html",
+          "HubSpot Service Hub pricing"
+        ],
+        [
+          "intercom-fin-pricing.html",
+          "Intercom Fin pricing"
+        ],
+        [
+          "shopify-ai-support-apps.html",
+          "Shopify AI support apps"
+        ]
+      ]
+    },
+    {
+      "slug": "price-the-solved-ticket-not-the-ai",
+      "date": "3 Dec 2026",
+      "iso": "2026-12-03",
+      "kind": "Thursday deep-dive",
+      "title": "Price the solved ticket, not the AI rate",
+      "html_title": "Price the solved ticket, not the AI rate | Stillprice",
+      "description": "What one ticket your AI actually closes costs on eight Shopify helpdesks, and why a better bot only saves money on some of them",
+      "thesis": "What one ticket your AI actually closes costs on eight Shopify helpdesks, and why a better bot only saves money on some of them",
+      "dek": "What one ticket your AI actually closes costs on eight Shopify helpdesks, and why a better bot only saves money on some of them",
+      "checked": "30 Nov 2026",
+      "conflict": "Aide was listed at its founder's request and is not a Stillprice affiliate. Gorgias and Searchanise are affiliate apps for us. Affiliate status never changes prices, verdicts or sort order.",
+      "substack": "https://stillprice.substack.com/p/price-the-solved-ticket-not-the-ai",
+      "sections": [
+        [
+          "_intro",
+          [
+            "A Shopify store owner on Reddit did the math out loud. About 1,500 tickets a month, roughly 400 they hoped AI would resolve, and an estimate of \"$500+/month\" for it. Their question: is it worth it at that volume?",
+            "In a Shopify Community thread about growing support, one reply put the fix in five words: price the questions, not the seats.",
+            "So we did. One store, eight helpdesks, one number: the whole monthly bill divided by the tickets the AI actually solves."
+          ]
+        ],
+        [
+          "The rate card is the fine print",
+          [
+            "Our medium store gets 1,000 conversations a month and has 2 agents. The AI solves half of them, so 500 tickets. All figures are monthly billing in USD, from the official pricing pages we last checked on 30 Nov 2026.",
+            "<em>Chart: each app's published AI rate next to its whole monthly bill divided by 500 solved tickets. Source: Stillprice estimates from official pricing pages checked 30 Nov 2026.</em>",
+            "The gap between the bars is what the rate leaves out: seats, plan fees and minimums.",
+            "<b>Richpanel</b> has the lowest rate, <b>$0.20</b> per AI conversation, and the lowest real price in this half-solved case, <b>$0.76</b> per solved ticket. Two <b>$89</b> seats and a <b>$200</b> monthly AI minimum come first, so the bill is <b>$378</b>.",
+            "<b>HubSpot</b> charges <b>$0.50</b> per resolution and lands at <b>$0.84</b>. That rate needs Professional seats at <b>$100</b> each, and the <b>$1,500</b> one time onboarding fee is not in these figures.",
+            "<b>Re:amaze</b> charges <b>$0.85</b> per resolution and lands at <b>$0.95</b>. Its <b>$29</b> seats are cheap, so the rate is most of the bill.",
+            "<b>Freshdesk</b> lands at <b>$1.06</b> on its annual seat price. Its monthly seat price is not public, so the real monthly figure is higher.",
+            "<b>Intercom</b> charges <b>$0.99</b> per outcome and lands at <b>$1.15</b>. An outcome is not quite a resolution: a handoff through a Fin workflow counts too.",
+            "<b>Gorgias</b> lands at <b>$2.03</b>. Pro is <b>$550</b> and includes 2,000 tickets and 190 AI interactions. The other 310 cost <b>$1.50</b> each, so the bill is <b>$1,015</b>.",
+            "<b>Zendesk</b> charges <b>$2.00</b> per resolution pay-as-you-go and lands at <b>$2.24</b>. Committed resolutions are <b>$1.50</b>.",
+            "<b>Siena</b> charges <b>$0.90</b> per automated ticket plus a <b>$750</b> platform fee: <b>$2.40</b>, before support fees it does not publish.",
+            "Now the honest part. This divides the whole bill, including the helpdesk your team uses for the other 500 tickets. It is not an AI-only price, and it does not reward Gorgias for charging nothing per agent. It is the number that tells you whether the AI pays for itself."
+          ]
+        ],
+        [
+          "A better bot only gets cheaper on some meters",
+          [
+            "Half is our assumption. Your AI might solve 20% in month one and 80% after tuning. So we moved only that.",
+            "<em>Chart: the same store's whole bill per AI solved ticket as the share the AI solves goes from 20% to 80%. Source: Stillprice estimates from official pricing pages checked 30 Nov 2026.</em>",
+            "Per-resolution meters move only a little. Re:amaze goes from <b>$1.10</b> per solved ticket at 20% to <b>$0.91</b> at 80%. Intercom goes from <b>$1.38</b> to <b>$1.09</b>, and Zendesk from <b>$2.59</b> to <b>$2.15</b>. You pay for every success, so more success means a bigger bill.",
+            "Richpanel is the reverse. Its meter counts every conversation its AI joins. If its AI joins all 1,000 conversations, that is exactly the <b>$200</b> minimum. The bill stays <b>$378</b> whatever the bot solves. At 20% that is <b>$1.89</b> per solved ticket, worse than Re:amaze or Intercom. At 80% it is <b>$0.47</b>, the lowest on the chart.",
+            "The bills cross in a narrow band. Richpanel's <b>$378</b> drops below Intercom once the AI solves 304 of 1,000 conversations, below Re:amaze at 387 and below HubSpot at 416."
+          ]
+        ],
+        [
+          "Our verdict",
+          [
+            "If you do not know yet how much your AI will solve, buy a per-resolution meter. A weak month costs you less. Of those, HubSpot and Re:amaze were the cheapest per solved ticket in our numbers, both under <b>$1</b> at half.",
+            "If you have measured it and your AI solves more than about three or four in ten, depending on which app you compare against, a flat meter like Richpanel's gets cheaper with every ticket it closes.",
+            "Either way, do what the Community thread said before you compare apps. Export a month of tickets and count the order status, returns and shipping questions. That count is roughly the most any AI can solve for you, and it tells you which chart line you are on.",
+            "Then ask each vendor what counts as solved. Intercom counts workflow handoffs. Gorgias counts each AI interaction as a ticket too. Those definitions move your real price more than the rate does.",
+            "Each app's full math is on its page: <a href=\"/richpanel-pricing\">Richpanel</a>, <a href=\"/hubspot-service-hub-pricing\">HubSpot</a>, <a href=\"/reamaze-pricing\">Re:amaze</a>, <a href=\"/freshdesk-pricing\">Freshdesk</a>, <a href=\"/intercom-fin-pricing\">Intercom</a>, <a href=\"/gorgias-pricing\">Gorgias</a>, <a href=\"/zendesk-pricing\">Zendesk</a>, <a href=\"/siena-ai-pricing\">Siena</a>. To try your own volume, use the <a href=\"/free-calculator\">free calculator</a>. Official pricing: <a href=\"https://www.richpanel.com/pricing\" rel=\"noopener\" target=\"_blank\">richpanel.com/pricing</a>, <a href=\"https://www.reamaze.com/pricing\" rel=\"noopener\" target=\"_blank\">reamaze.com/pricing</a>, <a href=\"https://www.zendesk.com/pricing/\" rel=\"noopener\" target=\"_blank\">zendesk.com/pricing</a>, <a href=\"https://www.intercom.com/pricing\" rel=\"noopener\" target=\"_blank\">intercom.com/pricing</a>, <a href=\"https://www.gorgias.com/pricing\" rel=\"noopener\" target=\"_blank\">gorgias.com/pricing</a>.",
+            "If you are deciding on AI support before January, get the next Stillprice breakdown every Thursday."
+          ]
+        ]
+      ],
+      "related": [
+        [
+          "shopify-ai-support-apps.html",
+          "Shopify AI support apps"
+        ],
+        [
+          "free-calculator.html",
+          "Free AI support cost calculator"
+        ],
+        [
+          "gorgias-pricing.html",
+          "Gorgias pricing"
+        ],
+        [
+          "tidio-pricing.html",
+          "Tidio pricing"
+        ],
+        [
+          "intercom-fin-pricing.html",
+          "Intercom Fin pricing"
+        ]
+      ]
+    },
+    {
       "slug": "black-friday-ai-app-bill",
       "date": "19 Nov 2026",
       "iso": "2026-11-19",
@@ -146,6 +543,88 @@
       "og": "essays-black-friday-ai-app-bill-og-1200x630.png",
       "footer_html": "<div class=callout><b>Prices checked 9 Nov 2026</b> on official pricing pages, monthly billing unless noted (HubSpot seat prices 26 Oct 2026). Chatty and Gorgias were rechecked on 19 Nov 2026. Rebuy and Aide were reread on 9 Nov 2026 for this essay. The 2x month is our assumption, not a forecast. Prices change, so check the linked pages for current prices. <b>Conflict:</b> Searchanise and Gorgias are affiliate apps for us. If you sign up through our links we earn a commission. Searchanise comes out flat in a Black Friday month here because it bills by product count, and that would be true whether or not we had a link. Gorgias is shown at the prices on its own plan cards, the same figures our Gorgias page uses. The numbers come from the same published prices and the same math as every other app. Affiliate status never changes a verdict. See our <a href=\"principles.html\">principles</a> and <a href=\"disclosure.html\">disclosure</a>.</div>",
       "afterword": "<p><b>Put your own Black Friday volume into the <a href=\"free-calculator.html\">free calculator</a>.</b> It covers support apps.</p><p>Want a second pair of eyes on your stack before the busy month? See the <a href=\"stack-audit.html\">Stack Audit</a>.</p>"
+    },
+    {
+      "slug": "a-39-ai-plan-is-not-1000-solved-tickets",
+      "date": "12 Nov 2026",
+      "iso": "2026-11-12",
+      "kind": "Thursday deep-dive",
+      "title": "A $39 AI plan is not 1,000 solved tickets",
+      "html_title": "A $39 AI plan is not 1,000 solved tickets | Stillprice",
+      "description": "Before Black Friday, count the replies and drafts your support plan actually bills for",
+      "thesis": "Before Black Friday, count the replies and drafts your support plan actually bills for",
+      "dek": "Before Black Friday, count the replies and drafts your support plan actually bills for",
+      "checked": "9 Nov 2026",
+      "conflict": "Aide was listed at its founder's request and is not a Stillprice affiliate. Gorgias and Searchanise are affiliate apps for us. Affiliate status never changes prices, verdicts or sort order.",
+      "substack": "https://stillprice.substack.com/p/a-39-ai-plan-is-not-1000-solved-tickets-6a4",
+      "sections": [
+        [
+          "_intro",
+          [
+            "Aide charges $39 a month for 1,000 AI replies. That is not a promise to solve 1,000 customer problems.",
+            "The difference matters before Black Friday. A conversation can need several replies. An AI draft can use up allowance even when a human finishes the job. And a plan with no seat fees can still have a growing usage bill.",
+            "A question on r/shopify gets to the point: what happens to the cost when a support ticket needs human help? That is a better buying question than how many tickets an AI can \"handle.\"",
+            "The answer starts with what gets counted, not what gets solved."
+          ]
+        ],
+        [
+          "The draft can count too",
+          [
+            "Aide is a recent addition to the Stillprice ledger. I rechecked its public pricing page on 11 Nov 2026 instead of taking the entry price as the whole bill.",
+            "The page says a customer message counts when Aide writes a reply or a draft for it, sent or not. A draft followed by a sent reply to that same message counts once, not twice. A handoff carrying an AI draft counts. A handoff where Aide wrote nothing does not.",
+            "Copilot drafts, rewrites, summaries and translations also count as AI replies. Your team's own replies and notes do not.",
+            "That is not unfair on its own. Drafting is work. But \"a person took over\" does not always mean \"no AI usage charge.\" Count the work the meter sees."
+          ]
+        ],
+        [
+          "Keep the conversations fixed",
+          [
+            "Here is an illustrative budget for 1,000 conversations in a month. It is a scenario, not a measured average or a forecast of Black Friday traffic. All prices are USD on monthly billing.",
+            "<em>Chart: the same 1,000 conversations, different AI reply demand. Illustrative plan choices using Aide's public prices checked 11 Nov 2026. Additional Copilot work would use the same allowance.</em>",
+            "At <b>1,000 AI replies</b>, Starter costs <b>$39</b>. Its included allowance covers the demand.",
+            "At <b>1,400 AI replies</b>, Starter costs <b>$99</b>. That is the $39 base plus 400 extra replies at $0.15 each. The extra replies add $60 without adding a single customer conversation.",
+            "At <b>2,000 AI replies</b>, Pro's <b>$149</b> base covers the demand. Pro includes <b>4,000 AI replies</b>, so the same $149 would still cover all 4,000.",
+            "None of these figures tells you how many issues were solved. They tell you what those reply totals cost on those plans. Service quality needs its own test."
+          ]
+        ],
+        [
+          "An allowance is not a ceiling",
+          [
+            "One correction. Our ledger entry, checked on 4 Nov, said AI pauses when the reply allowance runs out. The current page, rechecked on 11 Nov, describes paid overages instead. Free still pauses at its allowance. Paid plans keep answering until their cap.",
+            "The Stillprice calculator and the worked examples here now use the current page for paid overages, not the 4 Nov pause assumption.",
+            "On Starter, extra replies are capped at $110 a month. At the cap AI pauses, so a Starter month tops out at $149. Before you rely on the cap, decide who answers when AI pauses. A predictable bill is useful. An unexpected human queue is still work.",
+            "Our <a href=\"/free-calculator\">free calculator</a> explains the comparison assumptions."
+          ]
+        ],
+        [
+          "My verdict",
+          [
+            "If you expect to stay within 1,000 AI replies, $39 is a useful starting budget. If your forecast is nearer 1,400, budget $99 on Starter rather than quoting the entry price. If you need 2,000 to 4,000, the $149 Pro allowance is the relevant example here.",
+            "Those are budgets, not an endorsement of response quality or a reason to switch helpdesks before peak season.",
+            "For your current tool, export a recent month's usage. Separate customer conversations, AI replies, AI drafts and actual resolutions. Then check which of those show up on the invoice. Ask what happens at the limit before you hit it.",
+            "No seat fee is not the same as no usage risk.",
+            "If this saved you a pricing surprise, get the next Stillprice breakdown every Thursday."
+          ]
+        ]
+      ],
+      "related": [
+        [
+          "aide-pricing.html",
+          "Aide pricing"
+        ],
+        [
+          "shopify-ai-support-apps.html",
+          "Shopify AI support apps"
+        ],
+        [
+          "free-calculator.html",
+          "Free AI support cost calculator"
+        ],
+        [
+          "methodology.html",
+          "How we calculate"
+        ]
+      ]
     },
     {
       "slug": "free-search-first-then-pay-by-product",
@@ -307,6 +786,66 @@
     }
   ],
   "issues": [
+    {
+      "date": "14 Dec 2026",
+      "title": "The Ledger: LimeSpot's medium-store bill is $299, up from $149.99",
+      "dek": "LimeSpot swapped two price tables for one revenue slider, and all three sample bills went up.",
+      "substack": "https://stillprice.substack.com/p/the-ledger-limespots-medium-store",
+      "site": [
+        "limespot-pricing.html",
+        "LimeSpot pricing"
+      ]
+    },
+    {
+      "date": "7 Dec 2026",
+      "title": "The Ledger: Richpanel's medium-store bill is $438, up from $378",
+      "dek": "Richpanel moved seats to $119 and Siena AI stopped publishing prices.",
+      "substack": "https://stillprice.substack.com/p/the-ledger-richpanels-medium-store-bec",
+      "site": [
+        "richpanel-pricing.html",
+        "Richpanel pricing"
+      ]
+    },
+    {
+      "date": "1 Dec 2026",
+      "title": "The Ledger: Chatty is $199 again for a medium store",
+      "dek": "Chatty's overage returned to $0.40 per AI conversation, and Basic costs more than Pro from 223 chats.",
+      "substack": "https://stillprice.substack.com/p/the-ledger-chatty-is-199-again-for",
+      "site": [
+        "chatty-pricing.html",
+        "Chatty pricing"
+      ]
+    },
+    {
+      "date": "24 Nov 2026",
+      "title": "The Ledger: Your email bill can rise while your list stays flat",
+      "dek": "We added Klaviyo, Omnisend and Postscript, with the math at three store sizes.",
+      "substack": "https://stillprice.substack.com/p/the-ledger-your-email-bill-can-rise",
+      "site": [
+        "shopify-ai-email-sms-apps.html",
+        "Email & SMS pricing"
+      ]
+    },
+    {
+      "date": "16 Nov 2026",
+      "title": "The Ledger: Richpanel's medium-store bill is now $378, down from $478",
+      "dek": "Two official pages moved this week: Richpanel's seat math and HubSpot Starter's $10 seat.",
+      "substack": "https://stillprice.substack.com/p/the-ledger-richpanels-medium-store",
+      "site": [
+        "richpanel-pricing.html",
+        "Richpanel pricing"
+      ]
+    },
+    {
+      "date": "9 Nov 2026",
+      "title": "The Ledger: Rebuy now publishes its prices, and 1,000 orders costs $69",
+      "dek": "Four Rebuy packages, one bundle discount, and a bill set by last month's orders.",
+      "substack": "https://stillprice.substack.com/p/the-ledger-rebuy-now-publishes-its",
+      "site": [
+        "rebuy-pricing.html",
+        "Rebuy pricing"
+      ]
+    },
     {
       "date": "3 Nov 2026",
       "title": "Free: what Gorgias and Chatty would really bill you",

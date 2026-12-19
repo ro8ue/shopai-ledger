@@ -1,0 +1,154 @@
+(function(){
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function em(x){
+  if(x===null||x===undefined)return 'Not public';
+  var r=Math.round(x*100)/100;
+  if(Math.abs(r-Math.round(r))<1e-9)return '$'+Math.round(r).toLocaleString('en-US');
+  return '$'+r.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+function n(x){return Math.round(x).toLocaleString('en-US');}
+
+function kSms(K, texts, ratio){
+  if(texts<=0)return {cost:0, credits:0, cap:0, note:'No SMS selected ($5 of mobile messages included in paid Email plan).'};
+  var need=Math.ceil(texts*ratio);
+  var tiers=K.sms_spend_tiers_used.concat(K.sms_spend_examples.map(function(x){return [x[1],x[0]];}));
+  tiers.sort(function(a,b){return a[0]-b[0];});
+  for(var i=0;i<tiers.length;i++){
+    if(tiers[i][0]>=need){
+      return {cost:tiers[i][1], credits:need, cap:tiers[i][0], note:n(texts)+' US texts × '+ratio+' = '+n(need)+' credits → '+em(tiers[i][1])+'/mo spend tier (up to '+n(tiers[i][0])+' credits, carrier fees included).'};
+    }
+  }
+  return {cost:null, credits:need, cap:null, note:n(texts)+' US texts × '+ratio+' = '+n(need)+' credits, above the highest verified spend tier we track ('+n(tiers[tiers.length-1][0])+' credits). Check Klaviyo\x27s official calculator.'};
+}
+
+function oTier(O, contacts){
+  var best=O.tiers_used[0];
+  for(var i=0;i<O.tiers_used.length;i++){
+    if(O.tiers_used[i][0]<=contacts)best=O.tiers_used[i];
+  }
+  return best;
+}
+
+function oSms(O, texts){
+  if(texts<=0)return {cost:0, rate:0, note:'No SMS selected.'};
+  var rate=O.sms_rates[0][1];
+  for(var step=0;step<4;step++){
+    var spend=texts*rate;
+    var nr=O.sms_rates[0][1];
+    for(var i=0;i<O.sms_rates.length;i++){
+      if(spend>=O.sms_rates[i][0])nr=O.sms_rates[i][1];
+    }
+    rate=nr;
+  }
+  var raw=texts*rate;
+  return {cost:Math.round(raw), raw:raw, rate:rate, note:n(texts)+' US texts × $'+rate+' = '+em(raw)+' (rounded to '+em(Math.round(raw))+'; carrier fees not stated).'};
+}
+
+function pBest(P, texts){
+  if(texts<=0)return {plan:'Starter', total:0, msg:0, carrier:0, base:0, note:'No SMS selected.'};
+  var names=['Starter','Growth','Professional'];
+  var out=[];
+  for(var i=0;i<names.length;i++){
+    var nm=names[i];
+    var p=P.plans[nm];
+    var base=p[0], rate=p[1], floor=p[2];
+    var msg=texts*rate, carrier=texts*P.carrier_sms;
+    var total=Math.max(floor, base+msg+carrier);
+    out.push({plan:nm, base:base, rate:rate, floor:floor, msg:msg, carrier:carrier, total:Math.round(total*100)/100});
+  }
+  out.sort(function(a,b){return a.total-b.total;});
+  var b=out[0];
+  var note=b.plan+': '+em(b.base)+' base + '+n(texts)+' × $'+b.rate+' ('+em(b.msg)+') + '+n(texts)+' × $'+P.carrier_sms+' avg US carrier ('+em(b.carrier)+')'+(b.floor>0&&b.total===b.floor?' → '+em(b.floor)+' minimum':'')+'.';
+  return {plan:b.plan, total:b.total, note:note, all:out};
+}
+
+function render(){
+  var D=window.SP_EMAILSMS; if(!D)return;
+  var profiles=parseInt($('kc-profiles').value,10);
+  var kPlan=$('kc-plan').value;
+  var texts=Math.max(0,Math.min(90000,parseInt($('kc-sms').value,10)||0));
+  var sender=$('kc-sender').value;
+  var ratio=sender==='shortcode'?D.klaviyo.us_shortcode_ratio:D.klaviyo.us_tollfree_ratio;
+
+  var kEmail=kPlan==='marketing'?D.klaviyo.marketing_plan[String(profiles)]:D.klaviyo.email_plan[String(profiles)];
+  var ks=kSms(D.klaviyo, texts, ratio);
+  var kTotal=ks.cost===null?null:(kEmail+ks.cost);
+
+  var ot=oTier(D.omnisend, profiles);
+  var oEmail=texts>0?ot[2]:ot[1];
+  var oPlanName=texts>0?'Pro (required for SMS)':'Standard (email only)';
+  var os=oSms(D.omnisend, texts);
+  var oTotal=oEmail+os.cost;
+
+  var pb=pBest(D.postscript, texts);
+
+  var diffHtml='';
+  if(kTotal!==null){
+    var diff=kTotal-oTotal;
+    if(diff>0)diffHtml='Omnisend is '+em(diff)+'/mo lower ('+em(oTotal)+'/mo vs '+em(kTotal)+'/mo).';
+    else if(diff<0)diffHtml='Klaviyo is '+em(-diff)+'/mo lower ('+em(kTotal)+'/mo vs '+em(oTotal)+'/mo).';
+    else diffHtml='Klaviyo and Omnisend tie at '+em(kTotal)+'/mo.';
+  }else{
+    diffHtml='SMS credits exceed the highest verified Klaviyo spend tier we track. Omnisend comes out to '+em(oTotal)+'/mo.';
+  }
+
+  $('kc-head').innerHTML=
+    '<p class=eyebrow style="margin:0 0 8px">Estimated Klaviyo bill · '+n(profiles)+' active profiles'+(texts>0?' · '+n(texts)+' US SMS/mo':' · email only')+'</p>'+
+    '<p class=big>Klaviyo '+(kPlan==='marketing'?'Marketing':'Email')+' <span>'+(kTotal===null?'Check Klaviyo calculator':em(kTotal)+'/mo')+'</span></p>'+
+    '<p class=muted style="margin:0">'+esc(diffHtml)+(texts>0?' Postscript (SMS only, no email): '+em(pb.total)+'/mo on '+esc(pb.plan)+'.':'')+'</p>';
+
+  var rows=[
+    {
+      name:'Klaviyo ('+(kPlan==='marketing'?'Marketing':'Email')+(texts>0?' + US SMS':'')+')',
+      plan:n(profiles)+' active profiles',
+      total:kTotal===null?"<span class='tag np'>Check calculator</span>":em(kTotal),
+      math:[
+        (kPlan==='marketing'?'Marketing':'Email')+' plan at '+n(profiles)+' active profiles: '+em(kEmail)+'/mo',
+        ks.note,
+        'AI add-ons (beyond $10/mo Composer & 10 Customer Agent resolutions) not included.'
+      ],
+      url:'https://www.klaviyo.com/pricing',
+      checked:D.klaviyo.checked,
+      detail:'/klaviyo-pricing'
+    },
+    {
+      name:'Omnisend ('+oPlanName+(texts>0?' + US SMS':'')+')',
+      plan:n(profiles)+' contacts',
+      total:em(oTotal),
+      math:[
+        oPlanName+' at '+n(profiles)+' contacts: '+em(oEmail)+'/mo',
+        os.note,
+        'List price (excludes 30% first-3-months intro promo).'
+      ],
+      url:'https://www.omnisend.com/pricing/',
+      checked:D.omnisend.checked,
+      detail:'/omnisend-pricing'
+    },
+    {
+      name:'Postscript (SMS only)',
+      plan:texts>0?pb.plan+' (no email)':'No SMS selected',
+      total:em(pb.total),
+      math:[
+        pb.note,
+        'Postscript does not publish email pricing, so this is SMS only (not like-for-like with Klaviyo + email).',
+        'Optional AI Plan is +$699/mo extra.'
+      ],
+      url:'https://postscript.io/pricing',
+      checked:D.postscript.checked,
+      detail:'/postscript-pricing'
+    }
+  ];
+
+  $('kc-rows').innerHTML=rows.map(function(r,idx){
+    return '<details class=crow'+(idx===0?' open':'')+'><summary><span class=cn>'+esc(r.name)+'</span><span class=cp>'+esc(r.plan)+'</span><b class=ct>'+r.total+'</b></summary><ul>'+r.math.map(function(l){return '<li>'+esc(l)+'</li>';}).join('')+'</ul><p class=muted style="margin:6px 0 0;font-size:14px"><a href="'+esc(r.detail)+'">Full breakdown</a> · <a href="'+esc(r.url)+'" rel="nofollow noopener" target="_blank">Official pricing</a> · checked '+esc(r.checked)+'</p></details>';
+  }).join('');
+}
+
+document.addEventListener('DOMContentLoaded',function(){
+  ['kc-profiles','kc-plan','kc-sender'].forEach(function(id){$(id).addEventListener('change',render);});
+  $('kc-slide').addEventListener('input',function(){$('kc-sms').value=this.value;render();});
+  $('kc-sms').addEventListener('input',function(){$('kc-slide').value=this.value;render();});
+  render();
+});
+})();

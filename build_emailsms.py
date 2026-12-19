@@ -58,7 +58,10 @@ ECOMPS = [("klaviyo", "omnisend"), ("klaviyo", "postscript"), ("omnisend", "post
 ENAME = {"klaviyo": "Klaviyo", "omnisend": "Omnisend", "postscript": "Postscript"}
 def ecs(x, y): return f"{x}-vs-{y}-pricing.html"
 def compare_links(slug=None):
-    return " · ".join(f"<a href='{ecs(x, y)}'>{ENAME[x]} vs {ENAME[y]} pricing</a>" for x, y in ECOMPS if slug is None or slug in (x, y))
+    bits = [f"<a href='{ecs(x, y)}'>{ENAME[x]} vs {ENAME[y]} pricing</a>" for x, y in ECOMPS if slug is None or slug in (x, y)]
+    if slug is None or slug == "klaviyo":
+        bits += ["<a href='klaviyo-alternatives.html'>Klaviyo alternatives</a>", "<a href='klaviyo-cost-calculator.html'>Klaviyo cost calculator</a>"]
+    return " · ".join(bits)
 def ext(u, label): return f"<a href='{e(u)}' rel='nofollow noopener' target='_blank'>{e(label)}</a>"
 def vbox(app, suits, over, gotchas, bottom, over_label="Who overpays, and why."):
     g = "".join(f"<li>{x}</li>" for x in gotchas)
@@ -293,4 +296,51 @@ page(ELAND, "What Shopify AI Email and SMS Apps Really Cost | Stillprice",
  + "<h2>What about Attentive?</h2><p>Attentive does not publish prices. Its " + ext("https://www.attentive.com/pricing", "pricing page") + " says pricing depends on message volume, list size, channels and AI products. It points to a demo. We track it as not public and do not guess.</p>"
  + faqh(hfaq) + NEWS,
  head=faqp(hfaq) + ld(itemlist("Shopify AI email and SMS apps", [{"name": "Klaviyo", "slug": "klaviyo"}, {"name": "Omnisend", "slug": "omnisend"}, {"name": "Postscript", "slug": "postscript"}], lambda a: f"{a['slug']}-pricing.html"), crumbs(("Stillprice", "index.html"), ("Email & SMS apps", ELAND))),
+ footer_checked=EC["checked"])
+
+
+# ---- Klaviyo alternatives
+_kat = "Klaviyo Alternatives 2026: Real Monthly Cost for Shopify Stores | Stillprice"
+_kad = f"Klaviyo alternatives for Shopify compared on real monthly cost at three store sizes: Omnisend (email + US SMS), Postscript (SMS only), and Attentive (quote only). Checked {ECK}."
+_ka_rows = "".join([
+    hub_row("Omnisend", "omnisend-pricing.html", "Email + SMS", "Contacts + SMS credits (Pro)", [em(o["total"]) for o in OL], "Email + US SMS"),
+    hub_row("Postscript", "postscript-pricing.html", "SMS (email not public)", "Platform + per text + carrier", [ap(p["Starter"]["total"]) for p in PL], "SMS only"),
+    hub_row("Attentive", "shopify-ai-email-sms-apps.html", "Email + SMS", "Quote only", ["Not public", "Not public", "Not public"], "No public prices"),
+])
+_ka_faq = [
+    ("What is the cheapest Klaviyo alternative for Shopify email and SMS?",
+     f"Of the email and SMS apps we track with public prices, Omnisend is lower than Klaviyo at every size: {em(OL[0]['total'])} vs {em(KL[0]['total'])} for a small store, {em(OL[1]['total'])} vs {em(KL[1]['total'])} for a medium store, and {em(OL[2]['total'])} vs {em(KL[2]['total'])} for a large store (Email + US SMS). Prices checked {ECK}."),
+    ("Can Postscript replace Klaviyo?",
+     f"For SMS, yes. Postscript Starter costs $49, {ap(PL[1]['Starter']['total'])}, and {ap(PL[2]['Starter']['total'])} a month across our three store sizes including average US carrier fees. However, Postscript does not publish email pricing, so it is not a like-for-like replacement for Klaviyo's email + SMS bundle."),
+    ("Why is Attentive marked Not public?",
+     "Attentive does not publish self-serve pricing on its website and directs merchants to a sales demo. Stillprice never guesses unpublished prices."),
+]
+page("klaviyo-alternatives.html", _kat, _kad,
+ f"{CRUMB}Klaviyo alternatives</p><h1>Klaviyo alternatives, compared on real cost</h1>"
+ f"<p class=lead>On our assumptions (email + US SMS), Klaviyo costs <b>{em(KL[0]['total'])}</b> a month for a small store, <b>{em(KL[1]['total'])}</b> for a medium store, and <b>{em(KL[2]['total'])}</b> for a large store (<a href='klaviyo-pricing.html'>see the math</a>). Here is how the alternatives we track compare for the same store.</p>{HERO_END}"
+ f"{esizes()}{size_controls()}<div class=tw><table class=cmp>{hub_head('App')}<tbody>{_ka_rows}</tbody></table></div></div>"
+ f"<p class=muted>Omnisend is like-for-like (email + US SMS on Pro). Postscript is priced as SMS only because its email prices are not published. Attentive is quote-only. Run your own SMS volume in the <a href='klaviyo-cost-calculator.html'>Klaviyo cost calculator</a>, or read <a href='klaviyo-vs-omnisend-pricing.html'>Klaviyo vs Omnisend</a> and <a href='klaviyo-vs-postscript-pricing.html'>Klaviyo vs Postscript</a>.</p>"
+ + faqh(_ka_faq) + NEWS,
+ head=faqp(_ka_faq) + ld(webpage("klaviyo-alternatives.html", _kat, _kad, EC["checked"]), crumbsld("klaviyo-alternatives.html", "Klaviyo alternatives")),
+ footer_checked=EC["checked"])
+
+# ---- Klaviyo cost calculator (uses verified official tiers from data/emailsms_apps.json)
+(O / "klaviyo-calc.js").write_text((R / "assets/klaviyo-calc.js").read_text())
+_kct = "Klaviyo Cost Calculator for Shopify (2026): Email + US SMS vs Omnisend & Postscript | Stillprice"
+_kcd = f"Estimate your monthly Klaviyo bill for email and US SMS using hand-checked official pricing tiers (checked {ECK}), side by side with Omnisend and Postscript."
+page("klaviyo-cost-calculator.html", _kct, _kcd,
+ f"{CRUMB}Klaviyo cost calculator</p><h1>Klaviyo <em>cost calculator</em></h1>"
+ f"<p class=lead>Pick a hand-checked active profile tier and dial in your monthly US SMS volume to compare Klaviyo (Email or Marketing plan) against Omnisend and Postscript, with the exact math shown.</p>{HERO_END}"
+ f"""<div class="calc box"><div class=cin>
+<div class=cpair><div><label for=kc-profiles>Active profiles (hand-checked official tiers)</label><select id=kc-profiles><option value="2500">2,500 active profiles (Small store)</option><option value="15000" selected>15,000 active profiles (Medium store)</option><option value="75000">75,000 active profiles (Large store)</option></select></div>
+<div><label for=kc-plan>Klaviyo plan</label><select id=kc-plan><option value="email" selected>Email plan</option><option value="marketing">Marketing plan (Recommended)</option></select></div></div>
+<label for=kc-sms style="margin-top:12px;display:block">Monthly US SMS texts</label><div class=crange><input id=kc-slide type=range min=0 max=90000 step=500 value=18000 aria-label="Monthly US SMS texts"><input id=kc-sms type=number min=0 max=90000 step=500 value=18000 inputmode=numeric></div>
+<div class=cpair><div><label for=kc-sender>Klaviyo US SMS sender type</label><select id=kc-sender><option value="tollfree" selected>Toll-free (1.24 credits / text)</option><option value="shortcode">Short code (1.101 credits / text)</option></select></div></div></div>
+<div id=kc-head class=chead></div></div>
+<h2>Side-by-side breakdown</h2><p class=muted>Tap any app to inspect the exact math. List prices checked by hand {ECK}. Profile tiers are locked to the three official sizes we check weekly because Stillprice never guesses unpublished intermediate tiers.</p>
+<div id=kc-rows class=crows></div>
+<p class=muted>Assumes 1-segment US SMS (under 160 characters, no emoji). Taxes, MMS, international SMS, and AI add-ons excluded. See <a href="klaviyo-pricing.html">Klaviyo pricing</a>, <a href="klaviyo-alternatives.html">Klaviyo alternatives</a>, and <a href="methodology.html#emailsms">how we calculate email &amp; SMS</a>.</p>
+<script>window.SP_EMAILSMS={json.dumps({"klaviyo": K, "omnisend": OM, "postscript": PS})};</script><script src="klaviyo-calc.js" defer></script>"""
+ + NEWS,
+ head=ld({"@context": "https://schema.org", "@type": "WebApplication", "name": "Stillprice Klaviyo Cost Calculator", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": curl("klaviyo-cost-calculator.html"), "description": _kcd, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Stillprice", "url": S["base_url"] + "/"}}, crumbsld("klaviyo-cost-calculator.html", "Klaviyo cost calculator")),
  footer_checked=EC["checked"])
