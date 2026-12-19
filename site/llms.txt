@@ -1,0 +1,78 @@
+# Stillprice
+
+> Independent pricing directory and cost calculators for Shopify AI apps (Customer Support, Search & Recommendations, and Email & SMS). Every price is read by hand from official vendor pricing pages and computed at three standardized store sizes (Small, Medium, Large) with dated sources and full math.
+
+Last updated: 2026-12-14
+
+## Editorial Rules & Disclosures
+- Official pricing links go directly to the vendor with no tracking.
+- Current affiliates: Gorgias (since 18 Oct 2026) and Searchanise (since 24 Oct 2026). Affiliate status never changes prices, math, verdicts, or sort order.
+- Merrows and Aide were listed at their founders' request and are not affiliates.
+- Unpublished prices are marked 'Not public' rather than estimated.
+
+## Key Hubs & Calculators
+- [Home](https://stillprice.com/): Overview and cheapest seven support apps for a medium store
+- [Shopify AI Support Apps](https://stillprice.com/shopify-ai-support-apps): All 15 support apps compared
+- [Shopify AI Search & Recommendation Apps](https://stillprice.com/shopify-ai-search-apps): All 11 search and recommendation apps compared
+- [Shopify AI Email & SMS Apps](https://stillprice.com/shopify-ai-email-sms-apps): Klaviyo, Omnisend, and Postscript compared
+- [Free AI Support Cost Calculator](https://stillprice.com/free-calculator): Interactive calculator for 15 support apps
+- [Klaviyo Cost Calculator](https://stillprice.com/klaviyo-cost-calculator): Interactive calculator for Klaviyo vs Omnisend vs Postscript
+- [Essays & The Ledger](https://stillprice.com/essays): Deep-dive pricing analyses and newsletter archive
+- [Price Moves](https://stillprice.com/price-moves): Dated log of verified vendor price changes
+- [Methodology](https://stillprice.com/methodology): Store sizes, assumptions, and formulas
+- [Disclosure](https://stillprice.com/disclosure): Affiliate and editorial independence policy
+
+## Alternatives Pages
+- [Gorgias Alternatives](https://stillprice.com/gorgias-alternatives)
+- [Tidio Alternatives](https://stillprice.com/tidio-alternatives)
+- [Klaviyo Alternatives](https://stillprice.com/klaviyo-alternatives)
+- [Rebuy Alternatives](https://stillprice.com/rebuy-alternatives)
+- [Searchanise Alternatives](https://stillprice.com/searchanise-alternatives)
+- [Klevu Alternatives](https://stillprice.com/klevu-alternatives)
+- [Boost AI Search Alternatives](https://stillprice.com/boost-ai-search-alternatives)
+
+## AI Support Apps (Small 200 / Medium 1,000 / Large 4,000 conv/mo, 50% AI)
+- [Shopify Inbox](https://stillprice.com/shopify-inbox-pricing): Small $0, Medium $0, Large $0 (checked 2026-12-14)
+- [Aide](https://stillprice.com/aide-pricing): Small $39, Medium $39, Large $149 (checked 2026-12-14)
+- [HelpCenter: AI Helpdesk & Chat](https://stillprice.com/helpcenter-pricing): Small $40, Medium $70, Large $320 (checked 2026-12-14)
+- [Chatty AI Chatbot & Live Chat](https://stillprice.com/chatty-pricing): Small $59.99, Medium $199, Large $1,399 (checked 2026-12-14)
+- [Zipchat](https://stillprice.com/zipchat-pricing): Small $80, Medium $300, Large $960 (checked 2026-12-14)
+- [Merrows](https://stillprice.com/merrows-pricing): Small $99, Medium $399, Large $1,159 (checked 2026-12-14)
+- [HubSpot Service Hub (Customer Agent)](https://stillprice.com/hubspot-service-hub-pricing): Small $120, Medium $420, Large $1,470 (checked 2026-12-14)
+- [Richpanel](https://stillprice.com/richpanel-pricing): Small $319, Medium $438, Large $1,395 (checked 2026-12-14)
+- [Re:amaze](https://stillprice.com/reamaze-pricing): Small $109.75, Medium $474.50, Large $1,823.75 (checked 2026-12-14)
+- [Freshdesk (Freddy AI Agent)](https://stillprice.com/freshdesk-pricing): Small $117, Medium $528, Large $2,055 (checked 2026-12-14)
+- [Intercom (Fin AI Agent)](https://stillprice.com/intercom-fin-pricing): Small $138, Medium $573, Large $2,175 (checked 2026-12-14)
+- [Tidio (Lyro AI Agent)](https://stillprice.com/tidio-pricing): Small $140, Medium $700, Large Not public (checked 2026-12-14)
+- [Gorgias](https://stillprice.com/gorgias-pricing): Small $195, Medium $1,015, Large $3,635 (checked 2026-12-14)
+- [Zendesk (AI agents)](https://stillprice.com/zendesk-pricing): Small $259, Medium $1,118, Large $4,295 (checked 2026-12-14)
+- [Siena AI](https://stillprice.com/siena-ai-pricing): Small Not public, Medium Not public, Large Not public (checked 2026-12-14)
+
+## AI Search & Recommendation Apps (Small / Medium / Large store)
+- [Shopify Search & Discovery](https://stillprice.com/shopify-search-discovery-pricing): Small $0, Medium $0, Large $0 (checked 2026-12-14)
+- [Searchanise Search & Filter](https://stillprice.com/searchanise-pricing): Small $19, Medium $39, Large $139 (checked 2026-12-14)
+- [Rebuy Personalization Engine](https://stillprice.com/rebuy-pricing): Small $35, Medium $69, Large $264 (checked 2026-12-14)
+- [Algolia](https://stillprice.com/algolia-pricing): Small $8.75, Medium $87.50, Large $376.25 (checked 2026-12-14)
+- [Wiser AI Upsell & Cross Sell](https://stillprice.com/wiser-pricing): Small $19, Medium $99, Large Not public / check site (checked 2026-12-14)
+- [Doofinder](https://stillprice.com/doofinder-pricing): Small $186, Medium $186, Large $436 (checked 2026-12-14)
+- [LimeSpot AI Bundles & Upsells](https://stillprice.com/limespot-pricing): Small $79, Medium $299, Large $899 (checked 2026-12-14)
+- [Boost AI Search & Discovery](https://stillprice.com/boost-ai-search-pricing): Small $29, Medium Not public / check site, Large Not public / check site (checked 2026-12-14)
+- [Fast Simon AI Search & Filters](https://stillprice.com/fast-simon-pricing): Small $114.99, Medium Not public / check site, Large Not public / check site (checked 2026-12-14)
+- [Klevu / Searchspring (Athos Commerce)](https://stillprice.com/klevu-pricing): Small Not public / check site, Medium Not public / check site, Large Not public / check site (checked 2026-12-14)
+- [Nosto AI Search & Discovery](https://stillprice.com/nosto-pricing): Small Not public / check site, Medium Not public / check site, Large Not public / check site (checked 2026-12-14)
+
+## AI Email & SMS Apps (Small 2.5k / Medium 15k / Large 75k contacts)
+- [Klaviyo](https://stillprice.com/klaviyo-pricing): Small $105, Medium $570, Large $2,080 (Email + US SMS, checked 2026-12-14)
+- [Omnisend](https://stillprice.com/omnisend-pricing): Small $86, Medium $501, Large $1,809 (Pro + US SMS, checked 2026-12-14)
+- [Postscript](https://stillprice.com/postscript-pricing): Small $49, Medium $240.30, Large $1,201.50 (SMS only, checked 2026-12-14)
+
+## Latest Essays
+- [An annual discount is not 20% off your bill](https://stillprice.com/essays-an-annual-discount-is-not-20-off) (19 Dec 2026)
+- [Swap LimeSpot for Rebuy and save $210 a month](https://stillprice.com/essays-swap-limespot-for-rebuy-and-save) (17 Dec 2026)
+- [Searchanise’s 70% off ends 24 Dec. Read the catch](https://stillprice.com/essays-searchanises-70-off-ends-24-dec-read) (16 Dec 2026)
+- [Merrows has no seat fee, and a medium store still pays $399](https://stillprice.com/essays-merrows-has-no-seat-fee-and-a-medium) (10 Dec 2026)
+- [Price the solved ticket, not the AI rate](https://stillprice.com/essays-price-the-solved-ticket-not-the-ai) (3 Dec 2026)
+- [The cheapest app in October may not be the cheapest in November](https://stillprice.com/essays-black-friday-ai-app-bill) (19 Nov 2026)
+- [A $39 AI plan is not 1,000 solved tickets](https://stillprice.com/essays-a-39-ai-plan-is-not-1000-solved-tickets) (12 Nov 2026)
+- [Free search first, then pay by product count](https://stillprice.com/essays-free-search-first-then-pay-by-product) (6 Nov 2026)
+- [AI support under $50 a month?](https://stillprice.com/essays-ai-support-under-50-a-month) (29 Oct 2026)

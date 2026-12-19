@@ -112,7 +112,7 @@ def wants_audit_cta(fn):
         fn.endswith("-pricing.html")
         or fn.endswith("-alternatives.html")
         or fn in (SUPPORT, SLAND, "shopify-ai-email-sms-apps.html",
-                  "index.html", "free-calculator.html", "essays.html")
+                  "index.html", "free-calculator.html", "klaviyo-cost-calculator.html", "essays.html")
     )
 
 def wants_best_value(fn):
@@ -238,7 +238,7 @@ def stable(apps):
     return (size_controls() + "<div class=tw><table class=cmp><thead><tr><th>App</th><th>How it's billed</th>" + "".join(f"<th data-size='{s['label'].split()[0].lower()}'>{s['label']}<br><span style='font-weight:400'>{s['products']:,} products · {s['orders']:,} orders</span></th>" for s in SSIZES)
             + f"<th>Checked</th></tr></thead><tbody>{rows}</tbody></table></div></div>")
 SCOMPS = [("searchanise", "boost-ai-search"), ("rebuy", "limespot"), ("doofinder", "algolia"), ("doofinder", "searchanise"), ("searchanise", "fast-simon"), ("searchanise", "shopify-search-discovery")]
-SALTS = ["searchanise", "klevu", "boost-ai-search"]
+SALTS = ["searchanise", "klevu", "boost-ai-search", "rebuy"]
 def sshort(a): return {"shopify-search-discovery": "Shopify Search & Discovery", "searchanise": "Searchanise", "boost-ai-search": "Boost", "fast-simon": "Fast Simon", "wiser": "Wiser", "limespot": "LimeSpot", "rebuy": "Rebuy", "klevu": "Klevu", "nosto": "Nosto"}.get(a["slug"], a["name"])
 
 # ---- Lowest published bill for your volume (data-backed; affiliate links only for the honest pick)
@@ -505,11 +505,11 @@ def best_value_html(fn):
                     return _bv_box([para], [ps, kl], aff_slugs=set())
                 return _bv_vs(email[a], email[b], [{"label": s["label"] + " store"} for s in ES_])
         return ""
-    if fn == SUPPORT or fn.endswith("-alternatives.html") and fn.startswith("gorgias"):
+    if fn == SUPPORT or fn in ("gorgias-alternatives.html", "tidio-alternatives.html"):
         return _bv_support_category()
-    if fn in (SLAND, "searchanise-alternatives.html", "klevu-alternatives.html", "boost-ai-search-alternatives.html"):
+    if fn in (SLAND, "searchanise-alternatives.html", "klevu-alternatives.html", "boost-ai-search-alternatives.html", "rebuy-alternatives.html"):
         return _bv_search_split()
-    if fn == "shopify-ai-email-sms-apps.html" or fn in ("klaviyo-pricing.html", "omnisend-pricing.html", "postscript-pricing.html"):
+    if fn == "shopify-ai-email-sms-apps.html" or fn in ("klaviyo-pricing.html", "omnisend-pricing.html", "postscript-pricing.html", "klaviyo-alternatives.html"):
         return _bv_email_category()
     if fn.endswith("-pricing.html"):
         slug = fn[: -len("-pricing.html")]
@@ -539,8 +539,8 @@ hero_ledger = (f"<aside class=ledger aria-label='Cheapest seven support apps by 
   + "".join(f"<li><span>{i+1:02d}</span>{e(short(x))}<b>{money(x['est'][1])}</b><i style='--w:{max(2, round(x['est'][1]['total'] / _hmx * 100))}%'></i></li>" for i, x in enumerate(HL))
   + f"</ol><footer>AI resolves {int(RATE*100)}% of conversations. <a href='{SUPPORT}'>See all {len(A)} support apps →</a></footer></aside>")
 comp_links = "".join(f"<li><a href='{cslug(x,y)}'>{e(short(BY[x]))} vs {e(short(BY[y]))} pricing</a></li>" for x, y in COMPS)
-page("index.html", "Stillprice: What Shopify AI Apps Really Cost (Support, Search & Recommendations, 2026)",
- f"Real monthly cost of {len(A)} AI support apps (Gorgias, Tidio Lyro, Intercom Fin, Zendesk…) and {len(SA)} AI search & recommendation apps (Searchanise, Boost, Doofinder, Rebuy, LimeSpot…) for Shopify at three store sizes, with the math and dated sources.",
+page("index.html", "Stillprice: Real Monthly Cost of Shopify AI Apps (2026)",
+ f"Real monthly cost of {len(A)} AI support apps (Gorgias, Tidio, Intercom Fin, Zendesk…), {len(SA)} search & recommendation apps (Searchanise, Boost, Doofinder, Rebuy…) and 3 email & SMS apps (Klaviyo, Omnisend, Postscript) for Shopify at three store sizes, with the math and dated sources.",
  f"<section class='hero home'><div class=wrap><div><p class=eyebrow>( Shopify AI app pricing · checked {S['updated']} )</p><h1>What Shopify AI apps <em>really cost</em></h1><p class=lead>AI apps bill per resolution, per conversation, per search, per order or by your revenue, so the sticker price rarely matches the invoice. We read every official pricing page by hand and show the estimated monthly bill at three store sizes, with the math.</p>"
  f"<p style='margin:0'><a class='btn light' href='{SUPPORT}'>Compare support apps <span class=arr>→</span></a><a class='btn ghost' href='{SLAND}'>Search & recommendation apps</a></p><p class=hero-sub><a href='https://stillprice.substack.com/subscribe'>The Ledger, Mondays and Thursdays. Subscribe on Substack <span class=arr>→</span></a></p></div>{hero_ledger}</div>"
  f"<div class=wrap><div class=stats><div><b>{len(A)+len(SA)+len([k for k in json.load(open(R / 'data/emailsms_apps.json')) if k != 'category'])}</b><span>Apps tracked</span></div><div><b>3</b><span>Categories</span></div><div><b>3</b><span>Store sizes</span></div><div><b>{S['updated']}</b><span>Last checked</span></div></div></div>"
@@ -554,7 +554,7 @@ page(SUPPORT, "Shopify AI Support Apps: Real Monthly Cost Compared (2026) | Stil
  f"<h1>What Shopify AI support apps <em>really cost</em></h1><p class=lead>Compare the monthly bill for the same store, using official pricing and the assumptions below.</p>{HERO_END}"
  f"{sizes_html}<p class=muted>Prices checked {hd(S['updated'])}. Monthly billing unless noted. Sorted by medium-store cost. Click an app to see the full plan list and math.</p>{table(ordered)}"
  f"<div class=callout><b>The free option first.</b> <a href='shopify-inbox-pricing.html'>Shopify Inbox</a> is free and now includes an AI agent trained on your catalog and policies. If you only need storefront chat, start there. Paid apps make sense when you need email/social ticketing, order actions, or higher automation.</div>"
- f"<h2>Support pricing comparisons</h2><ul>{comp_links}<li><a href='gorgias-alternatives.html'>Gorgias alternatives by real cost</a></li></ul>"
+ f"<h2>Support pricing comparisons</h2><ul>{comp_links}<li><a href='gorgias-alternatives.html'>Gorgias alternatives by real cost</a></li><li><a href='tidio-alternatives.html'>Tidio alternatives by real cost</a></li></ul>"
  + (vs_btns({**BY["gorgias"], "_n": "Gorgias"}) + "<p class=muted>Gorgias is an affiliate app for us. Official pricing links go straight to the vendor. The labelled affiliate link is separate, and affiliate status never changes a verdict or the sort order.</p>" if BY["gorgias"].get("affiliate_url") else "") +
  f"<h2>Why the support bill surprises people</h2><div class=grid><div class=card><b>Per-resolution billing</b><p class=muted>Zendesk, Intercom Fin, HubSpot and Re:amaze charge for each conversation the AI closes. Better automation means a bigger AI line on the bill.</p></div><div class=card><b>Per-interaction billing</b><p class=muted>Gorgias plans come with a block of automated interactions. Each one past the block costs $1.50.</p></div><div class=card><b>Per-conversation or per-reply billing</b><p class=muted>Tidio Lyro, Richpanel, Freshdesk and Zipchat count conversations (or messages) the AI touches, resolved or not. Chatty plans include an AI conversation allowance, and each extra AI conversation costs $0.40, up to a spending limit you can set. Merrows bills in credits, charged only when the AI resolves a conversation or hands it to a person.</p></div><div class=card><b>Seats still matter</b><p class=muted>Intercom, Zendesk, HubSpot, Re:amaze, Freshdesk and Richpanel also charge per human agent seat, and HubSpot Professional adds a one-time onboarding fee.</p></div></div>"
  f"{NEWS}",
@@ -584,6 +584,7 @@ for a in A:
            (f"How does {nm} charge for AI?", a["ai_billing"])]
     _cheap = [o for o in ordered if o is not a and o["model"] != "free" and o["est"][1]["total"] is not None][:1]
     _alts = ("<a href='gorgias-alternatives.html'>compare Gorgias alternatives by real cost</a>" if a["slug"] == "gorgias"
+             else "<a href='tidio-alternatives.html'>compare Tidio alternatives by real cost</a>" if a["slug"] == "tidio"
              else "see <a href='gorgias-alternatives.html'>all support apps by real cost</a>")
     qa = ("<div class=box><b>Short answer:</b> " + _lc(cost_sentence(nm, a, money)) + " "
           + (f"For a medium store, the lowest priced paid support app we track is <a href='{_cheap[0]['slug']}-pricing.html'>{e(short(_cheap[0]))}</a> at {money(_cheap[0]['est'][1])}. " if _cheap else "")
@@ -638,6 +639,17 @@ page("gorgias-alternatives.html", _t, _d,
  + "<p class=muted>Gorgias is an affiliate app for us. Official pricing links go straight to the vendor. The labelled affiliate link is separate, and affiliate status never changes a verdict or the sort order.</p>"
  + NEWS,
  head=ld(webpage("gorgias-alternatives.html", _t, _d, S["updated"]), crumbs(("Stillprice", "index.html"), ("Support apps", SUPPORT), ("Gorgias alternatives", "gorgias-alternatives.html"))))
+
+# ---- Tidio alternatives
+talts = [o for o in ordered if o["slug"] != "tidio"]
+_tt = f"Tidio Alternatives 2026: Real Monthly Cost of {len(talts)} AI Support Apps for Shopify | Stillprice"
+_td = "Tidio Lyro alternatives for Shopify compared on real monthly cost at three store sizes: Gorgias, Intercom Fin, Zendesk, HubSpot, Richpanel, Re:amaze, Freshdesk, Zipchat, Chatty, Aide, Merrows and Shopify Inbox."
+page("tidio-alternatives.html", _tt, _td,
+ f"<h1>Tidio alternatives, compared on real cost</h1><p class=lead>On our assumptions, Tidio (with Lyro AI) costs about <b>{money(BY['tidio']['est'][0])}</b> a month for a small store, <b>{money(BY['tidio']['est'][1])}</b> for a medium store, and <b>{money(BY['tidio']['est'][2])}</b> for a large store (<a href='tidio-pricing.html'>see the math</a>). Here is how the alternatives compare for the same store.</p>{HERO_END}"
+ f"{sizes_html}{table(talts)}<p class=muted>Some of these are full helpdesks, and others (Zipchat, Chatty, Aide, Merrows, Shopify Inbox) are chat or AI layers only. Compare like with like. <a href='methodology.html'>How we calculate</a>.</p>"
+ + vs_btns({**BY["tidio"], "_n": "Tidio"})
+ + NEWS,
+ head=ld(webpage("tidio-alternatives.html", _tt, _td, S["updated"]), crumbs(("Stillprice", "index.html"), ("Support apps", SUPPORT), ("Tidio alternatives", "tidio-alternatives.html"))))
 
 # ---- search & recommendations: category landing
 page(SLAND, "Shopify AI Search & Product Recommendation Apps: Real Monthly Cost Compared (2026) | Stillprice",
@@ -785,7 +797,7 @@ iss_list = "".join(f"<li><b>{e(i['date'])}:</b> <a href='{i['substack']}' rel='n
 page("essays.html", "Essays: What Shopify AI Apps Really Cost, Argued From the Data | Stillprice",
   "Thesis-driven essays on Shopify AI app pricing, each built on hand-checked official prices and the math on Stillprice.",
   f"<p class=eyebrow>( Essays )</p><h1>Essays: <em>the argument, then the proof</em></h1><p class=lead>Each essay makes one claim about what Shopify AI apps really cost, then shows the dated prices and math behind it. The tables on this site are the evidence.</p>{HERO_END}"
-  f"<h2>Essays</h2><div class='grid cats'>{ess_list}</div><h2>Earlier issues of The Ledger</h2><ul>{iss_list}</ul>{NEWS}")
+  f"<h2>Essays</h2><div class='grid cats'>{ess_list}</div><h2>Issues of The Ledger</h2><ul>{iss_list}</ul>{NEWS}")
 
 # ---- principles (manifesto)
 PRIN = """<p class=eyebrow>( Principles )</p><h1>What we believe: <em>the real bill, shown plainly</em></h1><p class=lead>Pricing pages are built to sell. We are built to show you what you would actually pay.</p><!--/hero-->
@@ -832,9 +844,12 @@ def _cl(mv):
         if "changed prices" in c["title"]: return [c["items"][i] for i in mv["items"]]
     return []
 mv_html = "".join(f"<div class=box><p class=eyebrow style='color:inherit;opacity:.6;margin:0 0 6px'>( {e(mv['kind'])} · {e(mv['date'])} )</p><b>{e(mv['app'])}</b><ul>" + "".join(f"<li>{e(i)}</li>" for i in _cl(mv)) + f"</ul><p class=muted style='font-size:14px'>Source: <a href='{e(mv['src'][1])}' rel='nofollow noopener' target='_blank'>{e(mv['src'][0])}</a></p></div>" for mv in MOVES)
-page("price-moves.html", "Price Moves: Real Price Changes in Shopify AI Apps, Dated and Sourced | Stillprice", "Every real price change and vendor reply we have on file for Shopify AI support, search and recommendation apps, with dates and sources.",
+_pmt = "Price Moves: Real Price Changes in Shopify AI Apps, Dated and Sourced | Stillprice"
+_pmd = "Every real price change and vendor reply we have on file for Shopify AI support, search and recommendation apps, with dates and sources."
+page("price-moves.html", _pmt, _pmd,
  "<p class=eyebrow>( Price moves )</p><h1>Price moves: <em>what changed, and when</em></h1><p class=lead>Real price changes and vendor replies only, each with a date and a source. Weeks where nothing changed are on the full <a href='changelog.html'>change log</a>.</p><!--/hero-->"
- + mv_html + "<p class=muted>Tracking started on 18 Oct 2026, so this list is short for now. We re-read every pricing page weekly. Spotted a move we missed? <a href='mailto:" + S['contact'] + "?subject=Stillprice%20price%20move'>Tell us</a>.</p>" + NEWS)
+ + mv_html + "<p class=muted>Tracking started on 18 Oct 2026, so this list is short for now. We re-read every pricing page weekly. Spotted a move we missed? <a href='mailto:" + S['contact'] + "?subject=Stillprice%20price%20move'>Tell us</a>.</p>" + NEWS,
+ head=ld(webpage("price-moves.html", _pmt, _pmd, S["updated"]), crumbs(("Stillprice", "index.html"), ("Price moves", "price-moves.html"))))
 
 # ---- methodology
 page("methodology.html", "How We Calculate Shopify AI App Costs | Stillprice", "The store sizes, assumptions and formulas Stillprice uses to estimate the real monthly cost of Shopify AI support, search and recommendation apps.",
@@ -865,18 +880,29 @@ page("disclosure.html", "Affiliate Disclosure | Stillprice", "How Stillprice mak
 <p>We may also offer clearly-labelled sponsored placements. Sponsored content is always marked "Sponsored" and never changes an app's price data. See <a href="advertise.html">Advertise</a>.</p></div>""")
 
 # ---- advertise
-page("advertise.html", "Advertise or Get Your App Listed | Stillprice", "App makers: get your Shopify AI app listed, correct your pricing, or sponsor The Ledger newsletter.",
- f"""<h1>Advertise / get your app listed</h1><p class=lead>Stillprice is read by Shopify merchants comparing what AI apps really cost.</p><!--/hero-->
-<div class=grid><div class=card><b>Free listing</b><p class=muted>Have a Shopify AI support, search or recommendation app with public pricing? Send us the link, and we list apps for free if the pricing is public.</p></div>
-<div class=card><b>Pricing corrections</b><p class=muted>Changed your plans? Tell us and we'll re-check against your public pricing page within a week.</p></div>
-<div class=card><b>Sponsorship</b><p class=muted>Featured placements and sponsor slots in The Ledger, our Monday newsletter with a Thursday deep-dive, on <a href="https://stillprice.substack.com">Substack</a>. Always labelled as sponsored. Placements never change price data.</p></div></div>
-<p><a class=btn href="mailto:{S['contact']}?subject=Stillprice%20listing%20%2F%20sponsorship">Contact us</a></p>""")
+_adt = "Advertise, Sponsor or Get Your App Listed | Stillprice"
+_add = "App makers: get your Shopify AI app listed for free, submit a pricing correction, or inquire about labelled sponsorship slots on Stillprice and The Ledger."
+page("advertise.html", _adt, _add,
+ f"""<p class=eyebrow>( Advertise & listings )</p><h1>Advertise or <em>get your app listed</em></h1><p class=lead>Stillprice is read by Shopify merchants comparing real monthly bills for AI support, search, recommendation, and email &amp; SMS apps.</p><!--/hero-->
+<h2>Free for every app with public pricing</h2>
+<div class=grid><div class=card><b>Free listing</b><p class=muted>Have a Shopify AI support, search, recommendation, or email &amp; SMS app with public pricing? Send us your pricing page URL. We list apps for free whenever the pricing is public.</p></div>
+<div class=card><b>Pricing corrections</b><p class=muted>Changed your plans, limits, or overage rates? Send us the updated official page and we will re-check and log the move within a week.</p></div></div>
+<h2>Sponsorship inventory</h2>
+<p class=muted>We offer a small number of clearly labelled sponsor slots. Pilot rates, availability, and current traffic and subscriber numbers are shared on request.</p>
+<div class=grid><div class=card><b>The Ledger newsletter slot</b><p class=muted>A labelled sponsor mention in The Ledger (Mondays) or our Thursday deep-dive on <a href="https://stillprice.substack.com" rel="noopener">Substack</a>. Pilot rates and current subscriber numbers on request.</p></div>
+<div class=card><b>Category comparison sponsor</b><p class=muted>A labelled sponsor slot on one category hub (Support, Search &amp; Recommendations, or Email &amp; SMS). Never alters math, verdicts, or sort order. Pilot rates and current traffic on request.</p></div>
+<div class=card><b>Verified vendor note or merchant perk</b><p class=muted>A clearly labelled official vendor note or verified merchant discount on your app's pricing page. Pilot terms on request.</p></div></div>
+<div class=callout><b>Editorial independence.</b> Sponsorship never buys a ranking, a verdict, or a different number. Every table is sorted strictly by estimated monthly cost from hand-checked official pricing, and every sponsored placement is marked "Sponsored". Read our <a href="principles.html">principles</a> and <a href="disclosure.html">disclosure</a>.</div>
+<p><a class=btn href="mailto:{S['contact']}?subject=Stillprice%20listing%20%2F%20sponsorship">Email us for pilot rates &amp; availability</a></p>""",
+ head=ld(webpage("advertise.html", _adt, _add, S["updated"]), crumbs(("Stillprice", "index.html"), ("Advertise", "advertise.html"))))
 
 # ---- free calculator: live in-browser app (assets/calc.js mirrors calc.py) + email gate for the full breakdown
 _capps=[dict(slug=a["slug"],name=a["name"],model=a["model"],params=a["params"],pricing_url=a["pricing_url"],checked=a.get("checked",S["updated"]),ai_billing=a.get("ai_billing","")) for a in A]
 (O / "calc.js").write_text((R / "assets/calc.js").read_text())
 _asof=min(x["checked"] for x in _capps)+" to "+max(x["checked"] for x in _capps)
-page("free-calculator.html", "Free AI Support Cost Calculator for Shopify | Stillprice", f"Type in your monthly support conversations and see what {len(_capps)} AI support apps would bill you, cheapest first, with the math. Prices checked by hand.",
+_fct = "Free AI Support Cost Calculator for Shopify | Stillprice"
+_fcd = f"Type in your monthly support conversations and see what {len(_capps)} AI support apps would bill you, cheapest first, with the math. Prices checked by hand."
+page("free-calculator.html", _fct, _fcd,
  f"""<p class=eyebrow>( Free calculator )</p><h1>AI support <em>cost calculator</em></h1><p class=lead>Move the slider to your monthly support conversations. See what {len(_capps)} AI support apps would bill you, cheapest first, with the math shown.</p><!--/hero-->
 <div class="calc box"><div class=cin>
 <label for=c-conv>Support conversations a month</label><div class=crange><input id=c-slide type=range min=50 max=10000 step=50 value=1000 aria-label="Conversations a month"><input id=c-conv type=number min=1 max=100000 value=1000 inputmode=numeric></div>
@@ -887,9 +913,10 @@ page("free-calculator.html", "Free AI Support Cost Calculator for Shopify | Stil
 <p class=muted style="font-size:14px">Substack opens in a new tab to confirm your subscription. We never see or share your email beyond that.</p></div>
 <div id=c-full><h2>Every app, cheapest first</h2><p class=muted>Tap an app to see the math. List prices, monthly billing unless noted. Prices checked by hand {_asof}. Not public means the vendor does not publish a price at that size.</p><div id=c-rows class=crows></div>
 <p style="margin-top:18px"><a class="btn light" href="downloads/Stillprice-AI-Support-Cost-Calculator-LITE.xlsx" data-umami-event="lite-download" download>Download the spreadsheet <span class=arr>→</span></a></p></div>
-<p class=muted>Assumes every AI touched conversation is billed (resolution based apps may bill less). Taxes, setup and add-ons not included. See <a href="methodology.html">how we calculate</a>.</p>
+<p class=muted>Assumes every AI touched conversation is billed (resolution based apps may bill less). Taxes, setup and add-ons not included. See <a href="methodology.html">how we calculate</a>. Comparing email &amp; SMS? Try the <a href="klaviyo-cost-calculator.html">Klaviyo cost calculator</a>.</p>
 <script>window.SP_APPS={json.dumps(_capps)};</script><script src="calc.js" defer></script>
-""" + NEWS)
+""" + NEWS,
+ head=ld({"@context": "https://schema.org", "@type": "WebApplication", "name": "Stillprice AI Support Cost Calculator", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": curl("free-calculator.html"), "description": _fcd, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Stillprice", "url": S["base_url"] + "/"}}, crumbs(("Stillprice", "index.html"), ("Free calculator", "free-calculator.html"))))
 
 # Stack Audit uses the shared site chrome.
 page("stack-audit.html", "Stillprice Stack Audit | Shopify support and search app review",
@@ -909,6 +936,60 @@ exec(open(R / "build_emailsms.py").read())  # Email & SMS category
 (O / "404.html").write_text(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Not found | Stillprice</title><meta name="robots" content="noindex"><link rel="icon" href="/favicon.svg" type="image/svg+xml">{FONTS}<link rel="stylesheet" href="/style.css">{ANALYTICS}</head><body><section class="hero"><div class="wrap"><p class="eyebrow">( 404 )</p><h1>Page not <em>found</em></h1><p style="margin:0"><a class="btn light" href="/">Go to the Stillprice comparison</a></p></div></section></body></html>')
 (O / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{S['base_url']}/{'' if p=='index.html' else p[:-5]}</loc><lastmod>{S['updated']}</lastmod></url>\n" for p in PAGES) + "</urlset>\n")
 (O / "sitemap.txt").write_text("".join(f"{S['base_url']}/{'' if p=='index.html' else p[:-5]}\n" for p in PAGES))
+# ---- llms.txt for LLM crawlers
+_llms = [
+    "# Stillprice",
+    "",
+    "> Independent pricing directory and cost calculators for Shopify AI apps (Customer Support, Search & Recommendations, and Email & SMS). Every price is read by hand from official vendor pricing pages and computed at three standardized store sizes (Small, Medium, Large) with dated sources and full math.",
+    "",
+    f"Last updated: {S['updated']}",
+    "",
+    "## Editorial Rules & Disclosures",
+    "- Official pricing links go directly to the vendor with no tracking.",
+    "- Current affiliates: Gorgias (since 18 Oct 2026) and Searchanise (since 24 Oct 2026). Affiliate status never changes prices, math, verdicts, or sort order.",
+    "- Merrows and Aide were listed at their founders' request and are not affiliates.",
+    "- Unpublished prices are marked 'Not public' rather than estimated.",
+    "",
+    "## Key Hubs & Calculators",
+    f"- [Home]({S['base_url']}/): Overview and cheapest seven support apps for a medium store",
+    f"- [Shopify AI Support Apps]({S['base_url']}/shopify-ai-support-apps): All {len(A)} support apps compared",
+    f"- [Shopify AI Search & Recommendation Apps]({S['base_url']}/shopify-ai-search-apps): All {len(SA)} search and recommendation apps compared",
+    f"- [Shopify AI Email & SMS Apps]({S['base_url']}/shopify-ai-email-sms-apps): Klaviyo, Omnisend, and Postscript compared",
+    f"- [Free AI Support Cost Calculator]({S['base_url']}/free-calculator): Interactive calculator for {len(A)} support apps",
+    f"- [Klaviyo Cost Calculator]({S['base_url']}/klaviyo-cost-calculator): Interactive calculator for Klaviyo vs Omnisend vs Postscript",
+    f"- [Essays & The Ledger]({S['base_url']}/essays): Deep-dive pricing analyses and newsletter archive",
+    f"- [Price Moves]({S['base_url']}/price-moves): Dated log of verified vendor price changes",
+    f"- [Methodology]({S['base_url']}/methodology): Store sizes, assumptions, and formulas",
+    f"- [Disclosure]({S['base_url']}/disclosure): Affiliate and editorial independence policy",
+    "",
+    "## Alternatives Pages",
+    f"- [Gorgias Alternatives]({S['base_url']}/gorgias-alternatives)",
+    f"- [Tidio Alternatives]({S['base_url']}/tidio-alternatives)",
+    f"- [Klaviyo Alternatives]({S['base_url']}/klaviyo-alternatives)",
+    f"- [Rebuy Alternatives]({S['base_url']}/rebuy-alternatives)",
+    f"- [Searchanise Alternatives]({S['base_url']}/searchanise-alternatives)",
+    f"- [Klevu Alternatives]({S['base_url']}/klevu-alternatives)",
+    f"- [Boost AI Search Alternatives]({S['base_url']}/boost-ai-search-alternatives)",
+    "",
+    "## AI Support Apps (Small 200 / Medium 1,000 / Large 4,000 conv/mo, 50% AI)",
+]
+for _a in ordered:
+    _llms.append(f"- [{_a['name']}]({S['base_url']}/{_a['slug']}-pricing): Small {money(_a['est'][0])}, Medium {money(_a['est'][1])}, Large {money(_a['est'][2])} (checked {_a['checked']})")
+_llms += ["", "## AI Search & Recommendation Apps (Small / Medium / Large store)"]
+for _a in sordered:
+    _llms.append(f"- [{_a['name']}]({S['base_url']}/{_a['slug']}-pricing): Small {smoney(_a['est'][0])}, Medium {smoney(_a['est'][1])}, Large {smoney(_a['est'][2])} (checked {_a['checked']})")
+_llms += [
+    "",
+    "## AI Email & SMS Apps (Small 2.5k / Medium 15k / Large 75k contacts)",
+    f"- [Klaviyo]({S['base_url']}/klaviyo-pricing): Small {em(KL[0]['total'])}, Medium {em(KL[1]['total'])}, Large {em(KL[2]['total'])} (Email + US SMS, checked {K['checked']})",
+    f"- [Omnisend]({S['base_url']}/omnisend-pricing): Small {em(OL[0]['total'])}, Medium {em(OL[1]['total'])}, Large {em(OL[2]['total'])} (Pro + US SMS, checked {OM['checked']})",
+    f"- [Postscript]({S['base_url']}/postscript-pricing): Small {em(PL[0]['Starter']['total'])}, Medium {em(PL[1]['Starter']['total'])}, Large {em(PL[2]['Starter']['total'])} (SMS only, checked {PS['checked']})",
+    "",
+    "## Latest Essays",
+]
+for _x in ES:
+    _llms.append(f"- [{_x['title']}]({S['base_url']}/{efn(_x)[:-5]}) ({_x['date']})")
+(O / "llms.txt").write_text("\n".join(_llms) + "\n")
 (O / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {S['base_url']}/sitemap.xml\nSitemap: {S['base_url']}/sitemap.txt\n")
 (O / ".nojekyll").write_text("")
 print("built", len(PAGES), "pages")

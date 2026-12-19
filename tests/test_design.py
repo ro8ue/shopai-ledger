@@ -252,8 +252,8 @@ class DesignTests(unittest.TestCase):
         self.assertNotIn('$599', page)
         self.assertNotIn('$0.40', page)
         home = self.read('index.html')
-        self.assertIn("href='/essays-black-friday-ai-app-bill'", home)
-        self.assertIn('The cheapest app in October may not be the cheapest in November', home)
+        self.assertIn("href='/essays-an-annual-discount-is-not-20-off'", home)
+        self.assertIn('An annual discount is not 20% off your bill', home)
         essays = self.read('essays.html')
         self.assertIn("href='/essays-black-friday-ai-app-bill'", essays)
         self.assertIn('The cheapest app in October may not be the cheapest in November', essays)
@@ -383,6 +383,53 @@ class DesignTests(unittest.TestCase):
         self.assertIn("class='box audit-cta'", text)
 
 
+
+
+    def test_seo_monetization_and_new_pages(self):
+        # Homepage title & meta description include Email & SMS
+        home = self.read('index.html')
+        self.assertIn('<title>Stillprice: Real Monthly Cost of Shopify AI Apps (2026)</title>', home)
+        self.assertIn('Klaviyo, Omnisend, Postscript', home)
+
+        # llms.txt generated with key hubs and disclosures
+        llms = (ROOT / 'site' / 'llms.txt').read_text()
+        self.assertIn('# Stillprice', llms)
+        self.assertIn('https://stillprice.com/klaviyo-cost-calculator', llms)
+        self.assertIn('https://stillprice.com/tidio-alternatives', llms)
+        self.assertIn('https://stillprice.com/rebuy-alternatives', llms)
+        self.assertIn('https://stillprice.com/klaviyo-alternatives', llms)
+        self.assertIn('Gorgias', llms)
+        self.assertIn('Searchanise', llms)
+        self.assertIn('Merrows and Aide', llms)
+
+        # JSON-LD on price-moves and free-calculator and klaviyo-cost-calculator
+        self.assertIn('"@type": "BreadcrumbList"', self.read('price-moves.html'))
+        self.assertIn('"@type": "WebApplication"', self.read('free-calculator.html'))
+        self.assertIn('"@type": "WebApplication"', self.read('klaviyo-cost-calculator.html'))
+
+        # Advertise page has inventory slots without premature fixed rate cards
+        adv = self.read('advertise.html')
+        self.assertIn('Sponsorship inventory', adv)
+        self.assertIn('Editorial independence', adv)
+        for price in ('$350', '$750', '$500', '$1,100'):
+            self.assertNotIn(price, adv)
+
+        # New alternatives and calculator pages exist and are in sitemap
+        sitemap = self.read('sitemap.xml')
+        for slug in ('tidio-alternatives', 'rebuy-alternatives', 'klaviyo-alternatives', 'klaviyo-cost-calculator'):
+            self.assertTrue((ROOT / 'site' / f'{slug}.html').exists(), slug)
+            self.assertIn(f'https://stillprice.com/{slug}', sitemap)
+
+        # All 18 Substack posts synced (9 essays + 9 Ledger issues)
+        essays_data = json.loads((ROOT / 'data/essays.json').read_text())
+        self.assertEqual(len(essays_data['essays']), 9)
+        self.assertEqual(len(essays_data['issues']), 9)
+        essays_page = self.read('essays.html')
+        for ess in essays_data['essays']:
+            self.assertIn(f"href='/essays-{ess['slug']}'", essays_page)
+            self.assertTrue((ROOT / 'site' / f"essays-{ess['slug']}.html").exists())
+        for iss in essays_data['issues']:
+            self.assertIn(iss['substack'], essays_page)
 
 if __name__ == '__main__':
     unittest.main()
