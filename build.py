@@ -218,7 +218,8 @@ def cost_sentence(nm, a, fmt, html=True, billing=True):  # shared "costs X a mon
     if billing and a.get("ai_short"): out += f" How it bills: {E_(a['ai_short'])}."
     return out
 def _lc(t): return t[0].lower() + t[1:] if t.startswith(("On our", "We do not")) else t
-COMPS = [("gorgias", "tidio"), ("gorgias", "intercom-fin"), ("zendesk", "gorgias"), ("intercom-fin", "zendesk"), ("tidio", "shopify-inbox"), ("gorgias", "richpanel"), ("gorgias", "reamaze"), ("gorgias", "freshdesk"), ("richpanel", "reamaze")]
+COMPS = [("gorgias", "tidio"), ("gorgias", "intercom-fin"), ("zendesk", "gorgias"), ("intercom-fin", "zendesk"), ("tidio", "shopify-inbox"), ("gorgias", "richpanel"), ("gorgias", "reamaze"), ("gorgias", "freshdesk"), ("richpanel", "reamaze"), ("gorgias", "chatty"), ("gorgias", "zipchat"), ("gorgias", "aide"), ("gorgias", "merrows"), ("tidio", "chatty"), ("tidio", "reamaze"), ("zendesk", "freshdesk")]
+ALTS = ["gorgias", "tidio", "zendesk", "intercom-fin"]
 def vs_btns(*apps):  # official pricing links stay clean; affiliate is a separate labelled rel=sponsored button
     return "<p>" + "".join(f"<a class=btn href='{e(a['pricing_url'])}' rel='nofollow noopener' target='_blank'>{e(a['_n'])} official pricing</a>" + (f"<a class='btn alt' href='{e(a['affiliate_url'])}' rel='sponsored noopener' target='_blank'>Try {e(a['_n'])} (affiliate link)</a>" if a.get("affiliate_url") else "") for a in apps) + "</p>"
 def cslug(x, y): return f"{x}-vs-{y}-pricing.html"
@@ -238,8 +239,8 @@ def stable(apps):
                    + "".join(f"<td class=n data-size='{SSIZES[k]['label'].split()[0].lower()}' data-l='{SSIZES[k]['label'].split()[0]}'>{cell(o, colmax(apps, k), smoney(o))}<span class=muted style='font-weight:400'>{e(o['plan'])}</span></td>" for k, o in enumerate(x["est"])) + f"<td class='muted ck'>{x['checked']}</td></tr>" for x in apps)
     return (size_controls() + "<div class=tw><table class=cmp><thead><tr><th>App</th><th>How it's billed</th>" + "".join(f"<th data-size='{s['label'].split()[0].lower()}'>{s['label']}<br><span style='font-weight:400'>{s['products']:,} products · {s['orders']:,} orders</span></th>" for s in SSIZES)
             + f"<th>Checked</th></tr></thead><tbody>{rows}</tbody></table></div></div>")
-SCOMPS = [("searchanise", "boost-ai-search"), ("rebuy", "limespot"), ("doofinder", "algolia"), ("doofinder", "searchanise"), ("searchanise", "fast-simon"), ("searchanise", "shopify-search-discovery")]
-SALTS = ["searchanise", "klevu", "boost-ai-search", "rebuy"]
+SCOMPS = [("searchanise", "boost-ai-search"), ("rebuy", "limespot"), ("doofinder", "algolia"), ("doofinder", "searchanise"), ("searchanise", "fast-simon"), ("searchanise", "shopify-search-discovery"), ("rebuy", "wiser"), ("searchanise", "algolia"), ("searchanise", "rebuy"), ("limespot", "wiser")]
+SALTS = ["searchanise", "klevu", "boost-ai-search", "rebuy", "limespot", "nosto"]
 def sshort(a): return {"shopify-search-discovery": "Shopify Search & Discovery", "searchanise": "Searchanise", "boost-ai-search": "Boost", "fast-simon": "Fast Simon", "wiser": "Wiser", "limespot": "LimeSpot", "rebuy": "Rebuy", "klevu": "Klevu", "nosto": "Nosto"}.get(a["slug"], a["name"])
 
 # ---- Price-alert capture + click tagging (assets/track.js reads these data attributes; POSTs go to site/api/price-alert.js)
@@ -296,6 +297,32 @@ def tag_links(h):
     return _ANCHOR.sub(sub, h)
 AFF_NOTE = ("<p class=muted>Our affiliate link opens {nm}'s own site, so a sign-up there is credited to us. Installing straight from the Shopify App Store may not be. "
             "The price is the same either way and the <a href='disclosure.html'>affiliate disclosure</a> applies.</p>")
+
+def vendor_badge_box(slug, name, fn):
+    page_url = curl(fn)
+    dark_src = S["base_url"] + "/badges/pricing-verified.svg"
+    light_src = S["base_url"] + "/badges/pricing-verified-light.svg"
+    dark_snip = f'<a href="{page_url}" target="_blank" rel="noopener"><img src="{dark_src}" alt="Pricing Verified by Stillprice" width="240" height="56"></a>'
+    light_snip = f'<a href="{page_url}" target="_blank" rel="noopener"><img src="{light_src}" alt="Pricing Verified by Stillprice" width="240" height="56"></a>'
+    return (
+        f"<details class='badge-embed' data-badge-app='{e(slug)}'>"
+        f"<summary>For vendors: Embed the Pricing Verified by Stillprice badge for {e(name)}</summary>"
+        f"<div class='badge-embed-body'>"
+        f"<p class=muted>Show merchants that {e(name)}'s published Shopify pricing is independently audited on Stillprice. Free for every listed app — no sponsorship or affiliate relationship required.</p>"
+        f"<div class='badge-previews'>"
+        f"<div class='badge-preview-tile'><span>Dark badge</span><a href='{e(page_url)}'><img src='/badges/pricing-verified.svg' alt='Pricing Verified by Stillprice' width='240' height='56' loading='lazy'></a></div>"
+        f"<div class='badge-preview-tile light-surface'><span>Light badge</span><a href='{e(page_url)}'><img src='/badges/pricing-verified-light.svg' alt='Pricing Verified by Stillprice' width='240' height='56' loading='lazy'></a></div>"
+        f"</div>"
+        f"<pre class='badge-code-wrap'><code class='badge-code'>{e(dark_snip)}</code></pre>"
+        f"<div class='badge-actions'>"
+        f"<button type='button' class='btn sm' data-track-event='badge_copy' data-track-app='{e(slug)}' data-track-variant='dark' data-copy-code='{e(dark_snip)}'>Copy dark badge HTML</button>"
+        f"<button type='button' class='btn alt sm' data-track-event='badge_copy' data-track-app='{e(slug)}' data-track-variant='light' data-copy-code='{e(light_snip)}'>Copy light badge HTML</button>"
+        f"<span class='badge-msg' role='status' aria-live='polite'></span>"
+        f"</div>"
+        f"<p class=muted style='margin-top:12px'>Links directly to {e(page_url)}. Want a labelled vendor note or Founding Verified Sponsor placement? See <a href='advertise.html#verified-badge'>Advertise &amp; vendor tools</a>.</p>"
+        f"</div></details>"
+    )
+
 
 # ---- Lowest published bill for your volume (data-backed; affiliate links only for the honest pick)
 SEARCH_FILTER_SLUGS = {"shopify-search-discovery", "searchanise", "boost-ai-search", "fast-simon", "doofinder", "algolia", "klevu"}
@@ -561,11 +588,11 @@ def best_value_html(fn):
                     return _bv_box([para], [ps, kl], aff_slugs=set())
                 return _bv_vs(email[a], email[b], [{"label": s["label"] + " store"} for s in ES_])
         return ""
-    if fn == SUPPORT or fn in ("gorgias-alternatives.html", "tidio-alternatives.html"):
+    if fn == SUPPORT or (fn.endswith("-alternatives.html") and fn[:-len("-alternatives.html")] in BY):
         return _bv_support_category()
-    if fn in (SLAND, "searchanise-alternatives.html", "klevu-alternatives.html", "boost-ai-search-alternatives.html", "rebuy-alternatives.html"):
+    if fn == SLAND or (fn.endswith("-alternatives.html") and fn[:-len("-alternatives.html")] in SBY):
         return _bv_search_split()
-    if fn == "shopify-ai-email-sms-apps.html" or fn in ("klaviyo-pricing.html", "omnisend-pricing.html", "postscript-pricing.html", "klaviyo-alternatives.html"):
+    if fn == "shopify-ai-email-sms-apps.html" or fn in ("klaviyo-pricing.html", "omnisend-pricing.html", "postscript-pricing.html", "klaviyo-alternatives.html", "omnisend-alternatives.html", "postscript-alternatives.html"):
         return _bv_email_category()
     if fn.endswith("-pricing.html"):
         slug = fn[: -len("-pricing.html")]
@@ -604,13 +631,30 @@ page("index.html", "Stillprice: Real Monthly Cost of Shopify AI Apps (2026)",
  f"{NEWS}",
  head=ld({"@context": "https://schema.org", "@type": "WebSite", "name": "Stillprice", "url": S["base_url"] + "/"}))
 
+
+def _support_scale_html():
+    rows = []
+    for a in ordered:
+        t0, t1, t2 = a["est"][0]["total"], a["est"][1]["total"], a["est"][2]["total"]
+        if t0 is None or t2 is None:
+            continue
+        jump = f"{t2 / t0:.1f}×" if t0 > 0 else "Free"
+        rows.append(f"<tr><td><a href='{a['slug']}-pricing.html'><b>{e(short(a))}</b></a></td><td>{e(a['type'])}</td><td class=n>{m(t0)}</td><td class=n>{m(t1) if t1 is not None else 'Not public'}</td><td class=n>{m(t2)}</td><td class=n>{jump}</td></tr>")
+    return (
+        "<h2>How support costs scale from 200 to 4,000 conversations</h2>"
+        "<p class=muted>Volume grows 20× between our small store (200 conversations, 1 seat) and large store (4,000 conversations, 5 seats). Here is how each app with published pricing at both ends actually scales:</p>"
+        "<div class=tw><table class=plans><thead><tr><th>App</th><th>Category</th><th>Small (200/mo)</th><th>Medium (1,000/mo)</th><th>Large (4,000/mo)</th><th>20× volume jump</th></tr></thead>"
+        f"<tbody>{''.join(rows)}</tbody></table></div>"
+    )
+
 # ---- support category landing
 page(SUPPORT, "Shopify AI Support Apps: Real Monthly Cost Compared (2026) | Stillprice",
  f"Compare {len(A)} Shopify AI support apps at three store sizes, with estimated monthly costs, dated sources and the math.",
  f"<h1>What Shopify AI support apps <em>really cost</em></h1><p class=lead>Compare the monthly bill for the same store, using official pricing and the assumptions below.</p>{HERO_END}"
  f"{sizes_html}<p class=muted>Prices checked {hd(S['updated'])}. Monthly billing unless noted. Sorted by medium-store cost. Click an app to see the full plan list and math.</p>{table(ordered)}"
  f"<div class=callout><b>The free option first.</b> <a href='shopify-inbox-pricing.html'>Shopify Inbox</a> is free and now includes an AI agent trained on your catalog and policies. If you only need storefront chat, start there. Paid apps make sense when you need email/social ticketing, order actions, or higher automation.</div>"
- f"<h2>Support pricing comparisons</h2><ul>{comp_links}<li><a href='gorgias-alternatives.html'>Gorgias alternatives by real cost</a></li><li><a href='tidio-alternatives.html'>Tidio alternatives by real cost</a></li></ul>"
+ + _support_scale_html() +
+ f"<h2>Support pricing comparisons</h2><ul>{comp_links}" + "".join(f"<li><a href='{x}-alternatives.html'>{e(short(BY[x]))} alternatives by real cost</a></li>" for x in ALTS) + "</ul>"
  + (vs_btns({**BY["gorgias"], "_n": "Gorgias"}) + "<p class=muted>Gorgias is an affiliate app for us. Official pricing links go straight to the vendor. The labelled affiliate link is separate, and affiliate status never changes a verdict or the sort order.</p>" if BY["gorgias"].get("affiliate_url") else "") +
  f"<h2>Why the support bill surprises people</h2><div class=grid><div class=card><b>Per-resolution billing</b><p class=muted>Zendesk, Intercom Fin, HubSpot and Re:amaze charge for each conversation the AI closes. Better automation means a bigger AI line on the bill.</p></div><div class=card><b>Per-interaction billing</b><p class=muted>Gorgias plans come with a block of automated interactions. Each one past the block costs $1.50.</p></div><div class=card><b>Per-conversation or per-reply billing</b><p class=muted>Tidio Lyro, Richpanel, Freshdesk and Zipchat count conversations (or messages) the AI touches, resolved or not. Chatty plans include an AI conversation allowance, and each extra AI conversation costs $0.40, up to a spending limit you can set. Merrows bills in credits, charged only when the AI resolves a conversation or hands it to a person.</p></div><div class=card><b>Seats still matter</b><p class=muted>Intercom, Zendesk, HubSpot, Re:amaze, Freshdesk and Richpanel also charge per human agent seat, and HubSpot Professional adds a one-time onboarding fee.</p></div></div>"
  f"{NEWS}",
@@ -631,7 +675,7 @@ def est_block(a):
     return f"<div class='grid est'>{out}</div>"
 for a in A:
     nm = short(a); rel = [c for c in COMPS if a["slug"] in c]
-    rel_html = " · ".join(f"<a href='{cslug(x,y)}'>{e(short(BY[x]))} vs {e(short(BY[y]))}</a>" for x, y in rel)
+    rel_html = " · ".join(f"<a href='{cslug(x,y)}'>{e(short(BY[x]))} vs {e(short(BY[y]))}</a>" for x, y in rel) + "".join(f" · <a href='{x}-alternatives.html'>{e(short(BY[x]))} alternatives</a>" for x in ALTS if x == a["slug"])
     others = " · ".join(f"<a href='{o['slug']}-pricing.html'>{e(short(o))}</a>" for o in A if o is not a)
     unc = ("<div class=callout><b>Not confirmed / not public:</b><ul>" + "".join(f"<li>{e(u)}</li>" for u in a["unconfirmed"]) + "</ul>Check the vendor's site for these.</div>") if a["unconfirmed"] else ""
     srcs = "".join(f"<li><a href='{e(u)}' rel='nofollow noopener' target='_blank'>{e(l)}</a> (checked {hd(a['checked'])})</li>" for l, u in a["sources"])
@@ -654,7 +698,8 @@ for a in A:
      f"{unc}{fa}" + (f"<p class=muted>Note: {e(a['notes'])}</p>" if a["notes"] else "")
      + f"<p><a class=btn href='{e(link(a))}' rel='nofollow noopener' target='_blank'>See {e(nm)}'s official pricing</a>" + (f"<a class='btn alt' href='{e(a['affiliate_url'])}' rel='sponsored noopener' target='_blank'>Try {e(nm)} (affiliate link)</a>" if a.get("affiliate_url") else "") + (f"<a class='btn alt' href='{e(a['shopify_url'])}' rel='nofollow noopener' target='_blank'>Shopify App Store listing</a>" if a.get("shopify_url") and a["shopify_url"] != link(a) and not a.get("affiliate_url") else "") + "</p>" + (AFF_NOTE.format(nm=e(nm)) if a.get("affiliate_url") else "")
      + faq_html(faq)
-     + f"<h2>Sources</h2><ul class=muted>{srcs}</ul>" + (f"<p>Compare: {rel_html}</p>" if rel else "") + f"<p class=muted>Other apps: {others}</p>{NEWS}",
+     + vendor_badge_box(a["slug"], nm, f"{a['slug']}-pricing.html")
+     + f"<h2>Sources</h2><ul class=muted>{srcs}</ul>" + (f"<p>Compare: {rel_html.lstrip(' ·')}</p>" if rel_html else "") + f"<p class=muted>Other apps: {others}</p>{NEWS}",
      head=ld({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}} for q, ans in faq]}),
      footer_checked=a["checked"])
 
@@ -707,12 +752,56 @@ page("tidio-alternatives.html", _tt, _td,
  + NEWS,
  head=ld(webpage("tidio-alternatives.html", _tt, _td, S["updated"]), crumbs(("Stillprice", "index.html"), ("Support apps", SUPPORT), ("Tidio alternatives", "tidio-alternatives.html"))))
 
+
+# ---- Zendesk alternatives
+zalts = [o for o in ordered if o["slug"] != "zendesk"]
+_zt = f"Zendesk Alternatives 2026: Real Monthly Cost of {len(zalts)} AI Support Apps for Shopify | Stillprice"
+_zd = "Zendesk AI alternatives for Shopify compared on real monthly cost at three store sizes: Gorgias, Tidio, Intercom Fin, Freshdesk, Re:amaze, Richpanel, Chatty, Zipchat, Aide, Merrows and Shopify Inbox."
+page("zendesk-alternatives.html", _zt, _zd,
+ f"<h1>Zendesk alternatives, compared on real cost</h1><p class=lead>On our assumptions, Zendesk (with AI agents) costs about <b>{money(BY['zendesk']['est'][0])}</b> a month for a small store, <b>{money(BY['zendesk']['est'][1])}</b> for a medium store, and <b>{money(BY['zendesk']['est'][2])}</b> for a large store (<a href='zendesk-pricing.html'>see the math</a>). Here is how the alternatives compare for the same store.</p>{HERO_END}"
+ f"{sizes_html}{table(zalts)}<p class=muted>Some of these are full helpdesks, and others (Zipchat, Chatty, Aide, Merrows, Shopify Inbox) are chat or AI layers only. Compare like with like. <a href='methodology.html'>How we calculate</a>.</p>"
+ + vs_btns({**BY["zendesk"], "_n": "Zendesk"})
+ + NEWS,
+ head=ld(webpage("zendesk-alternatives.html", _zt, _zd, S["updated"]), crumbs(("Stillprice", "index.html"), ("Support apps", SUPPORT), ("Zendesk alternatives", "zendesk-alternatives.html"))))
+
+# ---- Intercom Fin alternatives
+ialts = [o for o in ordered if o["slug"] != "intercom-fin"]
+_it = f"Intercom Fin Alternatives 2026: Real Monthly Cost of {len(ialts)} AI Support Apps for Shopify | Stillprice"
+_id = "Intercom Fin alternatives for Shopify compared on real monthly cost at three store sizes: Gorgias, Zendesk, Tidio, Freshdesk, Re:amaze, Richpanel, Chatty, Zipchat, Aide, Merrows and Shopify Inbox."
+page("intercom-fin-alternatives.html", _it, _id,
+ f"<h1>Intercom Fin alternatives, compared on real cost</h1><p class=lead>On our assumptions, Intercom (with Fin AI Agent) costs about <b>{money(BY['intercom-fin']['est'][0])}</b> a month for a small store, <b>{money(BY['intercom-fin']['est'][1])}</b> for a medium store, and <b>{money(BY['intercom-fin']['est'][2])}</b> for a large store (<a href='intercom-fin-pricing.html'>see the math</a>). Here is how the alternatives compare for the same store.</p>{HERO_END}"
+ f"{sizes_html}{table(ialts)}<p class=muted>Some of these are full helpdesks, and others (Zipchat, Chatty, Aide, Merrows, Shopify Inbox) are chat or AI layers only. Compare like with like. <a href='methodology.html'>How we calculate</a>.</p>"
+ + vs_btns({**BY["intercom-fin"], "_n": "Intercom Fin"})
+ + NEWS,
+ head=ld(webpage("intercom-fin-alternatives.html", _it, _id, S["updated"]), crumbs(("Stillprice", "index.html"), ("Support apps", SUPPORT), ("Intercom Fin alternatives", "intercom-fin-alternatives.html"))))
+
+def _search_scale_html():
+    rows = []
+    for a in sordered:
+        t0, t1, t2 = a["est"][0]["total"], a["est"][1]["total"], a["est"][2]["total"]
+        if t0 is None and t1 is None and t2 is None:
+            continue
+        rows.append(
+            f"<tr><td><a href='{a['slug']}-pricing.html'><b>{e(sshort(a))}</b></a></td>"
+            f"<td>{e(a['unit'])}</td>"
+            f"<td class=n>{smoney(a['est'][0])}</td>"
+            f"<td class=n>{smoney(a['est'][1])}</td>"
+            f"<td class=n>{smoney(a['est'][2])}</td></tr>"
+        )
+    return (
+        "<h2>How search &amp; recommendation costs scale across store sizes</h2>"
+        "<p class=muted>Billing unit determines which stores overpay. Product-based apps stay flat when traffic spikes; order- and revenue-based apps climb automatically as GMV grows:</p>"
+        "<div class=tw><table class=plans><thead><tr><th>App</th><th>Billing unit</th><th>Small store</th><th>Medium store</th><th>Large store</th></tr></thead>"
+        f"<tbody>{''.join(rows)}</tbody></table></div>"
+    )
+
 # ---- search & recommendations: category landing
 page(SLAND, "Shopify AI Search & Product Recommendation Apps: Real Monthly Cost Compared (2026) | Stillprice",
  f"Real monthly cost of {len(SA)} Shopify AI search, filter and recommendation apps (Searchanise, Boost, Fast Simon, Doofinder, Algolia, Wiser, LimeSpot, Rebuy, Klevu, Nosto) at three store sizes, with the math. Checked {S['updated']}.",
  f"<h1>What Shopify AI search & recommendation apps really cost</h1><p class=lead>Search and recommendation apps bill on completely different things: product count, store visits, keystrokes, orders or revenue. We converted each official price list into one monthly bill for the same three stores.</p>{HERO_END}"
  f"{ssizes_html}<p class=muted>Prices checked {S['updated']} from official pricing pages and Shopify App Store listings. Monthly billing unless noted. Sorted by medium-store cost. \"Not public / check site\" means the vendor doesn't publish a price for that size, so we don't guess.</p>{stable(sordered)}"
  f"<div class=callout><b>The free option first.</b> <a href='shopify-search-discovery-pricing.html'>Shopify Search & Discovery</a> is free. It adds filters, synonyms, product boosts and related-product recommendations, and Shopify says semantic (AI) understanding is built into its online store search. Paid apps earn their keep with big catalogs, merchandising rules, personalization and upsell widgets.</div>"
+ + _search_scale_html() +
  f"<h2>Comparisons</h2><ul>{scomp_links}</ul>"
  + (vs_btns({**SBY["searchanise"], "_n": "Searchanise"}) + "<p class=muted>Searchanise is an affiliate app for us. Official pricing links go straight to the vendor. The labelled affiliate link is separate, and affiliate status never changes a verdict or the sort order.</p>" if SBY["searchanise"].get("affiliate_url") else "") +
  "<h2>What each app bills on</h2><div class=grid><div class=card><b>Product count</b><p class=muted>Searchanise: flat price by catalog size, unlimited searches.</p></div><div class=card><b>Sessions or search requests</b><p class=muted>Fast Simon counts store sessions. Doofinder and Algolia count search requests, which with search-as-you-type means keystrokes, so traffic spikes can push you up a plan.</p></div>"
@@ -756,6 +845,7 @@ for a in SA:
      f"{unc}{fa}" + (f"<p class=muted>Note: {e(a['notes'])}</p>" if a["notes"] else "")
      + f"<p><a class=btn href='{e(a['pricing_url'])}' rel='nofollow noopener' target='_blank'>See {e(nm)}'s official pricing</a>" + (f"<a class='btn alt' href='{e(a['affiliate_url'])}' rel='sponsored noopener' target='_blank'>Try {e(nm)} (affiliate link)</a>" if a.get("affiliate_url") else "") + (f"<a class='btn alt' href='{e(a['shopify_url'])}' rel='nofollow noopener' target='_blank'>Shopify App Store listing</a>" if a.get("shopify_url") and a["shopify_url"] != a["pricing_url"] and not a.get("affiliate_url") else "") + "</p>" + (AFF_NOTE.format(nm=e(nm)) if a.get("affiliate_url") else "")
      + faq_html(faq)
+     + vendor_badge_box(a["slug"], nm, f"{a['slug']}-pricing.html")
      + f"<h2>Sources</h2><ul class=muted>{srcs}</ul>" + (f"<p>Compare: {rel_html.lstrip(' ·')}</p>" if rel_html else "") + f"<p class=muted>Other search & recommendation apps: {others}</p>{NEWS}",
      head=ld({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}} for q, ans in faq]}),
      footer_checked=a["checked"])
@@ -937,19 +1027,34 @@ page("disclosure.html", "Affiliate Disclosure | Stillprice", "How Stillprice mak
 
 # ---- advertise
 _adt = "Advertise, Sponsor or Get Your App Listed | Stillprice"
-_add = "App makers: get your Shopify AI app listed for free, submit a pricing correction, or inquire about labelled sponsorship slots on Stillprice and The Ledger."
+_add = "App makers: claim the $199/mo Founding Verified Sponsor slot, embed the free Pricing Verified by Stillprice badge, get listed for free, or submit a pricing correction."
 page("advertise.html", _adt, _add,
- f"""<p class=eyebrow>( Advertise & listings )</p><h1>Advertise or <em>get your app listed</em></h1><p class=lead>Stillprice is read by Shopify merchants comparing real monthly bills for AI support, search, recommendation, and email &amp; SMS apps.</p><!--/hero-->
+ f"""<p class=eyebrow>( Advertise &amp; listings )</p><h1>Advertise or <em>get your app listed</em></h1><p class=lead>Stillprice is read by Shopify merchants comparing real monthly bills for AI support, search, recommendation, and email &amp; SMS apps.</p><!--/hero-->
+<h2>Founding Verified Sponsor</h2>
+<div class=sponsor-featured>
+<p class=eyebrow>Monthly sponsorship · clearly labelled "Sponsor"</p>
+<div class=sponsor-price>$199 <span>/ month · month-to-month</span></div>
+<p>Built for Shopify AI app teams that want high-intent visibility in front of merchants comparing real monthly bills, without compromising editorial trust.</p>
+<ul>
+<li><b>Category &amp; comparison placement:</b> A clearly labelled "Sponsor" placement on your relevant category hub and head-to-head comparison pages (Support, Search &amp; Recommendations, or Email &amp; SMS).</li>
+<li><b>Weekly newsletter mention:</b> A clearly labelled "Sponsor" mention in <em>The Ledger</em> on <a href="https://stillprice.substack.com" rel="noopener">Substack</a>.</li>
+<li><b>Pricing Verified badge &amp; vendor note:</b> The embeddable "Pricing Verified by Stillprice" SVG badge (dark &amp; light) linking to your audited pricing page, plus an optional labelled official vendor note or verified merchant perk on your app's pricing page.</li>
+<li><b>Transparent reporting:</b> Current traffic and subscriber numbers are shared directly on request before you commit. Month-to-month; cancel anytime.</li>
+</ul>
+<p style="margin-bottom:0"><a class=btn href="mailto:{S['contact']}?subject=Stillprice%20Founding%20Verified%20Sponsor%20(%24199%2Fmo)">Inquire about Founding Verified Sponsor ($199/mo)</a><a class="btn alt" href="mailto:{S['contact']}?subject=Stillprice%20free%20listing%20%2F%20correction">Request a free listing or correction</a></p>
+</div>
+<div class=callout><b>Strict editorial independence.</b> Sponsors never buy rankings, verdicts, sort order, or altered pricing math. Every app on Stillprice is audited on the exact same hand-checked published numbers, every table is sorted strictly by estimated monthly cost, and every paid placement is clearly labelled "Sponsor" or "Sponsored". Read our <a href="principles.html">principles</a> and <a href="disclosure.html">disclosure</a>.</div>
 <h2>Free for every app with public pricing</h2>
 <div class=grid><div class=card><b>Free listing</b><p class=muted>Have a Shopify AI support, search, recommendation, or email &amp; SMS app with public pricing? Send us your pricing page URL. We list apps for free whenever the pricing is public.</p></div>
-<div class=card><b>Pricing corrections</b><p class=muted>Changed your plans, limits, or overage rates? Send us the updated official page and we will re-check and log the move within a week.</p></div></div>
-<h2>Sponsorship inventory</h2>
-<p class=muted>We offer a small number of clearly labelled sponsor slots. Pilot rates, availability, and current traffic and subscriber numbers are shared on request.</p>
-<div class=grid><div class=card><b>The Ledger newsletter slot</b><p class=muted>A labelled sponsor mention in The Ledger (Mondays) or our Thursday deep-dive on <a href="https://stillprice.substack.com" rel="noopener">Substack</a>. Pilot rates and current subscriber numbers on request.</p></div>
-<div class=card><b>Category comparison sponsor</b><p class=muted>A labelled sponsor slot on one category hub (Support, Search &amp; Recommendations, or Email &amp; SMS). Never alters math, verdicts, or sort order. Pilot rates and current traffic on request.</p></div>
-<div class=card><b>Verified vendor note or merchant perk</b><p class=muted>A clearly labelled official vendor note or verified merchant discount on your app's pricing page. Pilot terms on request.</p></div></div>
-<div class=callout><b>Editorial independence.</b> Sponsorship never buys a ranking, a verdict, or a different number. Every table is sorted strictly by estimated monthly cost from hand-checked official pricing, and every sponsored placement is marked "Sponsored". Read our <a href="principles.html">principles</a> and <a href="disclosure.html">disclosure</a>.</div>
-<p><a class=btn href="mailto:{S['contact']}?subject=Stillprice%20listing%20%2F%20sponsorship">Email us for pilot rates &amp; availability</a></p>""",
+<div class=card><b>Pricing corrections</b><p class=muted>Changed your plans, limits, or overage rates? Send us the updated official page and we will re-check and log the move within a week.</p></div>
+<div class=card><b>Embeddable Pricing Verified badge</b><p class=muted>Already listed on Stillprice? Open your app's pricing page and expand the "For vendors: Embed the Pricing Verified by Stillprice badge" box to copy your free HTML snippet.</p></div></div>
+<h2 id="verified-badge">Free "Pricing Verified by Stillprice" badge</h2>
+<p class=muted>Every app with public pricing on Stillprice can embed our lightweight SVG badge on its own pricing page or footer for free — no sponsorship or affiliate relationship required. Each app's pricing page includes a one-click copyable HTML snippet linking straight back to its verified cost breakdown.</p>
+<div class="badge-previews">
+<div class="badge-preview-tile"><span>Dark badge (/badges/pricing-verified.svg)</span><img src="/badges/pricing-verified.svg" alt="Pricing Verified by Stillprice" width="240" height="56"></div>
+<div class="badge-preview-tile light-surface"><span>Light badge (/badges/pricing-verified-light.svg)</span><img src="/badges/pricing-verified-light.svg" alt="Pricing Verified by Stillprice" width="240" height="56"></div>
+</div>
+<p class=muted>Not listed yet? <a href="mailto:{S['contact']}?subject=Stillprice%20free%20listing">Email us your public pricing page URL</a> and we will verify and add your app for free.</p>""",
  head=ld(webpage("advertise.html", _adt, _add, S["updated"]), crumbs(("Stillprice", "index.html"), ("Advertise", "advertise.html"))))
 
 # ---- free calculator: live in-browser app (assets/calc.js mirrors calc.py) + email gate for the full breakdown
@@ -1018,11 +1123,19 @@ _llms = [
     f"- [Methodology]({S['base_url']}/methodology): Store sizes, assumptions, and formulas",
     f"- [Disclosure]({S['base_url']}/disclosure): Affiliate and editorial independence policy",
     "",
+    f"- [Advertise & Vendor Badge]({S['base_url']}/advertise): $199/mo Founding Verified Sponsor slot and free embeddable Pricing Verified by Stillprice SVG badge",
+    "",
     "## Alternatives Pages",
     f"- [Gorgias Alternatives]({S['base_url']}/gorgias-alternatives)",
     f"- [Tidio Alternatives]({S['base_url']}/tidio-alternatives)",
+    f"- [Zendesk Alternatives]({S['base_url']}/zendesk-alternatives)",
+    f"- [Intercom Fin Alternatives]({S['base_url']}/intercom-fin-alternatives)",
     f"- [Klaviyo Alternatives]({S['base_url']}/klaviyo-alternatives)",
+    f"- [Omnisend Alternatives]({S['base_url']}/omnisend-alternatives)",
+    f"- [Postscript Alternatives]({S['base_url']}/postscript-alternatives)",
     f"- [Rebuy Alternatives]({S['base_url']}/rebuy-alternatives)",
+    f"- [LimeSpot Alternatives]({S['base_url']}/limespot-alternatives)",
+    f"- [Nosto Alternatives]({S['base_url']}/nosto-alternatives)",
     f"- [Searchanise Alternatives]({S['base_url']}/searchanise-alternatives)",
     f"- [Klevu Alternatives]({S['base_url']}/klevu-alternatives)",
     f"- [Boost AI Search Alternatives]({S['base_url']}/boost-ai-search-alternatives)",
@@ -1059,3 +1172,10 @@ if ess_dir.is_dir():
     for img in sorted(ess_dir.iterdir()):
         if img.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}:
             shutil.copyfile(img, O / img.name)
+badges_dir = R / "assets" / "badges"
+if badges_dir.is_dir():
+    out_badges = O / "badges"
+    out_badges.mkdir(exist_ok=True)
+    for bfile in sorted(badges_dir.iterdir()):
+        if bfile.suffix.lower() == ".svg":
+            shutil.copyfile(bfile, out_badges / bfile.name)

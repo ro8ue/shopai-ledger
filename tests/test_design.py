@@ -407,10 +407,11 @@ class DesignTests(unittest.TestCase):
         self.assertIn('"@type": "WebApplication"', self.read('free-calculator.html'))
         self.assertIn('"@type": "WebApplication"', self.read('klaviyo-cost-calculator.html'))
 
-        # Advertise page has inventory slots without premature fixed rate cards
+        # Advertise page has the $199/mo Founding Verified Sponsor slot and editorial independence
         adv = self.read('advertise.html')
-        self.assertIn('Sponsorship inventory', adv)
-        self.assertIn('Editorial independence', adv)
+        self.assertIn('Founding Verified Sponsor', adv)
+        self.assertIn('$199', adv)
+        self.assertIn('Strict editorial independence', adv)
         for price in ('$350', '$750', '$500', '$1,100'):
             self.assertNotIn(price, adv)
 
@@ -517,6 +518,105 @@ class DesignTests(unittest.TestCase):
         node = subprocess.run(['node', '--check', str(ROOT / 'site/api/price-alert.js')], capture_output=True, text=True)
         if node.returncode not in (0, 127):
             self.fail(node.stderr)
+
+
+    def test_pricing_verified_svg_badges(self):
+        for fname in ('pricing-verified.svg', 'pricing-verified-light.svg'):
+            src = ROOT / 'assets' / 'badges' / fname
+            out = ROOT / 'site' / 'badges' / fname
+            self.assertTrue(src.exists(), f'missing {src}')
+            self.assertTrue(out.exists(), f'missing {out}')
+            svg = out.read_text()
+            self.assertEqual(svg, src.read_text())
+            self.assertIn('<svg', svg)
+            self.assertIn('Pricing Verified by Stillprice', svg)
+            self.assertIn('PRICING VERIFIED BY', svg)
+            self.assertIn('Stillprice', svg)
+
+        app_pages = [p for p in sorted((ROOT / 'site').glob('*-pricing.html')) if '-vs-' not in p.name]
+        self.assertEqual(len(app_pages), 29)
+        for p in app_pages:
+            slug = p.name[:-len('-pricing.html')]
+            text = p.read_text()
+            self.assertIn(f"class='badge-embed' data-badge-app='{slug}'", text, p.name)
+            self.assertIn('For vendors: Embed the Pricing Verified by Stillprice badge', text, p.name)
+            self.assertIn('/badges/pricing-verified.svg', text, p.name)
+            self.assertIn('/badges/pricing-verified-light.svg', text, p.name)
+            self.assertIn(f'https://stillprice.com/{slug}-pricing', text, p.name)
+            self.assertIn("data-track-event='badge_copy'", text, p.name)
+
+        track = (ROOT / 'site' / 'track.js').read_text()
+        self.assertIn('badge_copy', track)
+        self.assertIn('watchBadgeCopy', track)
+
+    def test_advertise_founding_verified_sponsor(self):
+        adv = self.read('advertise.html')
+        self.assertIn('Founding Verified Sponsor', adv)
+        self.assertIn('$199 <span>/ month', adv)
+        self.assertIn('clearly labelled "Sponsor"', adv)
+        self.assertIn('The Ledger', adv)
+        self.assertIn('Strict editorial independence', adv)
+        self.assertIn('Sponsors never buy rankings, verdicts, sort order, or altered pricing math', adv)
+        self.assertIn('mailto:alinkewu@gmail.com?subject=Stillprice%20Founding%20Verified%20Sponsor', adv)
+        self.assertIn('id="verified-badge"', adv)
+        self.assertIn('/badges/pricing-verified.svg', adv)
+        self.assertIn('/badges/pricing-verified-light.svg', adv)
+
+    def test_week2_cluster_depth_and_internal_link_integrity(self):
+        new_slugs = [
+            'gorgias-vs-chatty-pricing',
+            'gorgias-vs-zipchat-pricing',
+            'gorgias-vs-aide-pricing',
+            'gorgias-vs-merrows-pricing',
+            'tidio-vs-chatty-pricing',
+            'tidio-vs-reamaze-pricing',
+            'zendesk-vs-freshdesk-pricing',
+            'zendesk-alternatives',
+            'intercom-fin-alternatives',
+            'rebuy-vs-wiser-pricing',
+            'searchanise-vs-algolia-pricing',
+            'searchanise-vs-rebuy-pricing',
+            'limespot-vs-wiser-pricing',
+            'limespot-alternatives',
+            'nosto-alternatives',
+            'omnisend-alternatives',
+            'postscript-alternatives',
+        ]
+        sitemap = self.read('sitemap.xml')
+        for slug in new_slugs:
+            path = ROOT / 'site' / f'{slug}.html'
+            self.assertTrue(path.exists(), f'missing {slug}.html')
+            self.assertIn(f'<loc>https://stillprice.com/{slug}</loc>', sitemap)
+            html_text = path.read_text()
+            self.assertIn("class='box best-value'", html_text, slug)
+            self.assertIn("class='box audit-cta'", html_text, slug)
+            self.assertIn("class='alert-bar'", html_text, slug)
+
+        # Category hubs include verified scaling tables
+        self.assertIn('How support costs scale from 200 to 4,000 conversations', self.read('shopify-ai-support-apps.html'))
+        self.assertIn('How search &amp; recommendation costs scale across store sizes', self.read('shopify-ai-search-apps.html'))
+        self.assertIn('How email &amp; SMS costs scale from 2,500 to 75,000 contacts', self.read('shopify-ai-email-sms-apps.html'))
+
+        # Verify 0 broken internal links and images across all generated HTML pages
+        site_dir = ROOT / 'site'
+        broken = []
+        for page_path in sorted(site_dir.glob('*.html')):
+            text = page_path.read_text()
+            # Strip <pre><code> blocks so embed snippets are not confused with page links
+            cleaned = re.sub(r'<pre\b[^>]*>.*?</pre>', '', text, flags=re.S)
+            for attr, url in re.findall(r'\b(href|src)=["\']([^"\']+)["\']', cleaned):
+                if url.startswith(('http://', 'https://', 'mailto:', 'tel:', '#', 'data:', 'javascript:', '/_vercel/', '/api/')):
+                    continue
+                target = url.split('#', 1)[0].split('?', 1)[0]
+                if not target or target == '/':
+                    if not (site_dir / 'index.html').exists():
+                        broken.append((page_path.name, url))
+                    continue
+                rel = target.lstrip('/')
+                if (site_dir / rel).exists() or (site_dir / f'{rel}.html').exists():
+                    continue
+                broken.append((page_path.name, url))
+        self.assertEqual(broken, [], f'Broken internal links/assets: {broken[:10]}')
 
 if __name__ == '__main__':
     unittest.main()
