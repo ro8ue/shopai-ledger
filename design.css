@@ -382,3 +382,26 @@ a:focus-visible,button:focus-visible,.calc input:focus-visible,.cform input:focu
 .alert-bar[data-done] input,.alert-bar[data-done] button{display:none}
 @media(max-width:760px){.alert-bar input[type=email]{flex:1 1 100%}}
 
+
+/* ---- Vendor Pricing Verified badge embed & Founding Verified Sponsor */
+.badge-embed{margin:32px 0;padding:18px 22px;background:var(--surf);border:1px solid var(--bd);border-radius:var(--r)}
+.badge-embed>summary{cursor:pointer;font-weight:500;color:var(--tx);list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.badge-embed>summary::-webkit-details-marker{display:none}
+.badge-embed>summary::after{content:"+";font-family:var(--mono);color:var(--mu);font-size:18px;line-height:1}
+.badge-embed[open]>summary::after{content:"−"}
+.badge-embed-body{margin-top:16px;padding-top:16px;border-top:1px solid var(--bd)}
+.badge-previews{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:14px 0}
+.badge-preview-tile{display:inline-flex;flex-direction:column;gap:6px;padding:12px 14px;border:1px solid var(--bd);border-radius:var(--r);background:var(--bg)}
+.badge-preview-tile.light-surface{background:#f3efe6;border-color:#d9d2c4}
+.badge-preview-tile.light-surface span{color:#6f6a61}
+.badge-preview-tile span{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+.badge-preview-tile img{display:block;width:240px;height:56px}
+.badge-code-wrap{margin:12px 0;padding:12px 14px;background:var(--bg);border:1px solid var(--bd);border-radius:var(--r);overflow-x:auto}
+.badge-code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:12.5px;color:var(--tx);white-space:pre-wrap;word-break:break-all}
+.badge-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:10px}
+.badge-msg{font-size:13px;color:var(--ac)}
+.sponsor-featured{background:var(--surf);border:1px solid var(--ac);border-radius:var(--r);padding:28px;margin:20px 0 28px}
+.sponsor-featured .sponsor-price{font:500 clamp(32px,4vw,44px)/1.05 var(--sans);letter-spacing:-.04em;color:var(--tx);margin:6px 0 12px}
+.sponsor-featured .sponsor-price span{font-size:16px;font-weight:400;color:var(--mu);letter-spacing:0}
+.sponsor-featured ul{margin:12px 0 18px;padding-left:20px}
+.sponsor-featured li{margin:6px 0}

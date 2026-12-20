@@ -3,6 +3,7 @@
      partner_click        <a data-track-event="partner_click" data-track-app="gorgias" data-track-link="affiliate|official|shopify_listing">
      calculator_interact  <div data-track-event="calculator_interact" data-track-app="free-calculator"> (input/change inside, debounced)
      price_alert_signup   <form data-price-alert data-track-event="price_alert_signup" data-track-app="gorgias" data-track-scope="app|comparison|calculator">
+     badge_copy           <button data-track-event="badge_copy" data-track-app="gorgias" data-track-variant="dark|light" data-copy-code="...">
    Events are forwarded to whichever of window.umami, window.va (Vercel Web Analytics), window.gtag, window.plausible and
    window.dataLayer exist. With none loaded this script does nothing and never throws. */
 (function () {
@@ -103,11 +104,46 @@
     });
   }
 
+
+  // badge_copy: one-click copy for the Pricing Verified by Stillprice embed snippet.
+  function watchBadgeCopy(btn) {
+    btn.addEventListener("click", function () {
+      var code = btn.getAttribute("data-copy-code") || "";
+      var box = closest(btn, ".badge-embed");
+      var pre = box && box.querySelector("code.badge-code");
+      if (pre && code) pre.textContent = code;
+      var msg = box && box.querySelector(".badge-msg");
+      function done(ok) {
+        if (msg) msg.textContent = ok ? "Copied embed HTML." : "Select the HTML snippet above to copy.";
+        if (ok) {
+          send("badge_copy", {
+            app: clip(btn.getAttribute("data-track-app") || "badge", 80),
+            variant: clip(btn.getAttribute("data-track-variant") || "dark", 20)
+          });
+        }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(function () { done(true); }, function () { done(false); });
+      } else {
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = code; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          var ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          done(!!ok);
+        } catch (e) { done(false); }
+      }
+    });
+  }
+
   function init() {
     var calcs = document.querySelectorAll('[data-track-event="calculator_interact"]');
     for (var i = 0; i < calcs.length; i++) watchCalc(calcs[i]);
     var forms = document.querySelectorAll("form[data-price-alert]");
     for (var j = 0; j < forms.length; j++) watchForm(forms[j]);
+    var copies = document.querySelectorAll('button[data-track-event="badge_copy"]');
+    for (var k = 0; k < copies.length; k++) watchBadgeCopy(copies[k]);
     // No-JS fallback lands back on the page with ?alert=ok|error
     try {
       var q = new URLSearchParams(location.search).get("alert");
