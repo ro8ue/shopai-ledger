@@ -431,5 +431,92 @@ class DesignTests(unittest.TestCase):
         for iss in essays_data['issues']:
             self.assertIn(iss['substack'], essays_page)
 
+    def test_price_alert_capture_boxes(self):
+        app_line = re.compile(r"<label for=pa-email>Get emailed the day (.+?) changes pricing\.</label>")
+        generic = 'Get emailed when these prices change.'
+        seen = {'app': 0, 'generic': 0}
+        for path in sorted((ROOT / 'site').glob('*.html')):
+            name = path.name
+            text = path.read_text()
+            is_app = name.endswith('-pricing.html') and '-vs-' not in name
+            generic_page = (
+                name in ('free-calculator.html', 'klaviyo-cost-calculator.html', 'shopify-ai-support-apps.html',
+                         'shopify-ai-search-apps.html', 'shopify-ai-email-sms-apps.html', 'price-moves.html')
+                or name.endswith('-alternatives.html')
+                or (name.endswith('-pricing.html') and '-vs-' in name))
+            forms = re.findall(r"<form class='alert-bar'.*?</form>", text, re.S)
+            if is_app:
+                self.assertEqual(len(forms), 1, name)
+                self.assertRegex(forms[0], app_line.pattern, name)
+                self.assertIn(f"name=page value='/{name[:-5]}'", forms[0], name)
+                self.assertIn("action='/api/price-alert'", forms[0], name)
+                seen['app'] += 1
+            elif generic_page:
+                self.assertEqual(len(forms), 1, name)
+                self.assertIn(generic, forms[0], name)
+                seen['generic'] += 1
+            else:
+                self.assertEqual(forms, [], name)
+        self.assertGreaterEqual(seen['app'], 20)
+        self.assertGreaterEqual(seen['generic'], 15)
+        gorgias = self.read('gorgias-pricing.html')
+        self.assertIn('Get emailed the day Gorgias changes pricing.', gorgias)
+        self.assertIn('Get emailed the day Searchanise changes pricing.', self.read('searchanise-pricing.html'))
+        self.assertIn('Get emailed the day Klaviyo changes pricing.', self.read('klaviyo-pricing.html'))
+
+    def test_tracking_script_and_attributes(self):
+        self.assertEqual((ROOT / 'assets/track.js').read_bytes(), (ROOT / 'site/track.js').read_bytes())
+        js = self.read('track.js')
+        for token in ('partner_click', 'calculator_interact', 'price_alert_signup', 'window.gtag', 'window.plausible', 'window.va', 'window.dataLayer', 'umami'):
+            self.assertIn(token, js)
+        for name in ('gorgias-pricing.html', 'free-calculator.html', 'klaviyo-cost-calculator.html', 'index.html'):
+            self.assertIn('<script defer src="track.js"><' + '/script>', self.read(name), name)
+        for name in ('free-calculator.html', 'klaviyo-cost-calculator.html'):
+            self.assertIn('data-track-event="calculator_interact"', self.read(name), name)
+        # Vercel Web Analytics stays loaded alongside the new script.
+        self.assertIn('/_vercel/insights/script.js', self.read('gorgias-pricing.html'))
+
+    def test_affiliate_routing_is_direct_and_separate(self):
+        data_apps = json.loads((ROOT / 'data/apps.json').read_text())['apps'] + json.loads((ROOT / 'data/search_apps.json').read_text())['apps']
+        affiliates = {a['affiliate_url']: a for a in data_apps if a.get('affiliate_url')}
+        self.assertEqual(set(affiliates), {
+            'https://partner.gorgias.com/7bk6ikez45x3',
+            'https://searchanise.io/affiliate-program/get/?fpr=ali-922346'})
+        anchor = re.compile(r"<a ([^>]*?)href=(['\"])(https?://[^'\"]+)\2([^>]*)>")
+        for path in sorted((ROOT / 'site').glob('*.html')):
+            text = path.read_text()
+            found = 0
+            for pre, _q, url, post in anchor.findall(text):
+                attrs = pre + ' ' + post
+                if url in affiliates:
+                    found += 1
+                    self.assertIn("rel='sponsored noopener'", attrs, path.name)
+                    self.assertIn("data-track-event='partner_click'", attrs, path.name)
+                    self.assertIn("data-track-link='affiliate'", attrs, path.name)
+                    self.assertIn(f"data-track-app='{affiliates[url]['slug']}'", attrs, path.name)
+                if 'sponsored' in attrs:
+                    self.assertIn(url, affiliates, f'{path.name} unexpected sponsored link {url}')
+                # A Shopify App Store link must never sit in a button beside an affiliate app's own CTA.
+                if url in ('https://apps.shopify.com/helpdesk', 'https://apps.shopify.com/searchanise') and re.search(r'\bbtn\b', attrs):
+                    self.fail(f'{path.name} has a Shopify App Store button for an affiliate app')
+        for name, app, official in (('gorgias-pricing.html', 'Gorgias', 'https://www.gorgias.com/pricing'),
+                                    ('searchanise-pricing.html', 'Searchanise', 'https://searchanise.io/pricing/')):
+            text = self.read(name)
+            self.assertIn(f'Try {app} (affiliate link)', text)
+            self.assertIn(f"href='{official}' rel='nofollow noopener' target='_blank' data-track-event='partner_click' data-track-link='official'", text)
+            self.assertIn('Installing straight from the Shopify App Store may not be', text)
+            self.assertIn("href='/disclosure'", text)
+        disclosure = self.read('disclosure.html')
+        self.assertIn('Umami', disclosure)
+        self.assertIn('price-alert box stores only the email address', disclosure)
+
+    def test_price_alert_endpoint_source(self):
+        src = (ROOT / 'site/api/price-alert.js').read_text()
+        for token in ('PRICE_ALERT_WEBHOOK_URL', 'RESEND_API_KEY', 'module.exports', 'price_alert_signup', 'status', 'EMAIL_RE'):
+            self.assertIn(token, src)
+        node = subprocess.run(['node', '--check', str(ROOT / 'site/api/price-alert.js')], capture_output=True, text=True)
+        if node.returncode not in (0, 127):
+            self.fail(node.stderr)
+
 if __name__ == '__main__':
     unittest.main()

@@ -140,7 +140,7 @@ def page(fn, title, desc, body, head="", footer_checked=None, og_image=None):
     news = NEWS in body; body = body.replace(NEWS, "")
     hero, sep, rest = body.partition(HERO_END)
     if not sep: hero, rest = "", body
-    rest = verdict(fn) + rest
+    rest = alert_box(fn) + verdict(fn) + rest
     extras = ""
     if wants_best_value(fn):
         extras += best_value_html(fn)
@@ -165,11 +165,12 @@ def page(fn, title, desc, body, head="", footer_checked=None, og_image=None):
     rest = re.sub(r"<h2([^>]*)>(.*?)</h2>", _sec, rest)
     _eb=lambda s: re.sub(r'(<p class=\W?eyebrow\W?[^>]*>)\(\s*(.*?)\s*\)(</p>)', r"\1\2\3", s)
     hero, rest = _eb(hero), _eb(rest)
+    hero, rest = tag_links(hero), tag_links(rest)
     (O / fn).write_text(clean_links(f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="google-site-verification" content="JHZv0niTmEJr6Eywzr3X6kB2OFSl9WHrn6igGEJn2Qw" />
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{url}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Stillprice"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="What Shopify AI apps really cost. Stillprice."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{og}">
 <meta name="theme-color" content="#0A0A0A"><link rel="icon" href="favicon.svg" type="image/svg+xml">
-{FONTS}<link rel="stylesheet" href="style.css">{head}<script defer src="table-sizes.js"></script>{ANALYTICS}</head><body>
+{FONTS}<link rel="stylesheet" href="style.css">{head}<script defer src="table-sizes.js"></script><script defer src="track.js"></script>{ANALYTICS}</head><body>
 <header class="top"><div class="wrap"><a class="logo" href="index.html" aria-label="Stillprice home"><span>Stillprice</span></a><nav class="main" aria-label="Main">{nav}</nav><a class="btn light sm" href="{'#newsletter' if news else 'index.html#newsletter'}">Subscribe</a></div></header>
 {hero}<main class="wrap">{rest}</main>{_eb(NEWS) if news else ""}
 <footer class="site"><div class="wrap"><div><a class="logo" href="index.html"><span>Stillprice</span></a><p>Stillprice is independent and not owned by Shopify or any app listed. Some links are affiliate links, and they never change a verdict. Prices are in USD, checked by hand on the date shown, and can change at any time. Always confirm on the vendor's site.</p></div>
@@ -240,6 +241,61 @@ def stable(apps):
 SCOMPS = [("searchanise", "boost-ai-search"), ("rebuy", "limespot"), ("doofinder", "algolia"), ("doofinder", "searchanise"), ("searchanise", "fast-simon"), ("searchanise", "shopify-search-discovery")]
 SALTS = ["searchanise", "klevu", "boost-ai-search", "rebuy"]
 def sshort(a): return {"shopify-search-discovery": "Shopify Search & Discovery", "searchanise": "Searchanise", "boost-ai-search": "Boost", "fast-simon": "Fast Simon", "wiser": "Wiser", "limespot": "LimeSpot", "rebuy": "Rebuy", "klevu": "Klevu", "nosto": "Nosto"}.get(a["slug"], a["name"])
+
+# ---- Price-alert capture + click tagging (assets/track.js reads these data attributes; POSTs go to site/api/price-alert.js)
+AFFILIATES = {a["affiliate_url"]: a["slug"] for a in list(A) + list(SA) if a.get("affiliate_url")}
+_OFFICIAL = {}
+for _a in list(A) + list(SA):
+    for _k in ("pricing_url", "site_url", "shopify_url"):
+        if _a.get(_k): _OFFICIAL.setdefault(_a[_k], _a["slug"])
+_EMAIL_SMS_NAMES = {"klaviyo": "Klaviyo", "omnisend": "Omnisend", "postscript": "Postscript"}
+def alert_app_name(slug):
+    if slug in SBY: return sshort(SBY[slug])
+    if slug in BY: return short(BY[slug])
+    return _EMAIL_SMS_NAMES.get(slug)
+CALC_PAGES = {"free-calculator.html", "klaviyo-cost-calculator.html"}
+CATEGORY_PAGES = {"shopify-ai-support-apps.html", "shopify-ai-search-apps.html", "shopify-ai-email-sms-apps.html", "price-moves.html"}
+def alert_kind(fn):
+    """(app slug for the signup, line shown, scope) or None when the page gets no capture box."""
+    if fn in CALC_PAGES: return fn[:-5], "Get emailed when these prices change.", "calculator"
+    if fn in CATEGORY_PAGES: return fn[:-5], "Get emailed when these prices change.", "category"
+    if fn.endswith("-alternatives.html") or (fn.endswith("-pricing.html") and "-vs-" in fn):
+        return fn[:-5], "Get emailed when these prices change.", "comparison"
+    if fn.endswith("-pricing.html"):
+        slug = fn[:-len("-pricing.html")]
+        name = alert_app_name(slug)
+        assert name, f"no app name for price-alert box on {fn}"
+        return slug, f"Get emailed the day {name} changes pricing.", "app"
+    return None
+def alert_box(fn):
+    k = alert_kind(fn)
+    if not k: return ""
+    slug, line, scope = k
+    path = "/" + fn[:-5]
+    return (f"<form class='alert-bar' data-price-alert data-track-event='price_alert_signup' data-track-app='{e(slug)}' data-track-scope='{scope}' action='/api/price-alert' method='post' novalidate>"
+            f"<label for=pa-email>{e(line)}</label>"
+            f"<input id=pa-email name=email type=email required placeholder='you@store.com' autocomplete=email aria-label='Email address'>"
+            f"<input type=hidden name=app value='{e(slug)}'><input type=hidden name=page value='{e(path)}'><input type=hidden name=scope value='{scope}'>"
+            f"<input class=pa-hp type=text name=website tabindex=-1 autocomplete=off aria-hidden=true>"
+            f"<button class='btn light sm' type=submit>Notify me</button><span class=pa-msg role=status aria-live=polite></span></form>")
+_ANCHOR = re.compile(r"<a ([^>]*?)href=(['\"])(https?://[^'\"]+)\2([^>]*)>")
+def tag_links(h):
+    """Add partner_click data attributes to affiliate links (sponsored) and to the vendor buttons (official / Shopify listing)."""
+    def sub(mm):
+        pre, q, url, post = mm.groups()
+        attrs = pre + " " + post
+        if "data-track-event" in attrs: return mm.group(0)
+        host = (re.match(r"https?://([^/:?#]+)", url).group(1)).lower()
+        if url in AFFILIATES: ty, app = "affiliate", AFFILIATES[url]
+        elif "sponsored" in attrs: ty, app = "affiliate", host
+        elif re.search(r"\bbtn\b", attrs) and "nofollow" in attrs and not host.endswith("stillprice.com") and "substack.com" not in host:
+            ty = "shopify_listing" if host == "apps.shopify.com" else "official"
+            app = _OFFICIAL.get(url) or host
+        else: return mm.group(0)
+        return f"<a {pre}href={q}{url}{q}{post} data-track-event='partner_click' data-track-link='{ty}' data-track-app='{e(app)}'>"
+    return _ANCHOR.sub(sub, h)
+AFF_NOTE = ("<p class=muted>Our affiliate link opens {nm}'s own site, so a sign-up there is credited to us. Installing straight from the Shopify App Store may not be. "
+            "The price is the same either way and the <a href='disclosure.html'>affiliate disclosure</a> applies.</p>")
 
 # ---- Lowest published bill for your volume (data-backed; affiliate links only for the honest pick)
 SEARCH_FILTER_SLUGS = {"shopify-search-discovery", "searchanise", "boost-ai-search", "fast-simon", "doofinder", "algolia", "klevu"}
@@ -596,7 +652,7 @@ for a in A:
      f"<h2>Plans</h2>{plans_table(a)}<h2>How AI usage is billed</h2><p>{e(a['ai_billing'])}</p>"
      f"<h2>Estimated monthly cost by store size</h2>{est_block(a)}<p class=muted>Assumptions: AI resolves {int(RATE*100)}% of conversations. Monthly billing unless noted. Excludes taxes, add-ons, SMS/voice and phone fees. <a href='methodology.html'>How we calculate</a>.</p>"
      f"{unc}{fa}" + (f"<p class=muted>Note: {e(a['notes'])}</p>" if a["notes"] else "")
-     + f"<p><a class=btn href='{e(link(a))}' rel='nofollow noopener' target='_blank'>See {e(nm)}'s official pricing</a>" + (f"<a class='btn alt' href='{e(a['affiliate_url'])}' rel='sponsored noopener' target='_blank'>Try {e(nm)} (affiliate link)</a>" if a.get("affiliate_url") else "") + (f"<a class='btn alt' href='{e(a['shopify_url'])}' rel='nofollow noopener' target='_blank'>Shopify App Store listing</a>" if a.get("shopify_url") and a["shopify_url"] != link(a) else "") + "</p>"
+     + f"<p><a class=btn href='{e(link(a))}' rel='nofollow noopener' target='_blank'>See {e(nm)}'s official pricing</a>" + (f"<a class='btn alt' href='{e(a['affiliate_url'])}' rel='sponsored noopener' target='_blank'>Try {e(nm)} (affiliate link)</a>" if a.get("affiliate_url") else "") + (f"<a class='btn alt' href='{e(a['shopify_url'])}' rel='nofollow noopener' target='_blank'>Shopify App Store listing</a>" if a.get("shopify_url") and a["shopify_url"] != link(a) and not a.get("affiliate_url") else "") + "</p>" + (AFF_NOTE.format(nm=e(nm)) if a.get("affiliate_url") else "")
      + faq_html(faq)
      + f"<h2>Sources</h2><ul class=muted>{srcs}</ul>" + (f"<p>Compare: {rel_html}</p>" if rel else "") + f"<p class=muted>Other apps: {others}</p>{NEWS}",
      head=ld({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}} for q, ans in faq]}),
@@ -698,7 +754,7 @@ for a in SA:
      f"<h2>Plans</h2>{splans_table(a)}<h2>How it's billed</h2><p>{e(a['ai_billing'])}</p>"
      f"<h2>Estimated monthly cost by store size</h2>{sest_block(a)}{plus_note}<p class=muted>Assumptions: monthly billing unless noted. Excludes taxes, add-ons, setup or developer work and negotiated discounts. <a href='methodology.html#search'>How we calculate</a>.</p>"
      f"{unc}{fa}" + (f"<p class=muted>Note: {e(a['notes'])}</p>" if a["notes"] else "")
-     + f"<p><a class=btn href='{e(a['pricing_url'])}' rel='nofollow noopener' target='_blank'>See {e(nm)}'s official pricing</a>" + (f"<a class='btn alt' href='{e(a['affiliate_url'])}' rel='sponsored noopener' target='_blank'>Try {e(nm)} (affiliate link)</a>" if a.get("affiliate_url") else "") + (f"<a class='btn alt' href='{e(a['shopify_url'])}' rel='nofollow noopener' target='_blank'>Shopify App Store listing</a>" if a.get("shopify_url") and a["shopify_url"] != a["pricing_url"] else "") + "</p>"
+     + f"<p><a class=btn href='{e(a['pricing_url'])}' rel='nofollow noopener' target='_blank'>See {e(nm)}'s official pricing</a>" + (f"<a class='btn alt' href='{e(a['affiliate_url'])}' rel='sponsored noopener' target='_blank'>Try {e(nm)} (affiliate link)</a>" if a.get("affiliate_url") else "") + (f"<a class='btn alt' href='{e(a['shopify_url'])}' rel='nofollow noopener' target='_blank'>Shopify App Store listing</a>" if a.get("shopify_url") and a["shopify_url"] != a["pricing_url"] and not a.get("affiliate_url") else "") + "</p>" + (AFF_NOTE.format(nm=e(nm)) if a.get("affiliate_url") else "")
      + faq_html(faq)
      + f"<h2>Sources</h2><ul class=muted>{srcs}</ul>" + (f"<p>Compare: {rel_html.lstrip(' ·')}</p>" if rel_html else "") + f"<p class=muted>Other search & recommendation apps: {others}</p>{NEWS}",
      head=ld({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}} for q, ans in faq]}),
@@ -810,7 +866,7 @@ PRIN = """<p class=eyebrow>( Principles )</p><h1>What we believe: <em>the real b
 <div class=box><h2 style="margin-top:0">What we will never do</h2><ul>
 <li>Sell a ranking, a verdict or a better number. Sponsored content is always labelled and never touches price data.</li>
 <li>Invent prices, reviews, testimonials or traffic numbers.</li>
-<li>Hide an affiliate link. Every official pricing link goes straight to the vendor with no tracking, and affiliate links are labelled as such.</li>
+<li>Hide an affiliate link. Every official pricing link goes straight to the vendor with no affiliate code added, and affiliate links are labelled as such.</li>
 <li>Show a launch discount as if it were the list price.</li>
 <li>Let AI write our opinions. We use software to fetch pages, spot changes and build the site. Verdicts are written by a person.</li></ul></div>
 <div class='box verdict'><h2 style="margin-top:0">The public rule</h2><p><b>Affiliate status never changes a verdict.</b> We earn a commission from some apps (listed on our <a href="disclosure.html">affiliate disclosure</a>). That never changes the prices we show, the math, the sort order or what we say about value. If an app that pays us is poor value at your size, we will tell you.</p></div>
@@ -875,7 +931,7 @@ page("methodology.html", "How We Calculate Shopify AI App Costs | Stillprice", "
 
 # ---- disclosure
 page("disclosure.html", "Affiliate Disclosure | Stillprice", "How Stillprice makes money and how that is kept separate from prices and rankings.",
- """<h1>Affiliate disclosure</h1><!--/hero--><div class=box><p><b>Stillprice earns a commission from some apps.</b> If you sign up through a link labelled "affiliate link", the app maker may pay us, at no extra cost to you. Every "official pricing" link still goes straight to the vendor with no tracking.</p>
+ """<h1>Affiliate disclosure</h1><!--/hero--><div class=box><p><b>Stillprice earns a commission from some apps.</b> If you sign up through a link labelled "affiliate link", the app maker may pay us, at no extra cost to you. Every "official pricing" link still goes straight to the vendor with no affiliate code added. We do count clicks on outbound vendor buttons, use of the calculators and price-alert signups, using cookieless analytics (Vercel Web Analytics and Umami). The price-alert box stores only the email address you type, the app or page you signed up from, and the date.</p>
 <p>Apps we're currently an affiliate of: Gorgias (since 18 Oct 2026) and Searchanise (since 24 Oct 2026). This list is updated whenever that changes. Affiliate status never changes the prices we show, the math, or the sort order (always by estimated cost).</p>
 <p>We may also offer clearly-labelled sponsored placements. Sponsored content is always marked "Sponsored" and never changes an app's price data. See <a href="advertise.html">Advertise</a>.</p></div>""")
 
@@ -904,7 +960,7 @@ _fct = "Free AI Support Cost Calculator for Shopify | Stillprice"
 _fcd = f"Type in your monthly support conversations and see what {len(_capps)} AI support apps would bill you, cheapest first, with the math. Prices checked by hand."
 page("free-calculator.html", _fct, _fcd,
  f"""<p class=eyebrow>( Free calculator )</p><h1>AI support <em>cost calculator</em></h1><p class=lead>Move the slider to your monthly support conversations. See what {len(_capps)} AI support apps would bill you, cheapest first, with the math shown.</p><!--/hero-->
-<div class="calc box"><div class=cin>
+<div class="calc box" data-track-event="calculator_interact" data-track-app="free-calculator"><div class=cin>
 <label for=c-conv>Support conversations a month</label><div class=crange><input id=c-slide type=range min=50 max=10000 step=50 value=1000 aria-label="Conversations a month"><input id=c-conv type=number min=1 max=100000 value=1000 inputmode=numeric></div>
 <div class=cpair><div><label for=c-seats>Agent seats</label><input id=c-seats type=number min=1 max=100 value=2 inputmode=numeric></div><div><label for=c-rate>Share handled by AI (%)</label><input id=c-rate type=number min=0 max=100 value={int(RATE*100)} inputmode=numeric></div></div></div>
 <div id=c-head class=chead></div></div>
@@ -945,7 +1001,7 @@ _llms = [
     f"Last updated: {S['updated']}",
     "",
     "## Editorial Rules & Disclosures",
-    "- Official pricing links go directly to the vendor with no tracking.",
+    "- Official pricing links go directly to the vendor with no affiliate code added.",
     "- Current affiliates: Gorgias (since 18 Oct 2026) and Searchanise (since 24 Oct 2026). Affiliate status never changes prices, math, verdicts, or sort order.",
     "- Merrows and Aide were listed at their founders' request and are not affiliates.",
     "- Unpublished prices are marked 'Not public' rather than estimated.",
@@ -996,7 +1052,7 @@ print("built", len(PAGES), "pages")
 
 # Shared design assets are sources, not disposable generated output.
 import shutil
-for asset in ("table-sizes.js", "og-default.jpg", "hero-statue.jpg"):
+for asset in ("table-sizes.js", "track.js", "og-default.jpg", "hero-statue.jpg"):
     shutil.copyfile(R / "assets" / asset, O / asset)
 ess_dir = R / "assets" / "essays"
 if ess_dir.is_dir():
