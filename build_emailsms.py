@@ -331,7 +331,7 @@ _kcd = f"Estimate your monthly Klaviyo bill for email and US SMS using hand-chec
 page("klaviyo-cost-calculator.html", _kct, _kcd,
  f"{CRUMB}Klaviyo cost calculator</p><h1>Klaviyo <em>cost calculator</em></h1>"
  f"<p class=lead>Pick a hand-checked active profile tier and dial in your monthly US SMS volume to compare Klaviyo (Email or Marketing plan) against Omnisend and Postscript, with the exact math shown.</p>{HERO_END}"
- f"""<div class="calc box"><div class=cin>
+ f"""<div class="calc box" data-track-event="calculator_interact" data-track-app="klaviyo-cost-calculator"><div class=cin>
 <div class=cpair><div><label for=kc-profiles>Active profiles (hand-checked official tiers)</label><select id=kc-profiles><option value="2500">2,500 active profiles (Small store)</option><option value="15000" selected>15,000 active profiles (Medium store)</option><option value="75000">75,000 active profiles (Large store)</option></select></div>
 <div><label for=kc-plan>Klaviyo plan</label><select id=kc-plan><option value="email" selected>Email plan</option><option value="marketing">Marketing plan (Recommended)</option></select></div></div>
 <label for=kc-sms style="margin-top:12px;display:block">Monthly US SMS texts</label><div class=crange><input id=kc-slide type=range min=0 max=90000 step=500 value=18000 aria-label="Monthly US SMS texts"><input id=kc-sms type=number min=0 max=90000 step=500 value=18000 inputmode=numeric></div>
