@@ -3,8 +3,15 @@
   "name": "com.stillprice/shopify-app-pricing",
   "title": "Stillprice: Shopify app pricing",
   "description": "Verified real monthly costs of 29 Shopify apps, with every dated price change.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://stillprice.com/methodology",
+  "icons": [
+    {
+      "src": "https://stillprice.com/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
   "repository": {
     "url": "https://github.com/ro8ue/shopai-ledger",
     "source": "github",
