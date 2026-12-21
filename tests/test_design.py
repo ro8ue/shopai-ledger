@@ -791,9 +791,9 @@ class DesignTests(unittest.TestCase):
         self.assertIn('id=mcp-run', text); self.assertIn("fetch('/api/mcp',{method:'POST'", text)
         # verified numbers, computed from the MCP server itself
         self.assertIn('$195 / $1,015 / $3,635', text); self.assertIn('$80 / $300 / $960', text)
-        self.assertIn('$1,015/mo on the Pro plan', text); self.assertIn('$19.99 to $79', text)
+        self.assertIn('$1,015/mo on the Pro plan', text); self.assertIn('$319 to $289', text)
         self.assertIn('29 apps (15 AI support, 11 search &amp; recommendations, 3 email &amp; SMS)', text)
-        self.assertIn('<b>15</b><span>Dated price moves', text)
+        self.assertIn('<b>16</b><span>Dated price moves', text)
         # trust links
         for href in ('/methodology', '/price-index', '/price-moves', '/free-calculator'):
             self.assertIn('href="%s"' % href, text)

@@ -68,7 +68,7 @@ VERDICTS = {
   gotchas=["Every AI interaction also counts as a helpdesk ticket, so automation eats into your ticket allowance too.","Past the included allowance the plan cards charge $1.50 per automated interaction. The FAQ rates of $1.00 monthly and $0.90 annual are the price of the included AI Agent block, not the overage.","Annual cards with AI Agent are Basic $77, Pro $471 and Advanced $1,227. Get your quote in writing.","Advanced ($1,430 a month with AI Agent) is sold through a demo. You cannot just click to buy it."],
   bottom="Good product, often poor value at or below about 1,000 conversations a month. We earn a commission if you sign up through our link. That does not change this verdict."),
  "gorgias-alternatives.html": dict(app="Gorgias alternatives", aff=False,
-  suits="If you need a real helpdesk, HubSpot, Richpanel, Re:amaze and Intercom Fin land between $420 and $573 a month for our medium store. All four are below Gorgias at $1,015. If you only need chat with AI, Zipchat is $300 at the same volume, far less than Gorgias. Chatty is $199 on Plus, which includes 1,000 AI conversations.",
+  suits="If you need a real helpdesk, HubSpot, Richpanel, Re:amaze and Intercom Fin land between $378 and $573 a month for our medium store. All four are below Gorgias at $1,015. If you only need chat with AI, Zipchat is $300 at the same volume, far less than Gorgias. Chatty is $199 on Plus, which includes 1,000 AI conversations.",
   over="Anyone paying for a full helpdesk when Shopify Inbox would do. Inbox is free and now has an AI agent. On our numbers Zendesk is the priciest published bill: about $1,118 medium and $4,295 for a large one. Siena AI no longer publishes prices.",
   gotchas=["Seat based tools (Intercom, Zendesk, HubSpot, Re:amaze, Freshdesk, Richpanel) get expensive fast as your team grows.","Chat only tools (Zipchat, Chatty, Shopify Inbox) do not handle email tickets, so they are not a like for like swap.","Tidio's public prices stop at 1,000 conversations a month (Plus above that is a quote), so we cannot rank it for large stores."],
   bottom="Price the job you actually have. Most small stores are buying more helpdesk than they use."),
@@ -1075,6 +1075,7 @@ page("principles.html", "Our Principles: How Stillprice Shows the Real Cost of S
 
 # ---- price moves (real changes and vendor replies, from the changelog in data/apps.json)
 MOVES = [
+ dict(date="2026-12-21", app="Richpanel", kind="Price change", src=("Richpanel pricing page", "https://www.richpanel.com/pricing"), cl="2026-12-21", title="Richpanel pricing page", items=None),
  dict(date="2026-12-14", app="LimeSpot", kind="Plan change", src=("LimeSpot pricing page", "https://limespot.com/shopify"), cl="2026-12-14", title="LimeSpot replaced", items=None),
  dict(date="2026-12-05", app="Richpanel", kind="Price change", src=("Richpanel pricing page", "https://www.richpanel.com/pricing"), cl="2026-12-05", title="Richpanel moved", items=None),
  dict(date="2026-12-05", app="Siena AI", kind="Prices no longer public", src=("Siena pricing page", "https://www.siena.cx/pricing"), cl="2026-12-05", title="Siena AI took", items=None),
