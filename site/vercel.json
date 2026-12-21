@@ -2,5 +2,14 @@
   "cleanUrls": true,
   "functions": {
     "api/mcp.mjs": { "includeFiles": "api/_mcp/data/stillprice-data.json", "maxDuration": 10 }
-  }
+  },
+  "headers": [
+    {
+      "source": "/.well-known/mcp-registry-auth",
+      "headers": [
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
+    }
+  ]
 }
