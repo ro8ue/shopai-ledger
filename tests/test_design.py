@@ -673,5 +673,55 @@ class DesignTests(unittest.TestCase):
         self.assertIn('Copy Share Text', kc)
         self.assertIn('data-track-event="receipt_download"', kc)
 
+    def test_price_index_page(self):
+        text = self.read('price-index.html')
+        # Quick Answer is plain HTML and carries the key December 2026 findings
+        qa = re.search(r"<div class='box quick-answer'.*?</div>", text, re.S).group(0)
+        for needle in ('28.7x', '25.4x', '$0.20 to $2.00', '7 of the 29', '$19.99 to $79', '$149.99 to $299', '$525 to $899',
+                       'Gorgias<sup>**</sup>', 'Merrows and Aide are listed at their founders'):
+            self.assertIn(needle, qa)
+        # three category tables: 15 support, 3 email and SMS, 11 search and recommendations
+        for tid, rows in (('support-table', 15), ('email-sms-table', 3), ('search-table', 11)):
+            body = re.search(r"<table class='cmp pi-table' id='%s'>.*?</table>" % tid, text, re.S).group(0)
+            self.assertEqual(len(re.findall(r'<tr><td data-sort=', body)), rows, tid)
+            self.assertGreaterEqual(len(re.findall(r"href='/[a-z0-9-]+-pricing'", body)), rows, tid)
+        for h in ('ai-meter-rates', 'opaque-large-store-pricing', 'notable-recent-price-moves', 'methodology', 'cite-or-embed'):
+            self.assertIn('id=%s' % h, text)
+        self.assertIn('/price-moves', text); self.assertIn('/free-calculator', text)
+        self.assertIn('/klaviyo-cost-calculator', text); self.assertIn('/api/mcp', text)
+        self.assertIn('Gorgias</b> (since 18 Oct 2026) and <b>Searchanise</b> (since 24 Oct 2026) are affiliate partners', text)
+        self.assertIn("<b>Merrows</b> and <b>Aide</b> are listed at their founders' request", text)
+        self.assertEqual(text.count('Affiliate partner (Gorgias, Searchanise)'), 3)
+        # structured data
+        blocks = [json.loads(b) for b in re.findall(r'<script type="application/ld\+json">(.*?)<\/script>', text)]
+        self.assertEqual({b['@type'] for b in blocks}, {'Article', 'Dataset', 'BreadcrumbList'})
+        self.assertIn('<link rel="canonical" href="https://stillprice.com/price-index">', text)
+        self.assertIn('property="og:url" content="https://stillprice.com/price-index"', text)
+        # headline numbers are computed from the data, not typed in
+        data = json.loads((ROOT / 'data/apps.json').read_text())
+        sizes = data['site']['sizes']; rate = data['site']['ai_rate']
+        bill = lambda slug, k: MODELS[next(a for a in data['apps'] if a['slug'] == slug)['model']](next(a for a in data['apps'] if a['slug'] == slug)['params'], sizes[k]['conv'], sizes[k]['seats'], int(sizes[k]['conv'] * rate))['total']
+        self.assertEqual((bill('aide', 1), bill('zendesk', 1), bill('gorgias', 1)), (39, 1118, 1015))
+        self.assertEqual(round(bill('zendesk', 1) / bill('aide', 1), 1), 28.7)
+        self.assertEqual(round(bill('gorgias', 1) / 40, 1), 25.4)
+        # sitemap, sitemap.txt, llms.txt and internal entry points
+        self.assertIn('<loc>https://stillprice.com/price-index</loc>', self.read('sitemap.xml'))
+        self.assertIn('https://stillprice.com/price-index\n', self.read('sitemap.txt'))
+        self.assertIn('https://stillprice.com/price-index', self.read('llms.txt'))
+        for fn in ('index.html', 'price-moves.html', 'methodology.html'):
+            self.assertIn('href="/price-index"' if fn == 'methodology.html' else "/price-index", self.read(fn))
+
+    def test_no_broken_internal_links(self):
+        site = ROOT / 'site'
+        broken = []
+        for f in sorted(site.glob('*.html')):
+            for href in re.findall(r"""href=["'](/[^"'#?]*)""", f.read_text()):
+                if href == '/' or href.startswith('//'):
+                    continue
+                p = href.lstrip('/')
+                if not any((site / c).exists() for c in (p, p + '.html', p + '.mjs', p + '/index.html')):
+                    broken.append((f.name, href))
+        self.assertEqual(broken, [])
+
 if __name__ == '__main__':
     unittest.main()
