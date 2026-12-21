@@ -421,10 +421,24 @@ class DesignTests(unittest.TestCase):
             self.assertTrue((ROOT / 'site' / f'{slug}.html').exists(), slug)
             self.assertIn(f'https://stillprice.com/{slug}', sitemap)
 
-        # All 18 Substack posts synced (9 essays + 9 Ledger issues)
+        # All 19 Substack posts synced (9 essays + 10 Ledger issues)
         essays_data = json.loads((ROOT / 'data/essays.json').read_text())
         self.assertEqual(len(essays_data['essays']), 9)
-        self.assertEqual(len(essays_data['issues']), 9)
+        self.assertEqual(len(essays_data['issues']), 10)
+        # 21 Dec Ledger has its own page on the site, linked from the issues list, sitemap and llms.txt
+        ledger = 'essays-the-ledger-richpanels-medium-store-2e7'
+        ledger_page = self.read(f'{ledger}.html')
+        self.assertIn(f'<link rel="canonical" href="https://stillprice.com/{ledger}">', ledger_page)
+        self.assertIn(f'https://stillprice.com/{ledger}-og-1200x630.png', ledger_page)
+        self.assertTrue((ROOT / 'site' / f'{ledger}-og-1200x630.png').exists())
+        self.assertIn('https://stillprice.substack.com/p/the-ledger-richpanels-medium-store-2e7', ledger_page)
+        for amount in ('$289', '$378', '$1,245', '$319', '$438', '$1,395'):
+            self.assertIn(amount, ledger_page)
+        self.assertIn('Merrows and Aide', ledger_page)
+        self.assertIn(f"href='/{ledger}'", self.read('essays.html'))
+        self.assertIn(f'https://stillprice.com/{ledger}', self.read('sitemap.xml'))
+        self.assertIn(f'https://stillprice.com/{ledger}', self.read('sitemap.txt'))
+        self.assertIn(f'https://stillprice.com/{ledger}', self.read('llms.txt'))
         essays_page = self.read('essays.html')
         for ess in essays_data['essays']:
             self.assertIn(f"href='/essays-{ess['slug']}'", essays_page)

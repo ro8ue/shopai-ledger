@@ -1048,7 +1048,31 @@ for x in ES:
       head=ld({"@context": "https://schema.org", "@type": "Article", "headline": x["title"], "datePublished": x["iso"], "publisher": {"@type": "Organization", "name": "Stillprice"}, "url": S["base_url"] + "/" + efn(x)[:-5]}),
       og_image=essay_og)
 ess_list = "".join(f"<a class=card href='{efn(x)}'><span class=idx>{e(x['kind'])} · {e(x['date'])}</span><span class=go>→</span><b>{e(x['title'])}</b><p class=muted>{e(x["thesis"])}</p></a>" for x in ES)
-iss_list = "".join(f"<li><b>{e(i['date'])}:</b> <a href='{i['substack']}' rel='noopener'>{e(i['title'])}</a>. {e(i['dek'])} On the site: <a href='{i['site'][0]}'>{e(i['site'][1])}</a>.</li>" for i in ESS["issues"])
+# Ledger issues with a "slug" get their own page on the site (essays-<slug>.html), in the essay layout.
+# Issues without one stay Substack-only links in the list below.
+def lfn(i): return f"essays-{i['slug']}.html"
+for i in ESS["issues"]:
+    if not i.get("slug"):
+        continue
+    secs = "".join((("" if (not h or h == "_intro") else f"<h2>{e(h)}</h2>") + essay_blocks(ps)) for h, ps in i["sections"])
+    rel = "".join(f"<li><a href='{u}'>{e(t)}</a></li>" for u, t in i["related"])
+    ledger_og = (S["base_url"] + "/" + i["og"]) if i.get("og") else None
+    disc = i.get("disclosure") or ""
+    if disc.startswith("Disclosure:"):
+        disc = "<b>Disclosure:</b>" + disc[len("Disclosure:"):]
+    footer = (f"<div class=callout><b>Prices checked {e(i['checked'])}</b> on official pricing pages, monthly billing. Prices change, so check the linked pages for the latest date. {disc} See our <a href='principles.html'>principles</a>.</div>")
+    page(lfn(i), i.get("html_title") or f"{i['title']} | Stillprice", i["dek"],
+      f"<p class=eyebrow>( {e(i.get('kind') or 'Monday Ledger')} · {e(i['date'])} )</p><h1>{e(i['title'])}</h1><p class=lead>{e(i['dek'])}</p>{HERO_END}"
+      f"<p class=crumb><a href='essays.html'>Essays</a> / {e(i['title'])}</p>{secs}"
+      f"<h2>The numbers behind this issue</h2><ul>{rel}</ul>"
+      f"{footer}<p class=muted>First sent as an email. <a href='{i['substack']}' rel='noopener'>Read it on Substack</a>.</p>{NEWS}",
+      head=ld({"@context": "https://schema.org", "@type": "Article", "headline": i["title"], "datePublished": i["iso"], "publisher": {"@type": "Organization", "name": "Stillprice"}, "url": S["base_url"] + "/" + lfn(i)[:-5]}),
+      og_image=ledger_og)
+def issue_link(i):
+    if i.get("slug"):
+        return f"<a href='{lfn(i)}'>{e(i['title'])}</a> (<a href='{i['substack']}' rel='noopener'>on Substack</a>)"
+    return f"<a href='{i['substack']}' rel='noopener'>{e(i['title'])}</a>"
+iss_list = "".join(f"<li><b>{e(i['date'])}:</b> {issue_link(i)}. {e(i['dek'])} On the site: <a href='{i['site'][0]}'>{e(i['site'][1])}</a>.</li>" for i in ESS["issues"])
 page("essays.html", "Essays: What Shopify AI Apps Really Cost, Argued From the Data | Stillprice",
   "Thesis-driven essays on Shopify AI app pricing, each built on hand-checked official prices and the math on Stillprice.",
   f"<p class=eyebrow>( Essays )</p><h1>Essays: <em>the argument, then the proof</em></h1><p class=lead>Each essay makes one claim about what Shopify AI apps really cost, then shows the dated prices and math behind it. The tables on this site are the evidence.</p>{HERO_END}"
@@ -1280,6 +1304,11 @@ _llms += [
 ]
 for _x in ES:
     _llms.append(f"- [{_x['title']}]({S['base_url']}/{efn(_x)[:-5]}) ({_x['date']})")
+_LI = [i for i in ESS["issues"] if i.get("slug")]
+if _LI:
+    _llms += ["", "## Latest Issues of The Ledger on Stillprice"]
+    for _i in _LI:
+        _llms.append(f"- [{_i['title']}]({S['base_url']}/{lfn(_i)[:-5]}) ({_i['date']}; also on Substack: {_i['substack']})")
 (O / "llms.txt").write_text("\n".join(_llms) + "\n")
 (O / "robots.txt").write_text(
     "User-agent: GPTBot\nAllow: /\n\n"

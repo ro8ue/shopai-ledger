@@ -787,6 +787,100 @@
   ],
   "issues": [
     {
+      "date": "21 Dec 2026",
+      "title": "The Ledger: Richpanel’s medium-store bill is $378, down from $438",
+      "dek": "Richpanel’s pricing page lists a cheaper Pro seat again, and all three sample bills fell.",
+      "substack": "https://stillprice.substack.com/p/the-ledger-richpanels-medium-store-2e7",
+      "site": [
+        "richpanel-pricing.html",
+        "Richpanel pricing"
+      ],
+      "slug": "the-ledger-richpanels-medium-store-2e7",
+      "iso": "2026-12-21",
+      "kind": "Monday Ledger",
+      "html_title": "The Ledger: Richpanel’s medium-store bill is $378, down from $438 | Stillprice",
+      "checked": "21 Dec 2026",
+      "og": "essays-the-ledger-richpanels-medium-store-2e7-og-1200x630.png",
+      "sections": [
+        [
+          "_intro",
+          [
+            "Hi,",
+            "One app on our ledger changed how it sells, and we owe you a correction. All three of its sample bills went down. The other 28 held."
+          ]
+        ],
+        [
+          "Price moves this week",
+          [
+            "<b>Richpanel</b> now shows two helpdesk plans on <a href=\"https://www.richpanel.com/pricing\" rel=\"nofollow noopener\" target=\"_blank\">richpanel.com/pricing</a>. Pro is $89 per agent a month, or $69 a month billed annually ($828 a year). Pro Max is $119 per agent a month, or $99 a month billed annually ($1,188 a year). Enterprise is custom. The page also says all subscriptions are on yearly contracts.",
+            "Since 5 Dec we had recorded one plan, “your helpdesk and AI,” at $119 per helpdesk seat a month ($99 on an annual commitment). That price is now Pro Max. What is back is Pro, the cheaper seat, at the same prices it had on 15 Nov.",
+            "Customer Service AI is still about $0.20 per AI-handled conversation, and the page’s calculator script still uses a $200 a month AI minimum. The page no longer shows the per-credit prices we cited on 5 Dec ($0.60 monthly, $0.50 annual) or a Returns &amp; Exchanges price.",
+            "Our three sample stores, priced the usual way (cheapest published monthly seat, $0.20 per conversation, $200 AI minimum):",
+            "<ul><li>Small store (1 seat, 200 conversations): <b>$289 a month, down from $319</b>.</li><li>Medium store (2 seats, 1,000 conversations): <b>$378 a month, down from $438</b>.</li><li>Large store (5 seats, 4,000 conversations): <b>$1,245 a month, down from $1,395</b>.</li></ul>",
+            "Source: <a href=\"https://www.richpanel.com/pricing\" rel=\"nofollow noopener\" target=\"_blank\">richpanel.com/pricing</a>, read on 21 Dec 2026.",
+            "<b>A correction.</b> Our 14 Dec issue said Richpanel was still $119 per seat. The copy of the page we saved on 14 Dec is the same Pro and Pro Max version, so this may not have changed this week. It may have changed before 14 Dec and our check missed it. We are recording it now because it differs from our published data.",
+            "<b>Everything else held.</b> We reread all 29 apps: 15 support apps, 11 search and recommendation apps, and Klaviyo, Omnisend and Postscript. The other 28 are at the same published prices as 14 Dec, including LimeSpot’s eight revenue steps ($79 to $5,499).",
+            "Two things that are not price changes. Searchanise is still advertising 70% off the first month for new users until 24 Dec 2026. We show list prices. And Intercom’s annual Essential seat still shows a “New customers save 35%” price. We show list prices there too.",
+            "Changelog: <a href=\"/changelog\">https://stillprice.com/changelog</a>"
+          ]
+        ],
+        [
+          "Richpanel, in one line of math",
+          [
+            "A medium store on our ledger is 2 seats and 1,000 conversations a month. Two seats at Pro’s $89 is $178. A thousand conversations at about $0.20 is $200, which exactly meets the AI minimum. Total $378. On 5 Dec the same store was 2 × $119 = $238 plus the same $200, or $438. That is $60 less.",
+            "The small store is 1 × $89 plus $200 (200 conversations come to $40, under the minimum), so $289. The large store is 5 × $89 = $445 plus 4,000 × $0.20 = $800, so $1,245."
+          ]
+        ],
+        [
+          "New this week: the December Price Index",
+          [
+            "We published the <a href=\"/price-index\">Shopify App Price Index</a>: what 29 Shopify AI apps cost a small, medium and large store, from official pricing pages. Three findings:",
+            "<ul><li>Medium-store support bills span 28.7x, from $39 (Aide) to $1,118 (Zendesk).</li><li>The headline price is not the bill. Gorgias lists Starter at $40 a month, but its medium-store bill is $1,015, which is 25.4x the Starter price.</li><li>Omnisend is cheaper than Klaviyo at every size we track: $86 vs $105 (small), $501 vs $570 (medium), $1,809 vs $2,080 (large).</li></ul>",
+            "Seven of the 29 apps do not publish a large-store bill. We say “Not public” and do not estimate.",
+            "The same data is now available to AI agents through a read-only MCP server, described at <a href=\"/mcp\">https://stillprice.com/mcp</a>."
+          ]
+        ],
+        [
+          "Lowest published bills this week",
+          [
+            "Among paid support apps with a published bill, Aide is the lowest: $39 a month for a small store (200 conversations), $39 for a medium store (1,000 conversations) and $149 for a large store (4,000 conversations). Shopify Inbox is free at every size we track. These are the published monthly bills on stillprice.com, at our three store sizes. Affiliate status never changes a verdict."
+          ]
+        ],
+        [
+          "Stack Audit",
+          [
+            "If you want a written read of your own stack against these numbers, the audit is $149, and the fee is waived for first requests. Details: <a href=\"/stack-audit\">https://stillprice.com/stack-audit</a>",
+            "One question: if you run Richpanel, which seat plan are you on, and are you billed monthly or annually? Reply and tell us what you pay per seat. We read every answer.",
+            "Every number, with sources: <a href=\"/\">stillprice.com</a>",
+            "See you Thursday,<br>Ali"
+          ]
+        ]
+      ],
+      "related": [
+        [
+          "richpanel-pricing.html",
+          "Richpanel pricing"
+        ],
+        [
+          "gorgias-vs-richpanel-pricing.html",
+          "Gorgias vs Richpanel pricing"
+        ],
+        [
+          "richpanel-vs-reamaze-pricing.html",
+          "Richpanel vs Re:amaze pricing"
+        ],
+        [
+          "changelog.html",
+          "Price change log"
+        ],
+        [
+          "price-index.html",
+          "Shopify App Price Index"
+        ]
+      ],
+      "disclosure": "Disclosure: Stillprice is independent. We earn a commission if you sign up to Searchanise or Gorgias through our labelled links. This issue has no affiliate links. Merrows and Aide are listed at their founders’ request. Affiliate status never changes prices or sort order. <a href=\"/disclosure\">https://stillprice.com/disclosure</a>"
+    },
+    {
       "date": "14 Dec 2026",
       "title": "The Ledger: LimeSpot's medium-store bill is $299, up from $149.99",
       "dek": "LimeSpot swapped two price tables for one revenue slider, and all three sample bills went up.",
