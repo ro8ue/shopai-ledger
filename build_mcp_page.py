@@ -4,6 +4,7 @@ import subprocess as _sp
 MCP_FN = "mcp.html"
 MCP_ENDPOINT = S["base_url"] + "/api/mcp"
 MCP_REGISTRY_URL = "https://registry.modelcontextprotocol.io/v0.1/servers?search=com.stillprice"
+MCP_GLAMA_URL = "https://glama.ai/mcp/connectors/com.stillprice/shopify-app-pricing"
 MCP_REGISTRY_ID = json.load(open(R / "mcp/server.json"))["name"]
 assert MCP_REGISTRY_ID == "com.stillprice/shopify-app-pricing"
 _MCP_JS = """
@@ -183,11 +184,11 @@ _BODY = (
  + f"<div class=stats><div><b>{_mcp['apps']}</b><span>Apps, hand-checked</span></div><div><b>{_mcp['moves']}</b><span>Dated price moves since {hd(_mcp['started'])}</span></div><div><b>0</b><span>Affiliate links in tool responses</span></div><div><b>{hd(MCP_UPDATED)}</b><span>Data last checked</span></div></div>"
  + "<ul class=mcp-trust><li>No affiliate links are served by any tool. Gorgias and Searchanise are affiliate partners and Merrows and Aide are listed at their founders' request; those disclosures travel with every result that mentions them, and never change a price, a calculation or the ranking.</li>"
  + "<li>Read-only, stateless and free: no sign-in, no session, no database.</li>"
- + f"<li>Listed in the Official MCP Registry as <code>{MCP_REGISTRY_ID}</code>.</li></ul>"
+ + f"<li>Listed in the Official MCP Registry as <code>{MCP_REGISTRY_ID}</code>, and on <a href='{MCP_GLAMA_URL}' rel='noopener'>Glama</a>, where you can browse the tools and check the connector's quality score.</li></ul>"
  + "<h2 id=keep-exploring>Keep exploring</h2><ul>"
  + "<li><a href='methodology.html'>Methodology: how every bill is calculated</a></li><li><a href='price-index.html'>Shopify App Price Index (December 2026)</a></li>"
  + "<li><a href='price-moves.html'>Price moves: the dated log behind get_recent_price_moves</a></li><li><a href='free-calculator.html'>Free support cost calculator</a></li>"
- + f"<li><a href='{MCP_REGISTRY_URL}' rel='noopener'>Official MCP Registry listing</a></li></ul>"
+ + f"<li><a href='{MCP_REGISTRY_URL}' rel='noopener'>Official MCP Registry listing</a></li><li><a href='{MCP_GLAMA_URL}' rel='noopener'>Stillprice MCP connector on Glama</a></li></ul>"
  + _MCP_JS_PAGE)
 
 _mt = "Stillprice MCP Server: free Shopify app pricing for Claude, Cursor and ChatGPT"
