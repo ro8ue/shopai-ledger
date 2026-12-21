@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.stillprice/shopify-app-pricing",
+  "title": "Stillprice: Shopify app pricing",
+  "description": "Verified real monthly costs of 29 Shopify apps, with every dated price change.",
+  "version": "1.0.0",
+  "websiteUrl": "https://stillprice.com/methodology",
+  "repository": {
+    "url": "https://github.com/ro8ue/shopai-ledger",
+    "source": "github",
+    "subfolder": "site/api"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://stillprice.com/api/mcp"
+    }
+  ]
+}
