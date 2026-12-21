@@ -1,1 +1,6 @@
-{ "cleanUrls": true }
+{
+  "cleanUrls": true,
+  "functions": {
+    "api/mcp.mjs": { "includeFiles": "api/_mcp/data/stillprice-data.json", "maxDuration": 10 }
+  }
+}
