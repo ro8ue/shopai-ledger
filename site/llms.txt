@@ -17,6 +17,7 @@ Last updated: 2026-12-14
 - [Shopify AI Email & SMS Apps](https://stillprice.com/shopify-ai-email-sms-apps): Klaviyo, Omnisend, and Postscript compared
 - [Free AI Support Cost Calculator](https://stillprice.com/free-calculator): Interactive calculator for 15 support apps
 - [Klaviyo Cost Calculator](https://stillprice.com/klaviyo-cost-calculator): Interactive calculator for Klaviyo vs Omnisend vs Postscript
+- [Shopify SMS Marketing Cost per Text](https://stillprice.com/shopify-sms-marketing-cost-per-text): Klaviyo vs Omnisend vs Postscript SMS line and cost per 1,000 texts at 3,000 / 18,000 / 90,000 US texts a month
 - [Essays & The Ledger](https://stillprice.com/essays): Deep-dive pricing analyses and newsletter archive
 - [Price Moves](https://stillprice.com/price-moves): Dated log of verified vendor price changes
 - [Shopify App Price Index (December 2026)](https://stillprice.com/price-index): Real small, medium and large monthly bills for all 29 tracked Shopify AI apps, free to cite
@@ -40,6 +41,49 @@ Last updated: 2026-12-14
 - [Searchanise Alternatives](https://stillprice.com/searchanise-alternatives)
 - [Klevu Alternatives](https://stillprice.com/klevu-alternatives)
 - [Boost AI Search Alternatives](https://stillprice.com/boost-ai-search-alternatives)
+
+## Comparison Pages (head-to-head monthly cost at three store sizes)
+- [Gorgias vs Tidio pricing](https://stillprice.com/gorgias-vs-tidio-pricing)
+- [Gorgias vs Intercom pricing](https://stillprice.com/gorgias-vs-intercom-fin-pricing)
+- [Zendesk vs Gorgias pricing](https://stillprice.com/zendesk-vs-gorgias-pricing)
+- [Intercom vs Zendesk pricing](https://stillprice.com/intercom-fin-vs-zendesk-pricing)
+- [Tidio vs Shopify Inbox pricing](https://stillprice.com/tidio-vs-shopify-inbox-pricing)
+- [Gorgias vs Richpanel pricing](https://stillprice.com/gorgias-vs-richpanel-pricing)
+- [Gorgias vs Re:amaze pricing](https://stillprice.com/gorgias-vs-reamaze-pricing)
+- [Gorgias vs Freshdesk pricing](https://stillprice.com/gorgias-vs-freshdesk-pricing)
+- [Richpanel vs Re:amaze pricing](https://stillprice.com/richpanel-vs-reamaze-pricing)
+- [Gorgias vs Chatty AI Chatbot & Live Chat pricing](https://stillprice.com/gorgias-vs-chatty-pricing)
+- [Gorgias vs Zipchat pricing](https://stillprice.com/gorgias-vs-zipchat-pricing)
+- [Gorgias vs Aide pricing](https://stillprice.com/gorgias-vs-aide-pricing)
+- [Gorgias vs Merrows pricing](https://stillprice.com/gorgias-vs-merrows-pricing)
+- [Tidio vs Chatty AI Chatbot & Live Chat pricing](https://stillprice.com/tidio-vs-chatty-pricing)
+- [Tidio vs Re:amaze pricing](https://stillprice.com/tidio-vs-reamaze-pricing)
+- [Zendesk vs Freshdesk pricing](https://stillprice.com/zendesk-vs-freshdesk-pricing)
+- [Gorgias vs Shopify Inbox pricing](https://stillprice.com/gorgias-vs-shopify-inbox-pricing)
+- [Gorgias vs HubSpot Service Hub pricing](https://stillprice.com/gorgias-vs-hubspot-service-hub-pricing)
+- [Tidio vs Intercom pricing](https://stillprice.com/tidio-vs-intercom-fin-pricing)
+- [Tidio vs Zipchat pricing](https://stillprice.com/tidio-vs-zipchat-pricing)
+- [Zendesk vs HubSpot Service Hub pricing](https://stillprice.com/zendesk-vs-hubspot-service-hub-pricing)
+- [Zendesk vs Richpanel pricing](https://stillprice.com/zendesk-vs-richpanel-pricing)
+- [Searchanise vs Boost pricing](https://stillprice.com/searchanise-vs-boost-ai-search-pricing)
+- [Rebuy vs LimeSpot pricing](https://stillprice.com/rebuy-vs-limespot-pricing)
+- [Doofinder vs Algolia pricing](https://stillprice.com/doofinder-vs-algolia-pricing)
+- [Doofinder vs Searchanise pricing](https://stillprice.com/doofinder-vs-searchanise-pricing)
+- [Searchanise vs Fast Simon pricing](https://stillprice.com/searchanise-vs-fast-simon-pricing)
+- [Searchanise vs Shopify Search & Discovery pricing](https://stillprice.com/searchanise-vs-shopify-search-discovery-pricing)
+- [Rebuy vs Wiser pricing](https://stillprice.com/rebuy-vs-wiser-pricing)
+- [Searchanise vs Algolia pricing](https://stillprice.com/searchanise-vs-algolia-pricing)
+- [Searchanise vs Rebuy pricing](https://stillprice.com/searchanise-vs-rebuy-pricing)
+- [LimeSpot vs Wiser pricing](https://stillprice.com/limespot-vs-wiser-pricing)
+- [Searchanise vs Klevu pricing](https://stillprice.com/searchanise-vs-klevu-pricing)
+- [Algolia vs Boost pricing](https://stillprice.com/algolia-vs-boost-ai-search-pricing)
+- [Fast Simon vs Boost pricing](https://stillprice.com/fast-simon-vs-boost-ai-search-pricing)
+- [Doofinder vs Fast Simon pricing](https://stillprice.com/doofinder-vs-fast-simon-pricing)
+- [Rebuy vs Nosto pricing](https://stillprice.com/rebuy-vs-nosto-pricing)
+- [LimeSpot vs Nosto pricing](https://stillprice.com/limespot-vs-nosto-pricing)
+- [Klaviyo vs Omnisend pricing](https://stillprice.com/klaviyo-vs-omnisend-pricing)
+- [Klaviyo vs Postscript pricing](https://stillprice.com/klaviyo-vs-postscript-pricing)
+- [Omnisend vs Postscript pricing](https://stillprice.com/omnisend-vs-postscript-pricing)
 
 ## AI Support Apps (Small 200 / Medium 1,000 / Large 4,000 conv/mo, 50% AI)
 - [Shopify Inbox](https://stillprice.com/shopify-inbox-pricing): Small $0, Medium $0, Large $0 (checked 2026-12-14)
