@@ -6,3 +6,5 @@ STATE.md
 outreach/
 .vercel/
 site/.vercel/
+!assets/stillprice-logo-512.png
+!site/stillprice-logo-512.png
