@@ -31,6 +31,12 @@ https://stillprice.com/gorgias-vs-merrows-pricing
 https://stillprice.com/tidio-vs-chatty-pricing
 https://stillprice.com/tidio-vs-reamaze-pricing
 https://stillprice.com/zendesk-vs-freshdesk-pricing
+https://stillprice.com/gorgias-vs-shopify-inbox-pricing
+https://stillprice.com/gorgias-vs-hubspot-service-hub-pricing
+https://stillprice.com/tidio-vs-intercom-fin-pricing
+https://stillprice.com/tidio-vs-zipchat-pricing
+https://stillprice.com/zendesk-vs-hubspot-service-hub-pricing
+https://stillprice.com/zendesk-vs-richpanel-pricing
 https://stillprice.com/gorgias-alternatives
 https://stillprice.com/tidio-alternatives
 https://stillprice.com/zendesk-alternatives
@@ -57,6 +63,12 @@ https://stillprice.com/rebuy-vs-wiser-pricing
 https://stillprice.com/searchanise-vs-algolia-pricing
 https://stillprice.com/searchanise-vs-rebuy-pricing
 https://stillprice.com/limespot-vs-wiser-pricing
+https://stillprice.com/searchanise-vs-klevu-pricing
+https://stillprice.com/algolia-vs-boost-ai-search-pricing
+https://stillprice.com/fast-simon-vs-boost-ai-search-pricing
+https://stillprice.com/doofinder-vs-fast-simon-pricing
+https://stillprice.com/rebuy-vs-nosto-pricing
+https://stillprice.com/limespot-vs-nosto-pricing
 https://stillprice.com/searchanise-alternatives
 https://stillprice.com/klevu-alternatives
 https://stillprice.com/boost-ai-search-alternatives
@@ -87,6 +99,7 @@ https://stillprice.com/postscript-pricing
 https://stillprice.com/klaviyo-vs-omnisend-pricing
 https://stillprice.com/klaviyo-vs-postscript-pricing
 https://stillprice.com/omnisend-vs-postscript-pricing
+https://stillprice.com/shopify-sms-marketing-cost-per-text
 https://stillprice.com/shopify-ai-email-sms-apps
 https://stillprice.com/klaviyo-alternatives
 https://stillprice.com/klaviyo-cost-calculator

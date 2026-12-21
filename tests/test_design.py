@@ -442,7 +442,8 @@ class DesignTests(unittest.TestCase):
             is_app = name.endswith('-pricing.html') and '-vs-' not in name
             generic_page = (
                 name in ('free-calculator.html', 'klaviyo-cost-calculator.html', 'shopify-ai-support-apps.html',
-                         'shopify-ai-search-apps.html', 'shopify-ai-email-sms-apps.html', 'price-moves.html')
+                         'shopify-ai-search-apps.html', 'shopify-ai-email-sms-apps.html', 'price-moves.html',
+                         'shopify-sms-marketing-cost-per-text.html')
                 or name.endswith('-alternatives.html')
                 or (name.endswith('-pricing.html') and '-vs-' in name))
             forms = re.findall(r"<form class='alert-bar'.*?</form>", text, re.S)
@@ -630,7 +631,7 @@ class DesignTests(unittest.TestCase):
         vs_pages = [p for p in htmls if '-vs-' in p.name and p.name.endswith('-pricing.html')]
         alt_pages = [p for p in htmls if p.name.endswith('-alternatives.html')]
         self.assertEqual(len(app_pages), 29)
-        self.assertEqual(len(vs_pages), 29)
+        self.assertEqual(len(vs_pages), 41)
         self.assertEqual(len(alt_pages), 13)
 
         for p in app_pages + vs_pages + alt_pages:
@@ -651,6 +652,55 @@ class DesignTests(unittest.TestCase):
                 any(h in body for h in ('/shopify-ai-support-apps', '/shopify-ai-search-apps', '/shopify-ai-email-sms-apps')),
                 p.name,
             )
+
+    def test_money_cluster_deepening(self):
+        support_new = ['gorgias-vs-shopify-inbox', 'gorgias-vs-hubspot-service-hub', 'tidio-vs-intercom-fin',
+                       'tidio-vs-zipchat', 'zendesk-vs-hubspot-service-hub', 'zendesk-vs-richpanel']
+        search_new = ['searchanise-vs-klevu', 'algolia-vs-boost-ai-search', 'fast-simon-vs-boost-ai-search',
+                      'doofinder-vs-fast-simon', 'rebuy-vs-nosto', 'limespot-vs-nosto']
+        guide = 'shopify-sms-marketing-cost-per-text'
+        slugs = [f'{s}-pricing' for s in support_new + search_new] + [guide]
+        site = ROOT / 'site'
+        sitemap, sitemap_txt, llms = self.read('sitemap.xml'), self.read('sitemap.txt'), self.read('llms.txt')
+        hubs = {'support': self.read('shopify-ai-support-apps.html'), 'search': self.read('shopify-ai-search-apps.html'),
+                'email': self.read('shopify-ai-email-sms-apps.html')}
+        all_pages = {p.name: p.read_text() for p in site.glob('*.html')}
+        for slug in slugs:
+            text = all_pages[f'{slug}.html']
+            self.assertIn(f'<loc>https://stillprice.com/{slug}</loc>', sitemap, slug)
+            self.assertIn(f'https://stillprice.com/{slug}\n', sitemap_txt, slug)
+            self.assertIn(f'https://stillprice.com/{slug})', llms, slug)
+            self.assertIn('box quick-answer', text, slug)
+            self.assertIn('box related-links', text, slug)
+            self.assertIn("class='alert-bar'", text, slug)
+            # valid JSON-LD with WebPage, BreadcrumbList and FAQPage
+            types = set()
+            for blob in re.findall(r'<script type="application/ld\+json">(.*?)<\/script>', text, re.S):
+                types.add(json.loads(blob)['@type'])
+            self.assertTrue({'WebPage', 'BreadcrumbList', 'FAQPage'} <= types, (slug, types))
+            # no orphan: linked from its hub and from at least two other generated pages
+            hub = hubs['email'] if slug == guide else (hubs['support'] if slug[:-8] in [s for s in support_new] else hubs['search'])
+            self.assertIn(f"href='/{slug}'", hub, slug)
+            inbound = [n for n, t in all_pages.items() if n != f'{slug}.html' and f"href='/{slug}'" in t]
+            self.assertGreaterEqual(len(inbound), 3, (slug, inbound))
+        # new comparisons never duplicate an existing slug in either direction
+        names = [p.name for p in site.glob('*-vs-*-pricing.html')]
+        pairs = [frozenset(n[:-len('-pricing.html')].split('-vs-')) for n in names]
+        self.assertEqual(len(pairs), len(set(pairs)))
+        # required disclosures travel with every comparison, alternatives and hub page that names these apps
+        for name, text in all_pages.items():
+            if not (name.endswith('-alternatives.html') or ('-vs-' in name and name.endswith('-pricing.html'))
+                    or name in ('shopify-ai-support-apps.html', 'shopify-ai-search-apps.html')):
+                continue
+            body = re.search(r'<main[^>]*>(.*?)</main>', text, re.S).group(1)
+            plain = re.sub(r'<[^>]+>', ' ', body)
+            if re.search(r'\b(Gorgias|Searchanise)\b', plain):
+                self.assertRegex(plain, r'commission|affiliate (app|partner)', name)
+            if re.search(r'\b(Merrows|Aide)\b', plain):
+                self.assertIn('founder', plain, name)
+        # new Searchanise / Gorgias pages carry the affiliate disclosure, the SMS guide carries no affiliate links
+        self.assertIn('rel=\'sponsored', all_pages['searchanise-vs-klevu-pricing.html'].replace('"', "'"))
+        self.assertNotRegex(all_pages[f'{guide}.html'], r'rel=[\x27\x22]?sponsored')
 
     def test_real_bill_receipt_export(self):
         receipt_js = (ROOT / 'site' / 'receipt.js').read_text()
