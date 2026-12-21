@@ -4,6 +4,7 @@ from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
+import struct
 import subprocess
 import sys
 import unittest
@@ -846,6 +847,32 @@ class DesignTests(unittest.TestCase):
                 if not any((site / c).exists() for c in (p, p + '.html', p + '.mjs', p + '/index.html')):
                     broken.append((f.name, href))
         self.assertEqual(broken, [])
+
+    def test_marketplace_logo_privacy_and_terms(self):
+        site = ROOT / 'site'
+        logo = site / 'stillprice-logo-512.png'
+        self.assertTrue(logo.exists())
+        self.assertEqual(logo.read_bytes()[:8], b'\x89PNG\r\n\x1a\n')
+        w, h = struct.unpack('>II', logo.read_bytes()[16:24])
+        self.assertEqual((w, h), (512, 512))
+        self.assertEqual(logo.read_bytes()[25], 2, 'logo must be RGB with no alpha (solid plate)')
+        self.assertEqual(logo.read_bytes(), (ROOT / 'assets' / 'stillprice-logo-512.png').read_bytes())
+        for slug, title, needles in (
+            ('privacy', 'Privacy Policy | Stillprice', ('Effective 21 Dec 2026', 'price-alert', 'Resend', 'cookieless', 'https://stillprice.com/api/mcp', 'no authentication', 'Gorgias and Searchanise', 'Substack', 'mailto:ali@stillprice.com')),
+            ('terms', 'Terms of Service | Stillprice', ('Effective 21 Dec 2026', 'informational purposes only', 'official pricing page', 'No warranty or advice', 'read-only', 'href="/disclosure"', 'mailto:ali@stillprice.com')),
+        ):
+            text = self.read(f'{slug}.html')
+            self.assertIn(f'<title>{title}</title>', text)
+            self.assertIn(f'<link rel="canonical" href="https://stillprice.com/{slug}">', text)
+            self.assertIn('<footer class="site">', text)
+            self.assertNotIn("class='alert-bar'", text)
+            for n in needles:
+                self.assertIn(n, text, (slug, n))
+            self.assertIn(f'<loc>https://stillprice.com/{slug}</loc>', self.read('sitemap.xml'))
+            self.assertIn(f'https://stillprice.com/{slug}\n', self.read('sitemap.txt'))
+        for f in sorted(site.glob('*.html')):
+            if '<footer class="site">' in f.read_text():
+                self.assertIn('<a href="/privacy">Privacy</a><a href="/terms">Terms</a>', f.read_text(), f.name)
 
 if __name__ == '__main__':
     unittest.main()
