@@ -27,6 +27,28 @@ async function readBody(req) {
   return Buffer.concat(chunks).toString("utf8");
 }
 
+// A browser opening /api/mcp (Accept: text/html,...) is sent to the human page at /mcp. Every API client keeps the JSON discovery payload:
+// curl and other "*/*" clients, "application/json", "text/event-stream", a missing Accept header, or an explicit ?format=json.
+// The redirect only fires when text/html is listed and no JSON / SSE type outranks it (higher q, or the same q listed first).
+function prefersHtml(accept) {
+  let html = null; const rivals = [];
+  String(accept || "").split(",").forEach((part, idx) => {
+    const [type, ...params] = part.trim().toLowerCase().split(";");
+    const qp = params.map((p) => p.trim()).find((p) => p.startsWith("q="));
+    const q = qp ? Number(qp.slice(2)) : 1;
+    if (!(q > 0)) return;
+    if (type === "text/html") { if (html === null) html = { q, idx }; }
+    else if (type === "application/json" || type === "text/event-stream") rivals.push({ q, idx });
+  });
+  return html !== null && !rivals.some((r) => r.q > html.q || (r.q === html.q && r.idx < html.idx));
+}
+
+function isBrowserVisit(req, accept) {
+  let target;
+  try { target = new URL(String(req.url || "/"), "http://localhost"); } catch { return false; }
+  return target.pathname.endsWith("/api/mcp") && target.searchParams.get("format") !== "json" && prefersHtml(accept);
+}
+
 export async function handleHttp(req, res) {
   try {
     if (req.method === "OPTIONS") return send(res, 204);
@@ -34,10 +56,12 @@ export async function handleHttp(req, res) {
     if (req.method === "GET" || req.method === "HEAD") {
       // Streamable HTTP: a client probing for a server->client SSE stream gets 405 (this server never pushes).
       if (accept.includes("text/event-stream") && !accept.includes("application/json") && !accept.includes("text/html") && !accept.includes("*/*"))
-        return send(res, 405, { error: "This server does not offer an SSE stream. POST JSON-RPC messages to this URL." }, { allow: "GET, POST, OPTIONS" });
+        return send(res, 405, { error: "This server does not offer an SSE stream. POST JSON-RPC messages to this URL." }, { allow: "GET, POST, OPTIONS", vary: "Accept" });
+      if (req.method === "GET" && isBrowserVisit(req, accept))
+        return send(res, 302, undefined, { location: "/mcp", vary: "Accept", "cache-control": "no-store" });
       const proto = String(req.headers["x-forwarded-proto"] || "http").split(",")[0], host = req.headers["x-forwarded-host"] || req.headers.host || "localhost";
       const url = String(req.url || "/").split("?")[0];
-      return send(res, 200, discovery(proto + "://" + host + (url === "/" ? "/api/mcp" : url)), { "cache-control": "public, max-age=300" });
+      return send(res, 200, discovery(proto + "://" + host + (url === "/" ? "/api/mcp" : url)), { "cache-control": "public, max-age=300", vary: "Accept" });
     }
     if (req.method !== "POST") return send(res, 405, { error: "Method not allowed" }, { allow: "GET, POST, OPTIONS" });
 

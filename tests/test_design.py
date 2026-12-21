@@ -711,6 +711,66 @@ class DesignTests(unittest.TestCase):
         for fn in ('index.html', 'price-moves.html', 'methodology.html'):
             self.assertIn('href="/price-index"' if fn == 'methodology.html' else "/price-index", self.read(fn))
 
+    def test_mcp_page(self):
+        text = self.read('mcp.html')
+        endpoint = 'https://stillprice.com/api/mcp'
+        # the endpoint, registry id and the three exact tool names
+        self.assertIn('<code id=mcp-endpoint>%s</code>' % endpoint, text)
+        self.assertIn('Copy Endpoint', text)
+        self.assertIn('com.stillprice/shopify-app-pricing', text)
+        self.assertIn('Free &middot; Read-only &middot; No auth', text)
+        self.assertIn('<h1>Stillprice <em>MCP Server</em></h1>', text)
+        for tool in ('compare_shopify_apps', 'estimate_app_cost', 'get_recent_price_moves'):
+            self.assertIn('id=\'tool-%s\'' % tool, text)
+            self.assertGreaterEqual(text.count(tool), 2, tool)
+        # client setup tabs with one-click copy buttons and the exact snippets
+        self.assertEqual(len(re.findall(r'role=tab ', text)), 4)
+        self.assertGreaterEqual(len(re.findall(r'class=\'btn alt sm mcp-copy\'', text)), 4)
+        self.assertIn('claude mcp add --transport http stillprice %s' % endpoint, text)
+        self.assertIn('~/.cursor/mcp.json', text); self.assertIn('.cursor/mcp.json', text)
+        self.assertIn('&quot;url&quot;: &quot;%s&quot;' % endpoint, text)
+        self.assertIn('&quot;name&quot;:&quot;compare_shopify_apps&quot;', text)
+        for pid in ('mcp-endpoint', 'mcp-claude-url', 'mcp-cursor-json', 'mcp-claude-code-cmd', 'mcp-curl-cmd'):
+            self.assertEqual(len(re.findall(r"id=['\"]?%s['\"]?[ >]" % pid, text)), 1, pid)
+        for pid in re.findall(r"data-copy-target='([^']+)'", text):
+            self.assertIn("id='%s'" % pid if pid != 'mcp-endpoint' else 'id=mcp-endpoint', text)
+        # live tester: three presets, Run tool, a real POST to /api/mcp
+        self.assertEqual(len(re.findall(r"data-preset='", text)), 3)
+        for label in ('1. Compare Gorgias vs Zipchat', '2. Estimate Gorgias at 1,000 conversations', '3. Recent price moves'):
+            self.assertIn(label, text)
+        self.assertIn('id=mcp-run', text); self.assertIn("fetch('/api/mcp',{method:'POST'", text)
+        # verified numbers, computed from the MCP server itself
+        self.assertIn('$195 / $1,015 / $3,635', text); self.assertIn('$80 / $300 / $960', text)
+        self.assertIn('$1,015/mo on the Pro plan', text); self.assertIn('$19.99 to $79', text)
+        self.assertIn('29 apps (15 AI support, 11 search &amp; recommendations, 3 email &amp; SMS)', text)
+        self.assertIn('<b>15</b><span>Dated price moves', text)
+        # trust links
+        for href in ('/methodology', '/price-index', '/price-moves', '/free-calculator'):
+            self.assertIn('href="%s"' % href, text)
+        self.assertIn("href='https://registry.modelcontextprotocol.io/v0.1/servers?search=com.stillprice'", text)
+        # structured data, canonical and Open Graph
+        blocks = [json.loads(b) for b in re.findall(r'<script type="application/ld\+json">(.*?)<\/script>', text)]
+        self.assertEqual({b['@type'] for b in blocks}, {'SoftwareApplication', 'WebAPI', 'BreadcrumbList'})
+        self.assertEqual(next(b for b in blocks if b['@type'] == 'WebAPI')['url'], endpoint)
+        self.assertIn('<link rel="canonical" href="https://stillprice.com/mcp">', text)
+        self.assertIn('property="og:url" content="https://stillprice.com/mcp"', text)
+        self.assertIn('property="og:title"', text)
+        # discoverable: sitemaps, llms.txt, footer on every page, link from /price-index
+        self.assertIn('<loc>https://stillprice.com/mcp</loc>', self.read('sitemap.xml'))
+        self.assertIn('https://stillprice.com/mcp\n', self.read('sitemap.txt'))
+        self.assertIn('https://stillprice.com/mcp)', self.read('llms.txt'))
+        for fn in ('index.html', 'price-index.html', 'mcp.html', 'gorgias-pricing.html'):
+            self.assertIn('<a href="/mcp">MCP server</a>', self.read(fn), fn)
+        self.assertIn("href=\"/mcp\"", self.read('price-index.html'))
+        self.assertIn('/api/mcp', self.read('price-index.html'))
+        # the page builds from the live tool schemas: every parameter of every tool is documented
+        schemas = json.loads(subprocess.run(['node', '--input-type=module', '-e', 'import {listTools} from "./tools.mjs"; console.log(JSON.stringify(listTools()))'],
+                                            cwd=ROOT / 'site/api/_mcp/lib', capture_output=True, text=True, check=True).stdout)
+        self.assertEqual([t['name'] for t in schemas], ['compare_shopify_apps', 'estimate_app_cost', 'get_recent_price_moves'])
+        for t in schemas:
+            for param in t['inputSchema']['properties']:
+                self.assertIn('<code>%s</code>' % param, text, t['name'] + '.' + param)
+
     def test_no_broken_internal_links(self):
         site = ROOT / 'site'
         broken = []
