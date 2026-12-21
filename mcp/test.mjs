@@ -134,9 +134,18 @@ await t("Gorgias vs Zipchat: exact verified bills ($195/$1,015/$3,635 vs $80/$30
   assert.equal(r.structuredContent.cheapest_published_bill.medium.apps[0], "Zipchat");
   assert.equal(r.structuredContent.comparison_pages[0].url, "https://stillprice.com/gorgias-vs-zipchat-pricing");
   assert.match(g.disclosure, /Affiliate disclosure/); assert.equal(r.structuredContent.apps.find((a) => a.slug === "zipchat").disclosure, null);
-  assert.equal(g.last_checked, "2026-12-14"); assert.ok(g.pricing_mechanics.includes("$1.50")); assert.ok(g.caveats.length >= 1);
+  assert.equal(g.last_checked, "2026-12-21"); assert.ok(g.pricing_mechanics.includes("$1.50")); assert.ok(g.caveats.length >= 1);
   assert.match(r.content[0].text, /\| Gorgias \| \$195 \| \$1,015 \| \$3,635 \|/);
   assert.equal(JSON.stringify(r).includes("partner.gorgias"), false, "affiliate URL must never be served");
+});
+await t("Richpanel (Pro seat, 21 Dec 2026): $289/$378/$1,245", async () => {
+  const r = await call("compare_shopify_apps", { apps: ["Richpanel", "Zipchat"] });
+  assert.equal(r.isError, false);
+  assert.deepEqual(["small", "medium", "large"].map((s) => bill(r, "richpanel", s)), [289, 378, 1245]);
+  const rp = r.structuredContent.apps.find((a) => a.slug === "richpanel");
+  assert.equal(rp.last_checked, "2026-12-21");
+  assert.equal(rp.links.stillprice_page, "https://stillprice.com/richpanel-pricing");
+  assert.match(r.content[0].text, /\| Richpanel \| \$289 \| \$378 \| \$1,245 \|/);
 });
 await t("Klaviyo vs Omnisend: $105/$570/$2,080 vs $86/$501/$1,809", async () => {
   const r = await call("compare_shopify_apps", { apps: ["klaviyo", "Omnisend"] });
@@ -237,12 +246,13 @@ await t("LimeSpot's 14 Dec 2026 move: small $19.99 -> $79, medium $149.99 -> $29
 });
 await t("Log is newest-first, limit/since/app filters work, other moves keep exact figures", async () => {
   const all = (await call("get_recent_price_moves", { limit: 50 })).structuredContent;
-  assert.equal(all.count, 15); assert.equal(all.moves[0].date, "2026-12-14"); assert.equal(all.moves[all.moves.length - 1].date, "2026-10-19");
+  assert.equal(all.count, 16); assert.equal(all.moves[0].date, "2026-12-21"); assert.equal(all.moves[all.moves.length - 1].date, "2026-10-19");
   assert.deepEqual(all.moves.map((m) => m.date), all.moves.map((m) => m.date).sort().reverse());
   assert.equal((await call("get_recent_price_moves", {})).structuredContent.count, 10);
-  assert.equal((await call("get_recent_price_moves", { since: "2026-12-01" })).structuredContent.count, 3);
+  assert.equal((await call("get_recent_price_moves", { since: "2026-12-01" })).structuredContent.count, 4);
   const rp = (await call("get_recent_price_moves", { app: "richpanel" })).structuredContent.moves;
-  assert.equal(rp.length, 2); assert.deepEqual(rp[0].price_changes.slice(1).map((c) => [c.old, c.new]), [[289, 319], [378, 438], [1245, 1395]]);
+  assert.equal(rp.length, 3); assert.equal(rp[0].date, "2026-12-21"); assert.deepEqual(rp[0].price_changes.map((c) => [c.old, c.new]), [[119, 89], [319, 289], [438, 378], [1395, 1245]]);
+  assert.deepEqual(rp[1].price_changes.slice(1).map((c) => [c.old, c.new]), [[289, 319], [378, 438], [1245, 1395]]);
   const g = (await call("get_recent_price_moves", { app: "Gorgias" })).structuredContent.moves[0];
   assert.equal(g.kind, "Methodology correction"); assert.deepEqual(g.price_changes.map((c) => [c.old, c.new]), [[130, 195], [670, 1015], [2370, 3635]]);
   const sn = (await call("get_recent_price_moves", { app: "Siena AI" })).structuredContent.moves[0]; assert.deepEqual(sn.price_changes.map((c) => c.new), [null, null, null]);

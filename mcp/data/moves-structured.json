@@ -2,6 +2,37 @@
  "_note": "Hand-curated old/new figures for /price-moves entries. scripts/sync-data.mjs asserts that every non-null figure appears verbatim in the source entry text from the repo's change log. Edit only with figures copied from that text.",
  "entries": [
   {
+   "date": "2026-12-21",
+   "app": "Richpanel",
+   "kind": "Price change",
+   "changes": [
+    {
+     "metric": "Cheapest published helpdesk seat (monthly)",
+     "old": 119,
+     "new": 89,
+     "unit": "USD/seat/month"
+    },
+    {
+     "metric": "Sample small store bill",
+     "old": 319,
+     "new": 289,
+     "unit": "USD/month"
+    },
+    {
+     "metric": "Sample medium store bill",
+     "old": 438,
+     "new": 378,
+     "unit": "USD/month"
+    },
+    {
+     "metric": "Sample large store bill",
+     "old": 1395,
+     "new": 1245,
+     "unit": "USD/month"
+    }
+   ]
+  },
+  {
    "date": "2026-12-14",
    "app": "LimeSpot",
    "kind": "Plan change",

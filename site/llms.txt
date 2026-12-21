@@ -2,7 +2,7 @@
 
 > Independent pricing directory and cost calculators for Shopify AI apps (Customer Support, Search & Recommendations, and Email & SMS). Every price is read by hand from official vendor pricing pages and computed at three standardized store sizes (Small, Medium, Large) with dated sources and full math.
 
-Last updated: 2026-12-14
+Last updated: 2026-12-21
 
 ## Editorial Rules & Disclosures
 - Official pricing links go directly to the vendor with no affiliate code added.
@@ -86,39 +86,39 @@ Last updated: 2026-12-14
 - [Omnisend vs Postscript pricing](https://stillprice.com/omnisend-vs-postscript-pricing)
 
 ## AI Support Apps (Small 200 / Medium 1,000 / Large 4,000 conv/mo, 50% AI)
-- [Shopify Inbox](https://stillprice.com/shopify-inbox-pricing): Small $0, Medium $0, Large $0 (checked 2026-12-14)
-- [Aide](https://stillprice.com/aide-pricing): Small $39, Medium $39, Large $149 (checked 2026-12-14)
-- [HelpCenter: AI Helpdesk & Chat](https://stillprice.com/helpcenter-pricing): Small $40, Medium $70, Large $320 (checked 2026-12-14)
-- [Chatty AI Chatbot & Live Chat](https://stillprice.com/chatty-pricing): Small $59.99, Medium $199, Large $1,399 (checked 2026-12-14)
-- [Zipchat](https://stillprice.com/zipchat-pricing): Small $80, Medium $300, Large $960 (checked 2026-12-14)
-- [Merrows](https://stillprice.com/merrows-pricing): Small $99, Medium $399, Large $1,159 (checked 2026-12-14)
-- [HubSpot Service Hub (Customer Agent)](https://stillprice.com/hubspot-service-hub-pricing): Small $120, Medium $420, Large $1,470 (checked 2026-12-14)
-- [Richpanel](https://stillprice.com/richpanel-pricing): Small $319, Medium $438, Large $1,395 (checked 2026-12-14)
-- [Re:amaze](https://stillprice.com/reamaze-pricing): Small $109.75, Medium $474.50, Large $1,823.75 (checked 2026-12-14)
-- [Freshdesk (Freddy AI Agent)](https://stillprice.com/freshdesk-pricing): Small $117, Medium $528, Large $2,055 (checked 2026-12-14)
-- [Intercom (Fin AI Agent)](https://stillprice.com/intercom-fin-pricing): Small $138, Medium $573, Large $2,175 (checked 2026-12-14)
-- [Tidio (Lyro AI Agent)](https://stillprice.com/tidio-pricing): Small $140, Medium $700, Large Not public (checked 2026-12-14)
-- [Gorgias](https://stillprice.com/gorgias-pricing): Small $195, Medium $1,015, Large $3,635 (checked 2026-12-14)
-- [Zendesk (AI agents)](https://stillprice.com/zendesk-pricing): Small $259, Medium $1,118, Large $4,295 (checked 2026-12-14)
-- [Siena AI](https://stillprice.com/siena-ai-pricing): Small Not public, Medium Not public, Large Not public (checked 2026-12-14)
+- [Shopify Inbox](https://stillprice.com/shopify-inbox-pricing): Small $0, Medium $0, Large $0 (checked 2026-12-21)
+- [Aide](https://stillprice.com/aide-pricing): Small $39, Medium $39, Large $149 (checked 2026-12-21)
+- [HelpCenter: AI Helpdesk & Chat](https://stillprice.com/helpcenter-pricing): Small $40, Medium $70, Large $320 (checked 2026-12-21)
+- [Chatty AI Chatbot & Live Chat](https://stillprice.com/chatty-pricing): Small $59.99, Medium $199, Large $1,399 (checked 2026-12-21)
+- [Zipchat](https://stillprice.com/zipchat-pricing): Small $80, Medium $300, Large $960 (checked 2026-12-21)
+- [Richpanel](https://stillprice.com/richpanel-pricing): Small $289, Medium $378, Large $1,245 (checked 2026-12-21)
+- [Merrows](https://stillprice.com/merrows-pricing): Small $99, Medium $399, Large $1,159 (checked 2026-12-21)
+- [HubSpot Service Hub (Customer Agent)](https://stillprice.com/hubspot-service-hub-pricing): Small $120, Medium $420, Large $1,470 (checked 2026-12-21)
+- [Re:amaze](https://stillprice.com/reamaze-pricing): Small $109.75, Medium $474.50, Large $1,823.75 (checked 2026-12-21)
+- [Freshdesk (Freddy AI Agent)](https://stillprice.com/freshdesk-pricing): Small $117, Medium $528, Large $2,055 (checked 2026-12-21)
+- [Intercom (Fin AI Agent)](https://stillprice.com/intercom-fin-pricing): Small $138, Medium $573, Large $2,175 (checked 2026-12-21)
+- [Tidio (Lyro AI Agent)](https://stillprice.com/tidio-pricing): Small $140, Medium $700, Large Not public (checked 2026-12-21)
+- [Gorgias](https://stillprice.com/gorgias-pricing): Small $195, Medium $1,015, Large $3,635 (checked 2026-12-21)
+- [Zendesk (AI agents)](https://stillprice.com/zendesk-pricing): Small $259, Medium $1,118, Large $4,295 (checked 2026-12-21)
+- [Siena AI](https://stillprice.com/siena-ai-pricing): Small Not public, Medium Not public, Large Not public (checked 2026-12-21)
 
 ## AI Search & Recommendation Apps (Small / Medium / Large store)
-- [Shopify Search & Discovery](https://stillprice.com/shopify-search-discovery-pricing): Small $0, Medium $0, Large $0 (checked 2026-12-14)
-- [Searchanise Search & Filter](https://stillprice.com/searchanise-pricing): Small $19, Medium $39, Large $139 (checked 2026-12-14)
-- [Rebuy Personalization Engine](https://stillprice.com/rebuy-pricing): Small $35, Medium $69, Large $264 (checked 2026-12-14)
-- [Algolia](https://stillprice.com/algolia-pricing): Small $8.75, Medium $87.50, Large $376.25 (checked 2026-12-14)
-- [Wiser AI Upsell & Cross Sell](https://stillprice.com/wiser-pricing): Small $19, Medium $99, Large Not public / check site (checked 2026-12-14)
-- [Doofinder](https://stillprice.com/doofinder-pricing): Small $186, Medium $186, Large $436 (checked 2026-12-14)
-- [LimeSpot AI Bundles & Upsells](https://stillprice.com/limespot-pricing): Small $79, Medium $299, Large $899 (checked 2026-12-14)
-- [Boost AI Search & Discovery](https://stillprice.com/boost-ai-search-pricing): Small $29, Medium Not public / check site, Large Not public / check site (checked 2026-12-14)
-- [Fast Simon AI Search & Filters](https://stillprice.com/fast-simon-pricing): Small $114.99, Medium Not public / check site, Large Not public / check site (checked 2026-12-14)
-- [Klevu / Searchspring (Athos Commerce)](https://stillprice.com/klevu-pricing): Small Not public / check site, Medium Not public / check site, Large Not public / check site (checked 2026-12-14)
-- [Nosto AI Search & Discovery](https://stillprice.com/nosto-pricing): Small Not public / check site, Medium Not public / check site, Large Not public / check site (checked 2026-12-14)
+- [Shopify Search & Discovery](https://stillprice.com/shopify-search-discovery-pricing): Small $0, Medium $0, Large $0 (checked 2026-12-21)
+- [Searchanise Search & Filter](https://stillprice.com/searchanise-pricing): Small $19, Medium $39, Large $139 (checked 2026-12-21)
+- [Rebuy Personalization Engine](https://stillprice.com/rebuy-pricing): Small $35, Medium $69, Large $264 (checked 2026-12-21)
+- [Algolia](https://stillprice.com/algolia-pricing): Small $8.75, Medium $87.50, Large $376.25 (checked 2026-12-21)
+- [Wiser AI Upsell & Cross Sell](https://stillprice.com/wiser-pricing): Small $19, Medium $99, Large Not public / check site (checked 2026-12-21)
+- [Doofinder](https://stillprice.com/doofinder-pricing): Small $186, Medium $186, Large $436 (checked 2026-12-21)
+- [LimeSpot AI Bundles & Upsells](https://stillprice.com/limespot-pricing): Small $79, Medium $299, Large $899 (checked 2026-12-21)
+- [Boost AI Search & Discovery](https://stillprice.com/boost-ai-search-pricing): Small $29, Medium Not public / check site, Large Not public / check site (checked 2026-12-21)
+- [Fast Simon AI Search & Filters](https://stillprice.com/fast-simon-pricing): Small $114.99, Medium Not public / check site, Large Not public / check site (checked 2026-12-21)
+- [Klevu / Searchspring (Athos Commerce)](https://stillprice.com/klevu-pricing): Small Not public / check site, Medium Not public / check site, Large Not public / check site (checked 2026-12-21)
+- [Nosto AI Search & Discovery](https://stillprice.com/nosto-pricing): Small Not public / check site, Medium Not public / check site, Large Not public / check site (checked 2026-12-21)
 
 ## AI Email & SMS Apps (Small 2.5k / Medium 15k / Large 75k contacts)
-- [Klaviyo](https://stillprice.com/klaviyo-pricing): Small $105, Medium $570, Large $2,080 (Email + US SMS, checked 2026-12-14)
-- [Omnisend](https://stillprice.com/omnisend-pricing): Small $86, Medium $501, Large $1,809 (Pro + US SMS, checked 2026-12-14)
-- [Postscript](https://stillprice.com/postscript-pricing): Small $49, Medium $240.30, Large $1,201.50 (SMS only, checked 2026-12-14)
+- [Klaviyo](https://stillprice.com/klaviyo-pricing): Small $105, Medium $570, Large $2,080 (Email + US SMS, checked 2026-12-21)
+- [Omnisend](https://stillprice.com/omnisend-pricing): Small $86, Medium $501, Large $1,809 (Pro + US SMS, checked 2026-12-21)
+- [Postscript](https://stillprice.com/postscript-pricing): Small $49, Medium $240.30, Large $1,201.50 (SMS only, checked 2026-12-21)
 
 ## Latest Essays
 - [An annual discount is not 20% off your bill](https://stillprice.com/essays-an-annual-discount-is-not-20-off) (19 Dec 2026)

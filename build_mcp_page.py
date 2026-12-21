@@ -21,7 +21,7 @@ _mcp = json.loads(_sp.run(["node", "--input-type=module", "-e", _MCP_JS], cwd=R 
 assert not (_mcp["cmpErr"] or _mcp["estErr"] or _mcp["mvErr"])
 MCP_TOOLS = {t["name"]: t for t in _mcp["tools"]}
 assert list(MCP_TOOLS) == ["compare_shopify_apps", "estimate_app_cost", "get_recent_price_moves"]
-assert _mcp["apps"] == 29 and _mcp["counts"] == {"support": 15, "search_recs": 11, "email_sms": 3} and _mcp["moves"] == 15
+assert _mcp["apps"] == 29 and _mcp["counts"] == {"support": 15, "search_recs": 11, "email_sms": 3} and _mcp["moves"] == 16
 assert (len(A), len(SA)) == (15, 11)
 MCP_UPDATED = _mcp["updated"]
 _cmp = {a["slug"]: a["sample_bills_usd_per_month"] for a in _mcp["cmp"]["apps"]}
@@ -30,7 +30,7 @@ _est = _mcp["est"]["estimates"][0]
 assert (_est["slug"], _est["estimated_monthly_usd"], _est["plan"]) == ("gorgias", 1015, "Pro")
 _mv = _mcp["mv"]["moves"][0]; _mvc = {c["metric"]: c for c in _mv["price_changes"]}
 _mv_small = next(c for k, c in _mvc.items() if "small" in k.lower())
-assert (_mv["app"], _mv["date"], _mv_small["old"], _mv_small["new"]) == ("LimeSpot", "2026-12-14", 19.99, 79)
+assert (_mv["app"], _mv["date"], _mv_small["old"], _mv_small["new"]) == ("Richpanel", "2026-12-21", 319, 289)
 
 def _mcp_copy(target, label="Copy"):
     return f"<button type=button class='btn alt sm mcp-copy' data-copy-target='{target}' aria-label='Copy to clipboard'>{label}</button>"
