@@ -1,0 +1,9 @@
+{
+  "name": "stillprice-mcp",
+  "version": "1.0.0",
+  "description": "Tests, sync script and local server for the read-only Stillprice MCP server (deployed from site/api/mcp.mjs)",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20.10" },
+  "scripts": { "start": "node server.mjs", "test": "node test.mjs", "sync-data": "node scripts/sync-data.mjs" }
+}
