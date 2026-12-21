@@ -4,6 +4,8 @@
      calculator_interact  <div data-track-event="calculator_interact" data-track-app="free-calculator"> (input/change inside, debounced)
      price_alert_signup   <form data-price-alert data-track-event="price_alert_signup" data-track-app="gorgias" data-track-scope="app|comparison|calculator">
      badge_copy           <button data-track-event="badge_copy" data-track-app="gorgias" data-track-variant="dark|light" data-copy-code="...">
+     receipt_download     fired via window.stillpriceTrack on Real Bill Receipt PNG download
+     receipt_copy         fired via window.stillpriceTrack on Real Bill Receipt share text copy
    Events are forwarded to whichever of window.umami, window.va (Vercel Web Analytics), window.gtag, window.plausible and
    window.dataLayer exist. With none loaded this script does nothing and never throws. */
 (function () {

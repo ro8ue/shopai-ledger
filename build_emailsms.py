@@ -102,7 +102,7 @@ page("klaviyo-pricing.html", "Klaviyo Pricing 2026: Real Monthly Cost, Plans & I
     "The $1 first month on the Marketing plan (up to 5,000 profiles) is a limited-time promo. We use the list price.",
     "AI is mostly extra: the Email card includes $10 of Composer usage (up from $5 on 9 Nov) and 10 Customer Agent resolutions a month. Past that, they are add-ons."],
    f"A capable all-in-one tool, and the bigger bill of the two email and SMS apps we track at all three sizes. Clean your list before you compare quotes, because you pay for every emailable profile.")
- + f"<div class=box><b>Short answer:</b> on our assumptions, Klaviyo with email and US SMS costs {em(KL[0]['total'])} a month for a small store, {em(KL[1]['total'])} for a medium store and {em(KL[2]['total'])} for a large store. Omnisend Pro with SMS is the lower of the two email and SMS apps we track, at {em(OL[1]['total'])} for the medium store. {HUBLINK}.</div>"
+ + f"<div class='box quick-answer' role='region' aria-label='Quick answer'><b>Short answer:</b> on our assumptions, Klaviyo with email and US SMS costs {em(KL[0]['total'])} a month for a small store, {em(KL[1]['total'])} for a medium store and {em(KL[2]['total'])} for a large store. Omnisend Pro with SMS is the lower of the two email and SMS apps we track, at {em(OL[1]['total'])} for the medium store. {HUBLINK}.</div>"
  + "<h2>Plans</h2>" + plans_tbl(["Plan", "Monthly price", "What it covers"], [
    ["<b>Free</b>", "$0", "Up to 250 active profiles and 500 emails a month, $5 of mobile messages a month"],
    ["<b>Email</b>", "From $20 (500 profiles)", "Email, priced by active profiles, with 10 email sends per profile a month. Includes $5 of mobile messages a month"],
@@ -144,7 +144,7 @@ page("omnisend-pricing.html", "Omnisend Pricing 2026: Real Monthly Cost, Plans &
     "Standard caps email at 12 sends per contact a month. Going over stops campaigns until renewal or upgrade.",
     "The Omnisend pages we checked do not say whether US carrier fees are included in the SMS rate or billed on top. We price the published rate only."],
    "The lowest email and SMS bill we track at all three sample sizes, on Pro. Check your non-subscriber count first, because those contacts are billed too.")
- + f"<div class=box><b>Short answer:</b> on our assumptions, Omnisend Pro with US SMS costs {em(OL[0]['total'])} a month for a small store, {em(OL[1]['total'])} for a medium store and {em(OL[2]['total'])} for a large store. That is the lowest email and SMS total we track at every size. {HUBLINK}.</div>"
+ + f"<div class='box quick-answer' role='region' aria-label='Quick answer'><b>Short answer:</b> on our assumptions, Omnisend Pro with US SMS costs {em(OL[0]['total'])} a month for a small store, {em(OL[1]['total'])} for a medium store and {em(OL[2]['total'])} for a large store. That is the lowest email and SMS total we track at every size. {HUBLINK}.</div>"
  + "<h2>Plans</h2>" + plans_tbl(["Plan", "Monthly price", "What it covers"], [
    ["<b>Free</b>", "$0", "250 contacts, 500 emails a month, 500 web push notifications"],
    ["<b>Standard</b>", "From $16 (up to 500 contacts)", "Email credits of 12 per contact a month. No SMS for new paid subscribers since 4 May 2026"],
@@ -188,7 +188,7 @@ page("postscript-pricing.html", "Postscript SMS Pricing 2026: Real Monthly Cost,
     "A dedicated short code is $750 a month.",
     "Listed rates cover the 50 US states and Canada. We could not verify international rates."],
    f"Priced for SMS-first programs. On the SMS line alone it is not the cheapest of the three apps we track at our sizes: the medium store pays {ap(PL[1]['Starter']['total'])} on Postscript Starter, {em(KL[1]['sms'])} for Klaviyo's SMS spend and {em(OL[1]['sms'])} for Omnisend's SMS credits. We cannot price its email, so we never rank it against email and SMS totals.")
- + f"<div class=box><b>Short answer:</b> for SMS only, on our assumptions, Postscript costs $49 a month for a small store, {ap(PL[1]['Starter']['total'])} for a medium store and {ap(PL[2]['Starter']['total'])} for a large store, on Starter with average US carrier fees. Email is not published. {HUBLINK}.</div>"
+ + f"<div class='box quick-answer' role='region' aria-label='Quick answer'><b>Short answer:</b> for SMS only, on our assumptions, Postscript costs $49 a month for a small store, {ap(PL[1]['Starter']['total'])} for a medium store and {ap(PL[2]['Starter']['total'])} for a large store, on Starter with average US carrier fees. Email is not published. {HUBLINK}.</div>"
  + "<h2>Plans</h2>" + plans_tbl(["Plan", "Platform fee", "US and Canada SMS / MMS", "Notes"], [
    ["<b>Starter</b>", "$0, with a $49 monthly minimum spend", "$0.009 / $0.045 + carrier fees", "2 opt-in keywords, dedicated toll-free number"],
    ["<b>Growth</b>", "$100/mo", "$0.008 / $0.03 + carrier fees", "Unlimited keywords, live chat and email support"],
@@ -212,7 +212,7 @@ def lower_line(lab, na, va, nb, vb, note=""):
     lo, hi, vl, vh = (na, nb, va, vb) if va < vb else (nb, na, vb, va)
     return f"<li><b>{lab}:</b> {lo} is lower on our assumptions ({ap(vl)} vs {ap(vh)}, {em(round(vh - vl, 2))} a month less).{note}</li>"
 def vs_tbl(na, nb, rows):
-    return f"<div class=tw><table class=vs><thead><tr><th></th><th>{na}</th><th>{nb}</th></tr></thead><tbody>" + "".join(f"<tr><th>{l}</th><td>{a}</td><td>{b}</td></tr>" for l, a, b in rows) + "</tbody></table></div>"
+    return f"<div class=tw><table class=vs><thead><tr><th scope=col>Metric</th><th scope=col>{na}</th><th scope=col>{nb}</th></tr></thead><tbody>" + "".join(f"<tr><th scope=row>{l}</th><td>{a}</td><td>{b}</td></tr>" for l, a, b in rows) + "</tbody></table></div>"
 OFF = lambda *ns: "<p>" + "".join(f"<a class='btn{' alt' if i else ''}' href='{u}' rel='nofollow noopener' target='_blank'>{n} official pricing</a>" for i, (n, u) in enumerate(ns)) + "</p><p class=muted>We have no affiliate deal with these apps. Official links go straight to the vendor.</p>"
 KU, OU, PU = ("Klaviyo", "https://www.klaviyo.com/pricing"), ("Omnisend", "https://www.omnisend.com/pricing/"), ("Postscript", "https://postscript.io/pricing")
 VS = {}
@@ -261,7 +261,7 @@ for (x, y), v in VS.items():
     _t = f"{na} vs {nb} Pricing 2026: Which Costs Less for a Shopify Store? | Stillprice"
     _d = f"{na} vs {nb}: how each bills email and SMS, and the estimated monthly cost for small, medium and large Shopify stores side by side. Prices checked {ECK}."
     page(ecs(x, y), _t, _d,
-     f"{CRUMB}Comparison</p><h1>{na} vs {nb} pricing</h1><p class=lead>{v['lead']}</p>{HERO_END}{ESZ}{v['table']}<h2>Bottom line on cost</h2><ul>{v['bottom']}</ul>{v['extra']}{v['off']}{ASSUME}{faqh(v['faq'])}"
+     f"{CRUMB}Comparison</p><h1>{na} vs {nb} pricing</h1><p class=lead>{v['lead']}</p>{HERO_END}<div class='box quick-answer' role='region' aria-label='Quick answer'><b>Quick answer:</b><ul>{v['bottom']}</ul></div>{ESZ}{v['table']}<h2>Bottom line on cost</h2><ul>{v['bottom']}</ul>{v['extra']}{v['off']}{ASSUME}{faqh(v['faq'])}"
      f"<p class=muted>More: {compare_links()} · {HUBLINK}</p>{NEWS}",
      head=ld(webpage(ecs(x, y), _t, _d, EC["checked"]), crumbsld(ecs(x, y), f"{na} vs {nb} pricing")) + faqp(v["faq"]), footer_checked=EC["checked"])
 
@@ -269,7 +269,7 @@ for (x, y), v in VS.items():
 def hub_row(name, fn, typ, bill, vals, note):
     return f"<tr><td><a href='{fn}'><b>{name}</b></a><br><span class=muted>{typ}</span></td><td>{bill}</td>" + "".join(f"<td class=n data-size='{s['label'].lower()}' data-l='{s['label']}'>{v}</td>" for s, v in zip(ES_, vals)) + f"<td class='muted ck'>{note}</td></tr>"
 def hub_head(first):
-    return f"<thead><tr><th>App</th><th>{first}</th>" + "".join(f"<th data-size='{s['label'].lower()}'>{s['label']}<br><span style='font-weight:400'>{s['contacts']:,} contacts</span></th>" for s in ES_) + "<th>Checked</th></tr></thead>"
+    return f"<thead><tr><th scope=col>App</th><th scope=col>{first}</th>" + "".join(f"<th scope=col data-size='{s['label'].lower()}'>{s['label']}<br><span style='font-weight:400'>{s['contacts']:,} contacts</span></th>" for s in ES_) + "<th scope=col>Checked</th></tr></thead>"
 both = sorted([("Omnisend", "omnisend-pricing.html", "Email + SMS (Pro)", "Billable contacts + SMS credits", [f"<b>{em(o['total'])}</b><br><span class=muted>Pro {em(o['pro'])} + SMS {em(o['sms'])}</span>" for o in OL], ECK, OL[1]["total"]),
                ("Klaviyo", "klaviyo-pricing.html", "Email + SMS", "Active profiles + monthly mobile spend", [f"<b>{em(k['total'])}</b><br><span class=muted>Email {em(k['email'])} + SMS {em(k['sms'])}</span>" for k in KL], ECK, KL[1]["total"])], key=lambda r: r[-1])
 t1 = "<div class=tw><table class=cmp>" + hub_head("How it bills") + "<tbody>" + "".join(hub_row(*r[:-1]) for r in both) + "</tbody></table></div>"
@@ -333,6 +333,7 @@ _ka_faq = [
 page("klaviyo-alternatives.html", _kat, _kad,
  f"{CRUMB}Klaviyo alternatives</p><h1>Klaviyo alternatives, compared on real cost</h1>"
  f"<p class=lead>On our assumptions (email + US SMS), Klaviyo costs <b>{em(KL[0]['total'])}</b> a month for a small store, <b>{em(KL[1]['total'])}</b> for a medium store, and <b>{em(KL[2]['total'])}</b> for a large store (<a href='klaviyo-pricing.html'>see the math</a>). Here is how the alternatives we track compare for the same store.</p>{HERO_END}"
+ f"<div class='box quick-answer' role='region' aria-label='Quick answer'><b>Quick answer:</b> For email + US SMS, <a href='omnisend-pricing.html'>Omnisend Pro</a> is lower than Klaviyo at every store size: {em(OL[0]['total'])} vs {em(KL[0]['total'])} (small), {em(OL[1]['total'])} vs {em(KL[1]['total'])} (medium), and {em(OL[2]['total'])} vs {em(KL[2]['total'])} (large). For SMS only, <a href='postscript-pricing.html'>Postscript Starter</a> is $49, {ap(PL[1]['Starter']['total'])}, and {ap(PL[2]['Starter']['total'])}.</div>"
  f"{esizes()}{size_controls()}<div class=tw><table class=cmp>{hub_head('App')}<tbody>{_ka_rows}</tbody></table></div></div>"
  f"<p class=muted>Omnisend is like-for-like (email + US SMS on Pro). Postscript is priced as SMS only because its email prices are not published. Attentive is quote-only. Run your own SMS volume in the <a href='klaviyo-cost-calculator.html'>Klaviyo cost calculator</a>, or read <a href='klaviyo-vs-omnisend-pricing.html'>Klaviyo vs Omnisend</a> and <a href='klaviyo-vs-postscript-pricing.html'>Klaviyo vs Postscript</a>.</p>"
  + faqh(_ka_faq) + NEWS,
@@ -351,11 +352,12 @@ page("klaviyo-cost-calculator.html", _kct, _kcd,
 <div><label for=kc-plan>Klaviyo plan</label><select id=kc-plan><option value="email" selected>Email plan</option><option value="marketing">Marketing plan (Recommended)</option></select></div></div>
 <label for=kc-sms style="margin-top:12px;display:block">Monthly US SMS texts</label><div class=crange><input id=kc-slide type=range min=0 max=90000 step=500 value=18000 aria-label="Monthly US SMS texts"><input id=kc-sms type=number min=0 max=90000 step=500 value=18000 inputmode=numeric></div>
 <div class=cpair><div><label for=kc-sender>Klaviyo US SMS sender type</label><select id=kc-sender><option value="tollfree" selected>Toll-free (1.24 credits / text)</option><option value="shortcode">Short code (1.101 credits / text)</option></select></div></div></div>
-<div id=kc-head class=chead></div></div>
+<div id=kc-head class=chead></div>
+<div id=kc-receipt-bar class=receipt-bar><button id=kc-rc-download type=button class="btn light sm" data-track-event="receipt_download" data-track-app="klaviyo-cost-calculator">Download Real Bill Receipt (PNG)</button><button id=kc-rc-copy type=button class="btn alt sm" data-track-event="receipt_copy" data-track-app="klaviyo-cost-calculator">Copy Share Text</button><span id=kc-rc-msg class=receipt-msg role=status aria-live=polite></span></div></div>
 <h2>Side-by-side breakdown</h2><p class=muted>Tap any app to inspect the exact math. List prices checked by hand {ECK}. Profile tiers are locked to the three official sizes we check weekly because Stillprice never guesses unpublished intermediate tiers.</p>
 <div id=kc-rows class=crows></div>
 <p class=muted>Assumes 1-segment US SMS (under 160 characters, no emoji). Taxes, MMS, international SMS, and AI add-ons excluded. See <a href="klaviyo-pricing.html">Klaviyo pricing</a>, <a href="klaviyo-alternatives.html">Klaviyo alternatives</a>, and <a href="methodology.html#emailsms">how we calculate email &amp; SMS</a>.</p>
-<script>window.SP_EMAILSMS={json.dumps({"klaviyo": K, "omnisend": OM, "postscript": PS})};</script><script src="klaviyo-calc.js" defer></script>"""
+<script>window.SP_EMAILSMS={json.dumps({"klaviyo": K, "omnisend": OM, "postscript": PS})};</script><script src="receipt.js" defer></script><script src="klaviyo-calc.js" defer></script>"""
  + NEWS,
  head=ld({"@context": "https://schema.org", "@type": "WebApplication", "name": "Stillprice Klaviyo Cost Calculator", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": curl("klaviyo-cost-calculator.html"), "description": _kcd, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Stillprice", "url": S["base_url"] + "/"}}, crumbsld("klaviyo-cost-calculator.html", "Klaviyo cost calculator")),
  footer_checked=EC["checked"])
@@ -377,6 +379,7 @@ _oa_faq = [
 ]
 page("omnisend-alternatives.html", _oat, _oad,
  f"{CRUMB}Omnisend alternatives</p><h1>Omnisend alternatives, compared on real cost</h1><p class=lead>On our assumptions, Omnisend (Pro + US SMS) costs about <b>{em(OL[0]['total'])}</b> a month for a small store, <b>{em(OL[1]['total'])}</b> for a medium store, and <b>{em(OL[2]['total'])}</b> for a large store (<a href='omnisend-pricing.html'>see the math</a>). Here is how the alternatives compare for the same store.</p>{HERO_END}"
+ f"<div class='box quick-answer' role='region' aria-label='Quick answer'><b>Quick answer:</b> On our email + US SMS assumptions, Omnisend Pro ({em(OL[0]['total'])} / {em(OL[1]['total'])} / {em(OL[2]['total'])}) is lower than <a href='klaviyo-pricing.html'>Klaviyo</a> ({em(KL[0]['total'])} / {em(KL[1]['total'])} / {em(KL[2]['total'])}) at all three store sizes. <a href='postscript-pricing.html'>Postscript</a> publishes SMS-only pricing ($49 / {ap(PL[1]['Starter']['total'])} / {ap(PL[2]['Starter']['total'])}); Attentive is quote-only.</div>"
  f"{ESZ}<div class=tw><table class=cmp>" + hub_head("How it bills") + f"<tbody>{_oa_rows}</tbody></table></div>{ASSUME}"
  f"<p><a class=btn href='klaviyo-cost-calculator.html'>Compare in the interactive calculator</a><a class='btn alt' href='{OU[1]}' rel='nofollow noopener' target='_blank'>Omnisend official pricing</a></p>"
  + faqh(_oa_faq)
@@ -400,6 +403,7 @@ _pa_faq = [
 ]
 page("postscript-alternatives.html", _pat, _pad,
  f"{CRUMB}Postscript alternatives</p><h1>Postscript alternatives, compared on real cost</h1><p class=lead>On our assumptions, Postscript Starter costs about <b>{ap(PL[0]['Starter']['total'])}</b> a month for a small store, <b>{ap(PL[1]['Starter']['total'])}</b> for a medium store, and <b>{ap(PL[2]['Starter']['total'])}</b> for a large store including average US carrier fees (<a href='postscript-pricing.html'>see the math</a>). Here is how the SMS alternatives compare.</p>{HERO_END}"
+ f"<div class='box quick-answer' role='region' aria-label='Quick answer'><b>Quick answer:</b> On the US SMS line alone, <a href='omnisend-pricing.html'>Omnisend</a> credits cost {em(OL[0]['sms'])} / {em(OL[1]['sms'])} / {em(OL[2]['sms'])} (requires Pro plan) and <a href='klaviyo-pricing.html'>Klaviyo</a> SMS costs {em(KL[0]['sms'])} / {em(KL[1]['sms'])} / {em(KL[2]['sms'])} (on top of Email), compared with Postscript Starter at {ap(PL[0]['Starter']['total'])} / {ap(PL[1]['Starter']['total'])} / {ap(PL[2]['Starter']['total'])}.</div>"
  f"{ESZ}<div class=tw><table class=cmp>" + hub_head("SMS billing") + f"<tbody>{_pa_rows}</tbody></table></div>{ASSUME}"
  f"<p><a class=btn href='klaviyo-cost-calculator.html'>Compare in the interactive calculator</a><a class='btn alt' href='{PU[1]}' rel='nofollow noopener' target='_blank'>Postscript official pricing</a></p>"
  + faqh(_pa_faq)

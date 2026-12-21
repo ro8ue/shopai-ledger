@@ -405,3 +405,14 @@ a:focus-visible,button:focus-visible,.calc input:focus-visible,.cform input:focu
 .sponsor-featured .sponsor-price span{font-size:16px;font-weight:400;color:var(--mu);letter-spacing:0}
 .sponsor-featured ul{margin:12px 0 18px;padding-left:20px}
 .sponsor-featured li{margin:6px 0}
+
+/* GEO quick-answer box, internal cross-links, and Real Bill Receipt bar */
+.quick-answer{border-left:3px solid var(--ink);padding-left:20px}
+.quick-answer b:first-child{color:var(--ink)}
+.related-links{margin-top:28px;padding:18px 22px}
+.related-links p{margin:0;font-size:14.5px;line-height:1.6}
+.receipt-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.receipt-bar label{font-size:13px;color:var(--mute);margin:0}
+.receipt-bar select{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:8px 10px;font:400 13.5px/1.2 var(--sans);color:var(--ink);max-width:260px}
+.receipt-bar .btn{margin:0}
+.receipt-msg{font-size:13px;color:var(--green)}
