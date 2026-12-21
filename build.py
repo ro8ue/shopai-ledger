@@ -132,6 +132,59 @@ def insert_after_first_table(rest, chunk):
         return rest[:m.end()] + chunk + rest[m.end():]
     return rest + chunk
 
+
+def related_links_box(fn):
+    """Compact internal cross-link strip inside <main> for every app, comparison, and alternatives page."""
+    if not (fn.endswith("-pricing.html") or fn.endswith("-alternatives.html")):
+        return ""
+    email_slugs = {"klaviyo", "omnisend", "postscript"}
+    email_vs = [("klaviyo", "omnisend"), ("klaviyo", "postscript"), ("omnisend", "postscript")]
+    slug = fn[:-13] if fn.endswith("-pricing.html") else fn[:-18]
+    if "-vs-" in slug:
+        parts = slug.split("-vs-", 1)
+        is_email = parts[0] in email_slugs or parts[1] in email_slugs
+        is_search = (parts[0] in SBY or parts[1] in SBY) and not is_email
+        if is_email:
+            hub = ("Shopify AI email & SMS apps", "shopify-ai-email-sms-apps.html")
+            calc = ("Klaviyo cost calculator", "klaviyo-cost-calculator.html")
+            vs_links = [(f"{x.title()} vs {y.title()}", cslug(x, y)) for x, y in email_vs if cslug(x, y) != fn][:2]
+        elif is_search:
+            hub = ("Shopify AI search & recommendation apps", SLAND)
+            calc = ("AI support cost calculator", "free-calculator.html")
+            vs_links = [(f"{sshort(SBY[x])} vs {sshort(SBY[y])}", cslug(x, y)) for x, y in SCOMPS if (parts[0] in (x, y) or parts[1] in (x, y)) and cslug(x, y) != fn][:2]
+            if not vs_links:
+                vs_links = [(f"{sshort(SBY[x])} vs {sshort(SBY[y])}", cslug(x, y)) for x, y in SCOMPS[:2]]
+        else:
+            hub = ("Shopify AI support apps", SUPPORT)
+            calc = ("Free AI support calculator", "free-calculator.html")
+            vs_links = [(f"{short(BY[x])} vs {short(BY[y])}", cslug(x, y)) for x, y in COMPS if (parts[0] in (x, y) or parts[1] in (x, y)) and cslug(x, y) != fn][:2]
+            if not vs_links:
+                vs_links = [(f"{short(BY[x])} vs {short(BY[y])}", cslug(x, y)) for x, y in COMPS[:2]]
+    else:
+        is_email = slug in email_slugs
+        is_search = slug in SBY and not is_email
+        if is_email:
+            hub = ("Shopify AI email & SMS apps", "shopify-ai-email-sms-apps.html")
+            calc = ("Klaviyo cost calculator", "klaviyo-cost-calculator.html")
+            vs_links = [(f"{x.title()} vs {y.title()}", cslug(x, y)) for x, y in email_vs if slug in (x, y)][:2]
+        elif is_search:
+            hub = ("Shopify AI search & recommendation apps", SLAND)
+            calc = ("AI support cost calculator", "free-calculator.html")
+            vs_links = [(f"{sshort(SBY[x])} vs {sshort(SBY[y])}", cslug(x, y)) for x, y in SCOMPS if slug in (x, y)][:2]
+            if not vs_links:
+                vs_links = [(f"{sshort(SBY[x])} vs {sshort(SBY[y])}", cslug(x, y)) for x, y in SCOMPS[:2]]
+        else:
+            hub = ("Shopify AI support apps", SUPPORT)
+            calc = ("Free AI support calculator", "free-calculator.html")
+            vs_links = [(f"{short(BY[x])} vs {short(BY[y])}", cslug(x, y)) for x, y in COMPS if slug in (x, y)][:2]
+            if not vs_links:
+                vs_links = [(f"{short(BY[x])} vs {short(BY[y])}", cslug(x, y)) for x, y in COMPS[:2]]
+    links = [f"<a href='{hub[1]}'>{e(hub[0])}</a>"]
+    links += [f"<a href='{href}'>{e(lab)}</a>" for lab, href in vs_links]
+    links.append(f"<a href='{calc[1]}'>{e(calc[0])}</a>")
+    links.append("<a href='price-moves.html'>Dated price moves</a>")
+    return "<nav class='box related-links' aria-label='Related Stillprice guides'><p><b>Keep comparing:</b> " + " · ".join(links) + "</p></nav>"
+
 def page(fn, title, desc, body, head="", footer_checked=None, og_image=None):
     PAGES.append(fn)
     url = curl(fn)
@@ -148,6 +201,9 @@ def page(fn, title, desc, body, head="", footer_checked=None, og_image=None):
         extras += AUDIT_CTA
     if extras:
         rest = insert_after_first_table(rest, extras)
+    rel_nav = related_links_box(fn)
+    if rel_nav:
+        rest = rest + rel_nav
     if fn != "index.html":
         hero = re.sub(r"<h1>(.*?): (.*?)</h1>", r"<h1>\1: <em>\2</em></h1>", hero, count=1)
         if "essay-hero-media" in hero:
@@ -194,8 +250,8 @@ def size_controls():
 def table(apps):
     rows = "".join(f"<tr><td><a href='{x['slug']}-pricing.html'><b>{e(x['name'])}</b></a><br><span class=muted>{e(x['type'])}</span><br>{flag(x)}</td><td>{e(x['ai_short'])}</td>"
                    + "".join(f"<td class=n data-size='{SIZES[k]['label'].split()[0].lower()}' data-l='{SIZES[k]['label'].split()[0]}'>{cell(o, colmax(apps, k), money(o))}<span class=muted style='font-weight:400'>{e(o['plan'])}</span></td>" for k, o in enumerate(x["est"])) + f"<td class='muted ck'>{x['checked']}</td></tr>" for x in apps)
-    return (size_controls() + "<div class=tw><table class=cmp><thead><tr><th>App</th><th>How AI is billed</th>" + "".join(f"<th data-size='{s['label'].split()[0].lower()}'>{s['label']}<br><span style='font-weight:400'>{s['conv']:,} conv/mo</span></th>" for s in SIZES)
-            + f"<th>Checked</th></tr></thead><tbody>{rows}</tbody></table></div></div>")
+    return (size_controls() + "<div class=tw><table class=cmp><thead><tr><th scope=col>App</th><th scope=col>How AI is billed</th>" + "".join(f"<th scope=col data-size='{s['label'].split()[0].lower()}'>{s['label']}<br><span style='font-weight:400'>{s['conv']:,} conv/mo</span></th>" for s in SIZES)
+            + f"<th scope=col>Checked</th></tr></thead><tbody>{rows}</tbody></table></div></div>")
 
 def sortkey(a):
     t = a["est"][1]["total"]; return (t is None, t if t is not None else 0)
@@ -237,8 +293,8 @@ sordered = sorted(SA, key=ssort)
 def stable(apps):
     rows = "".join(f"<tr><td><a href='{x['slug']}-pricing.html'><b>{e(x['name'])}</b></a><br><span class=muted>{e(x['type'])}</span><br>{sflag(x)}</td><td>{e(x['ai_short'])}<br><span class=muted>Billed on: {e(x['unit'])}</span></td>"
                    + "".join(f"<td class=n data-size='{SSIZES[k]['label'].split()[0].lower()}' data-l='{SSIZES[k]['label'].split()[0]}'>{cell(o, colmax(apps, k), smoney(o))}<span class=muted style='font-weight:400'>{e(o['plan'])}</span></td>" for k, o in enumerate(x["est"])) + f"<td class='muted ck'>{x['checked']}</td></tr>" for x in apps)
-    return (size_controls() + "<div class=tw><table class=cmp><thead><tr><th>App</th><th>How it's billed</th>" + "".join(f"<th data-size='{s['label'].split()[0].lower()}'>{s['label']}<br><span style='font-weight:400'>{s['products']:,} products · {s['orders']:,} orders</span></th>" for s in SSIZES)
-            + f"<th>Checked</th></tr></thead><tbody>{rows}</tbody></table></div></div>")
+    return (size_controls() + "<div class=tw><table class=cmp><thead><tr><th scope=col>App</th><th scope=col>How it's billed</th>" + "".join(f"<th scope=col data-size='{s['label'].split()[0].lower()}'>{s['label']}<br><span style='font-weight:400'>{s['products']:,} products · {s['orders']:,} orders</span></th>" for s in SSIZES)
+            + f"<th scope=col>Checked</th></tr></thead><tbody>{rows}</tbody></table></div></div>")
 SCOMPS = [("searchanise", "boost-ai-search"), ("rebuy", "limespot"), ("doofinder", "algolia"), ("doofinder", "searchanise"), ("searchanise", "fast-simon"), ("searchanise", "shopify-search-discovery"), ("rebuy", "wiser"), ("searchanise", "algolia"), ("searchanise", "rebuy"), ("limespot", "wiser")]
 SALTS = ["searchanise", "klevu", "boost-ai-search", "rebuy", "limespot", "nosto"]
 def sshort(a): return {"shopify-search-discovery": "Shopify Search & Discovery", "searchanise": "Searchanise", "boost-ai-search": "Boost", "fast-simon": "Fast Simon", "wiser": "Wiser", "limespot": "LimeSpot", "rebuy": "Rebuy", "klevu": "Klevu", "nosto": "Nosto"}.get(a["slug"], a["name"])
@@ -686,7 +742,7 @@ for a in A:
     _alts = ("<a href='gorgias-alternatives.html'>compare Gorgias alternatives by real cost</a>" if a["slug"] == "gorgias"
              else "<a href='tidio-alternatives.html'>compare Tidio alternatives by real cost</a>" if a["slug"] == "tidio"
              else "see <a href='gorgias-alternatives.html'>all support apps by real cost</a>")
-    qa = ("<div class=box><b>Short answer:</b> " + _lc(cost_sentence(nm, a, money)) + " "
+    qa = ("<div class='box quick-answer' role='region' aria-label='Quick answer'><b>Short answer:</b> " + _lc(cost_sentence(nm, a, money)) + " "
           + (f"For a medium store, the lowest priced paid support app we track is <a href='{_cheap[0]['slug']}-pricing.html'>{e(short(_cheap[0]))}</a> at {money(_cheap[0]['est'][1])}. " if _cheap else "")
           + f"Run your own volume through the <a href='free-calculator.html'>free calculator</a>, or {_alts}.</div>")
     faq.append((f"Is {nm} worth it?", (f"It depends on volume. At {money(a['est'][1])} a month for a medium store on our assumptions, compare it with" if a['est'][1]['total'] is not None else "It depends on volume. The medium-store bill is not public, so compare the published plans with") + f" the other {len(A)-1} support apps we track and check what your own conversation count would cost."))
@@ -700,7 +756,7 @@ for a in A:
      + faq_html(faq)
      + vendor_badge_box(a["slug"], nm, f"{a['slug']}-pricing.html")
      + f"<h2>Sources</h2><ul class=muted>{srcs}</ul>" + (f"<p>Compare: {rel_html.lstrip(' ·')}</p>" if rel_html else "") + f"<p class=muted>Other apps: {others}</p>{NEWS}",
-     head=ld({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}} for q, ans in faq]}),
+     head=ld({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}} for q, ans in faq]}, webpage(f"{a['slug']}-pricing.html", f"{nm} Pricing 2026: Real Monthly Cost, Plans & Is It Worth It | Stillprice", a["summary"], a["checked"]), crumbs(("Stillprice", "index.html"), ("Support apps", SUPPORT), (f"{nm} pricing", f"{a['slug']}-pricing.html"))),
      footer_checked=a["checked"])
 
 # ---- comparison pages
@@ -716,7 +772,7 @@ for x, y in COMPS:
             lo, hi, ol, oh = (na, nb, oa, ob) if oa["total"] < ob["total"] else (nb, na, ob, oa)
             diff = oh["total"] - ol["total"]
             lines.append(f"<li><b>{s['label']}:</b> {e(lo)} is lower on our assumptions ({money(ol)} vs {money(oh)}, {_aan(diff)} {m(diff)}/mo difference).</li>")
-    rows = "".join(f"<tr><th>{lab}</th><td>{fa_}</td><td>{fb}</td></tr>" for lab, fa_, fb in [
+    rows = "".join(f"<tr><th scope=row>{lab}</th><td>{fa_}</td><td>{fb}</td></tr>" for lab, fa_, fb in [
         ("Type", e(a["type"]), e(b["type"])), ("How AI is billed", e(a.get("ai_short") or a["ai_billing"]), e(b.get("ai_short") or b["ai_billing"])),
         *[(f"{s['label']} ({s['conv']:,} conv)", f"<b>{money(oa)}</b><br><span class=muted>{e(oa['plan'])}</span>", f"<b>{money(ob)}</b><br><span class=muted>{e(ob['plan'])}</span>") for s, oa, ob in zip(SIZES, a["est"], b["est"])],
         ("Free Shopify alternative", e(a.get("free_alt") or "n/a"), e(b.get("free_alt") or "n/a")), ("Checked", a["checked"], b["checked"]),
@@ -724,8 +780,8 @@ for x, y in COMPS:
     _t = f"{na} vs {nb} Pricing 2026: Which Costs Less for a Shopify Store? | Stillprice"
     _d = f"{na} vs {nb}: how each bills for AI, and the estimated monthly cost for small, medium and large Shopify stores side by side. Prices checked {S['updated']}."
     page(cslug(x, y), _t, _d,
-     f"<h1>{e(na)} vs {e(nb)} pricing</h1><p class=lead>How {e(na)} and {e(nb)} bill for AI, and what each would cost the same Shopify store, using official prices checked {hd(S['updated'])}.</p>{HERO_END}<div class=box><b>Short answer:</b><ul>{''.join(lines)}</ul>Try your own numbers in the <a href='free-calculator.html'>free calculator</a>, or <a href='gorgias-alternatives.html'>compare Gorgias alternatives by real cost</a>.</div>{sizes_html}"
-     f"<div class=tw><table class=vs><thead><tr><th></th><th>{e(na)}</th><th>{e(nb)}</th></tr></thead><tbody>{rows}</tbody></table></div><h2>Bottom line on cost</h2><ul>{''.join(lines)}</ul>" + vs_btns({**a, "_n": na}, {**b, "_n": nb}) +
+     f"<h1>{e(na)} vs {e(nb)} pricing</h1><p class=lead>How {e(na)} and {e(nb)} bill for AI, and what each would cost the same Shopify store, using official prices checked {hd(S['updated'])}.</p>{HERO_END}<div class='box quick-answer' role='region' aria-label='Quick answer'><b>Short answer:</b><ul>{''.join(lines)}</ul>Try your own numbers in the <a href='free-calculator.html'>free calculator</a>, or <a href='gorgias-alternatives.html'>compare Gorgias alternatives by real cost</a>.</div>{sizes_html}"
+     f"<div class=tw><table class=vs><thead><tr><th scope=col>Metric</th><th scope=col>{e(na)}</th><th scope=col>{e(nb)}</th></tr></thead><tbody>{rows}</tbody></table></div><h2>Bottom line on cost</h2><ul>{''.join(lines)}</ul>" + vs_btns({**a, "_n": na}, {**b, "_n": nb}) +
      "<p class=muted>Cost is only one factor. Features, channels, integrations and AI quality differ, and your real volume and resolution rate will move these numbers. See the full math on each app's page.</p>" + NEWS,
      head=ld(webpage(cslug(x, y), _t, _d, S["updated"]), crumbs(("Stillprice", "index.html"), ("Support apps", SUPPORT), (f"{na} vs {nb} pricing", cslug(x, y)))))
 
@@ -735,7 +791,7 @@ _t = "Gorgias Alternatives 2026: Real Monthly Cost of 12 AI Support Apps for Sho
 _d = "Gorgias alternatives for Shopify compared on real monthly cost at three store sizes: Tidio, Intercom Fin, Zendesk, HubSpot, Richpanel, Re:amaze, Freshdesk, Zipchat, Chatty, Merrows and Shopify Inbox."
 page("gorgias-alternatives.html", _t, _d,
  f"<h1>Gorgias alternatives, compared on real cost</h1><p class=lead>On our assumptions, Gorgias costs about <b>{money(BY['gorgias']['est'][0])}</b> a month for a small store, <b>{money(BY['gorgias']['est'][1])}</b> for a medium store and <b>{money(BY['gorgias']['est'][2])}</b> for a large one (<a href='gorgias-pricing.html'>see the math</a>). Here is how the alternatives compare for the same store.</p>{HERO_END}"
- f"{sizes_html}{table(alts)}<p class=muted>Some of these are full helpdesks, and others (Zipchat, Chatty, Merrows, Shopify Inbox) are chat/AI layers only. Compare like with like. <a href='methodology.html'>How we calculate</a>.</p>"
+ f"<div class='box quick-answer' role='region' aria-label='Quick answer'><b>Quick answer:</b> On our assumptions, {e('Gorgias')} costs {money(BY['gorgias']['est'][0])} (small), {money(BY['gorgias']['est'][1])} (medium), and {money(BY['gorgias']['est'][2])} (large) a month. Among {len(alts)} alternatives we track, the lowest-priced paid option for a medium store is <a href='{next(o for o in alts if o['model']!='free' and o['est'][1]['total'] is not None)['slug']}-pricing.html'>{e(short(next(o for o in alts if o['model']!='free' and o['est'][1]['total'] is not None)))}</a> at {money(next(o for o in alts if o['model']!='free' and o['est'][1]['total'] is not None)['est'][1])}/mo, and Shopify Inbox is free ($0/mo).</div>" + f"{sizes_html}{table(alts)}<p class=muted>Some of these are full helpdesks, and others (Zipchat, Chatty, Merrows, Shopify Inbox) are chat/AI layers only. Compare like with like. <a href='methodology.html'>How we calculate</a>.</p>"
  + vs_btns({**BY["gorgias"], "_n": "Gorgias"})
  + "<p class=muted>Gorgias is an affiliate app for us. Official pricing links go straight to the vendor. The labelled affiliate link is separate, and affiliate status never changes a verdict or the sort order.</p>"
  + NEWS,
@@ -747,7 +803,7 @@ _tt = f"Tidio Alternatives 2026: Real Monthly Cost of {len(talts)} AI Support Ap
 _td = "Tidio Lyro alternatives for Shopify compared on real monthly cost at three store sizes: Gorgias, Intercom Fin, Zendesk, HubSpot, Richpanel, Re:amaze, Freshdesk, Zipchat, Chatty, Aide, Merrows and Shopify Inbox."
 page("tidio-alternatives.html", _tt, _td,
  f"<h1>Tidio alternatives, compared on real cost</h1><p class=lead>On our assumptions, Tidio (with Lyro AI) costs about <b>{money(BY['tidio']['est'][0])}</b> a month for a small store, <b>{money(BY['tidio']['est'][1])}</b> for a medium store, and <b>{money(BY['tidio']['est'][2])}</b> for a large store (<a href='tidio-pricing.html'>see the math</a>). Here is how the alternatives compare for the same store.</p>{HERO_END}"
- f"{sizes_html}{table(talts)}<p class=muted>Some of these are full helpdesks, and others (Zipchat, Chatty, Aide, Merrows, Shopify Inbox) are chat or AI layers only. Compare like with like. <a href='methodology.html'>How we calculate</a>.</p>"
+ f"<div class='box quick-answer' role='region' aria-label='Quick answer'><b>Quick answer:</b> On our assumptions, {e('Tidio')} costs {money(BY['tidio']['est'][0])} (small), {money(BY['tidio']['est'][1])} (medium), and {money(BY['tidio']['est'][2])} (large) a month. Among {len(talts)} alternatives we track, the lowest-priced paid option for a medium store is <a href='{next(o for o in talts if o['model']!='free' and o['est'][1]['total'] is not None)['slug']}-pricing.html'>{e(short(next(o for o in talts if o['model']!='free' and o['est'][1]['total'] is not None)))}</a> at {money(next(o for o in talts if o['model']!='free' and o['est'][1]['total'] is not None)['est'][1])}/mo, and Shopify Inbox is free ($0/mo).</div>" + f"{sizes_html}{table(talts)}<p class=muted>Some of these are full helpdesks, and others (Zipchat, Chatty, Aide, Merrows, Shopify Inbox) are chat or AI layers only. Compare like with like. <a href='methodology.html'>How we calculate</a>.</p>"
  + vs_btns({**BY["tidio"], "_n": "Tidio"})
  + NEWS,
  head=ld(webpage("tidio-alternatives.html", _tt, _td, S["updated"]), crumbs(("Stillprice", "index.html"), ("Support apps", SUPPORT), ("Tidio alternatives", "tidio-alternatives.html"))))
@@ -759,7 +815,7 @@ _zt = f"Zendesk Alternatives 2026: Real Monthly Cost of {len(zalts)} AI Support 
 _zd = "Zendesk AI alternatives for Shopify compared on real monthly cost at three store sizes: Gorgias, Tidio, Intercom Fin, Freshdesk, Re:amaze, Richpanel, Chatty, Zipchat, Aide, Merrows and Shopify Inbox."
 page("zendesk-alternatives.html", _zt, _zd,
  f"<h1>Zendesk alternatives, compared on real cost</h1><p class=lead>On our assumptions, Zendesk (with AI agents) costs about <b>{money(BY['zendesk']['est'][0])}</b> a month for a small store, <b>{money(BY['zendesk']['est'][1])}</b> for a medium store, and <b>{money(BY['zendesk']['est'][2])}</b> for a large store (<a href='zendesk-pricing.html'>see the math</a>). Here is how the alternatives compare for the same store.</p>{HERO_END}"
- f"{sizes_html}{table(zalts)}<p class=muted>Some of these are full helpdesks, and others (Zipchat, Chatty, Aide, Merrows, Shopify Inbox) are chat or AI layers only. Compare like with like. <a href='methodology.html'>How we calculate</a>.</p>"
+ f"<div class='box quick-answer' role='region' aria-label='Quick answer'><b>Quick answer:</b> On our assumptions, {e('Zendesk')} costs {money(BY['zendesk']['est'][0])} (small), {money(BY['zendesk']['est'][1])} (medium), and {money(BY['zendesk']['est'][2])} (large) a month. Among {len(zalts)} alternatives we track, the lowest-priced paid option for a medium store is <a href='{next(o for o in zalts if o['model']!='free' and o['est'][1]['total'] is not None)['slug']}-pricing.html'>{e(short(next(o for o in zalts if o['model']!='free' and o['est'][1]['total'] is not None)))}</a> at {money(next(o for o in zalts if o['model']!='free' and o['est'][1]['total'] is not None)['est'][1])}/mo, and Shopify Inbox is free ($0/mo).</div>" + f"{sizes_html}{table(zalts)}<p class=muted>Some of these are full helpdesks, and others (Zipchat, Chatty, Aide, Merrows, Shopify Inbox) are chat or AI layers only. Compare like with like. <a href='methodology.html'>How we calculate</a>.</p>"
  + vs_btns({**BY["zendesk"], "_n": "Zendesk"})
  + NEWS,
  head=ld(webpage("zendesk-alternatives.html", _zt, _zd, S["updated"]), crumbs(("Stillprice", "index.html"), ("Support apps", SUPPORT), ("Zendesk alternatives", "zendesk-alternatives.html"))))
@@ -770,7 +826,7 @@ _it = f"Intercom Fin Alternatives 2026: Real Monthly Cost of {len(ialts)} AI Sup
 _id = "Intercom Fin alternatives for Shopify compared on real monthly cost at three store sizes: Gorgias, Zendesk, Tidio, Freshdesk, Re:amaze, Richpanel, Chatty, Zipchat, Aide, Merrows and Shopify Inbox."
 page("intercom-fin-alternatives.html", _it, _id,
  f"<h1>Intercom Fin alternatives, compared on real cost</h1><p class=lead>On our assumptions, Intercom (with Fin AI Agent) costs about <b>{money(BY['intercom-fin']['est'][0])}</b> a month for a small store, <b>{money(BY['intercom-fin']['est'][1])}</b> for a medium store, and <b>{money(BY['intercom-fin']['est'][2])}</b> for a large store (<a href='intercom-fin-pricing.html'>see the math</a>). Here is how the alternatives compare for the same store.</p>{HERO_END}"
- f"{sizes_html}{table(ialts)}<p class=muted>Some of these are full helpdesks, and others (Zipchat, Chatty, Aide, Merrows, Shopify Inbox) are chat or AI layers only. Compare like with like. <a href='methodology.html'>How we calculate</a>.</p>"
+ f"<div class='box quick-answer' role='region' aria-label='Quick answer'><b>Quick answer:</b> On our assumptions, {e('Intercom Fin')} costs {money(BY['intercom-fin']['est'][0])} (small), {money(BY['intercom-fin']['est'][1])} (medium), and {money(BY['intercom-fin']['est'][2])} (large) a month. Among {len(ialts)} alternatives we track, the lowest-priced paid option for a medium store is <a href='{next(o for o in ialts if o['model']!='free' and o['est'][1]['total'] is not None)['slug']}-pricing.html'>{e(short(next(o for o in ialts if o['model']!='free' and o['est'][1]['total'] is not None)))}</a> at {money(next(o for o in ialts if o['model']!='free' and o['est'][1]['total'] is not None)['est'][1])}/mo, and Shopify Inbox is free ($0/mo).</div>" + f"{sizes_html}{table(ialts)}<p class=muted>Some of these are full helpdesks, and others (Zipchat, Chatty, Aide, Merrows, Shopify Inbox) are chat or AI layers only. Compare like with like. <a href='methodology.html'>How we calculate</a>.</p>"
  + vs_btns({**BY["intercom-fin"], "_n": "Intercom Fin"})
  + NEWS,
  head=ld(webpage("intercom-fin-alternatives.html", _it, _id, S["updated"]), crumbs(("Stillprice", "index.html"), ("Support apps", SUPPORT), ("Intercom Fin alternatives", "intercom-fin-alternatives.html"))))
@@ -828,13 +884,13 @@ for a in SA:
     faq = [(f"How much does {nm} cost per month?", cost_sentence(nm, a, smoney, html=False, billing=False) + f" Prices checked {a['checked']}."),
            (f"How does {nm} charge?", a["ai_billing"])]
     if a["slug"] == "searchanise":
-        qa = ("<div class=box><b>Short answer:</b> on our assumptions, Searchanise costs $19 a month for a small store, $39 for a medium store and $139 for a large store. "
+        qa = ("<div class='box quick-answer' role='region' aria-label='Quick answer'><b>Short answer:</b> on our assumptions, Searchanise costs $19 a month for a small store, $39 for a medium store and $139 for a large store. "
               "You pay by product count only, so search traffic does not change the bill. Compare it with the free "
               "<a href='shopify-search-discovery-pricing.html'>Shopify Search & Discovery</a>, or see "
               "<a href='searchanise-alternatives.html'>Searchanise alternatives</a>.</div>")
         plus_note = "<p>Shopify Plus stores pay $49/mo for Basic ($492/year), not $19. These estimates use standard-store prices.</p>"
     else:
-        qa = ("<div class=box><b>Short answer:</b> " + _lc(cost_sentence(nm, a, smoney, billing=False)) + " "
+        qa = ("<div class='box quick-answer' role='region' aria-label='Quick answer'><b>Short answer:</b> " + _lc(cost_sentence(nm, a, smoney, billing=False)) + " "
               + ({"quote": "It is sold by quote only. ", "free": "It is free. "}.get(a['unit'].lower()) or f"It bills on {e(a['unit'][:1].lower() + a['unit'][1:])}. ") + ("" if a["model"] == "free" else "Compare it with the free <a href='shopify-search-discovery-pricing.html'>Shopify Search & Discovery</a>.") + "</div>")
         plus_note = ""
     page(f"{a['slug']}-pricing.html", f"{nm} Pricing 2026: Plans & Real Monthly Cost for Shopify Stores | Stillprice",
@@ -847,7 +903,7 @@ for a in SA:
      + faq_html(faq)
      + vendor_badge_box(a["slug"], nm, f"{a['slug']}-pricing.html")
      + f"<h2>Sources</h2><ul class=muted>{srcs}</ul>" + (f"<p>Compare: {rel_html.lstrip(' ·')}</p>" if rel_html else "") + f"<p class=muted>Other search & recommendation apps: {others}</p>{NEWS}",
-     head=ld({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}} for q, ans in faq]}),
+     head=ld({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}} for q, ans in faq]}, webpage(f"{a['slug']}-pricing.html", f"{nm} Pricing 2026: Real Monthly Cost for Shopify | Stillprice", a["summary"], a["checked"]), crumbs(("Stillprice", "index.html"), ("Search & recommendations", SLAND), (f"{nm} pricing", f"{a['slug']}-pricing.html"))),
      footer_checked=a["checked"])
 
 # ---- search comparison pages
@@ -860,7 +916,7 @@ for x, y in SCOMPS:
         else:
             lo, hi, ol, oh = (na, nb, oa, ob) if oa["total"] < ob["total"] else (nb, na, ob, oa)
             lines.append(f"<li><b>{s['label']}:</b> {e(lo)} is lower on our assumptions ({smoney(ol)} vs {smoney(oh)}, a {m(round(oh['total']-ol['total'],2))}/mo difference).</li>")
-    rows = "".join(f"<tr><th>{lab}</th><td>{fa_}</td><td>{fb}</td></tr>" for lab, fa_, fb in [
+    rows = "".join(f"<tr><th scope=row>{lab}</th><td>{fa_}</td><td>{fb}</td></tr>" for lab, fa_, fb in [
         ("Type", e(a["type"]), e(b["type"])), ("Billed on", e(a["unit"]), e(b["unit"])), ("How it's billed", e(a["ai_billing"]), e(b["ai_billing"])),
         *[(f"{s['label']}", f"<b>{smoney(oa)}</b><br><span class=muted>{e(oa['plan'])}</span>", f"<b>{smoney(ob)}</b><br><span class=muted>{e(ob['plan'])}</span>") for s, oa, ob in zip(SSIZES, a["est"], b["est"])],
         ("Free Shopify alternative", e(a["free_alt"]), e(b["free_alt"])), ("Checked", a["checked"], b["checked"]),
@@ -868,8 +924,8 @@ for x, y in SCOMPS:
     _t = f"{na} vs {nb} Pricing (2026): Real Monthly Cost for Shopify Stores | Stillprice"
     _d = f"{na} vs {nb}: what each bills on, and the estimated monthly cost for small, medium and large Shopify stores side by side. Prices checked {S['updated']}."
     page(cslug(x, y), _t, _d,
-     f"<p class=crumb><a href='{SLAND}'>Search & recommendations</a> › Comparison</p><h1>{e(na)} vs {e(nb)} pricing</h1><p class=lead>{e(na)} bills on {e(a['unit'].lower())}; {e(nb)} bills on {e(b['unit'].lower())}. Here's what each would cost the same Shopify store, using official prices checked {S['updated']}.</p>{HERO_END}{ssizes_html}"
-     f"<div class=tw><table class=vs><thead><tr><th></th><th>{e(na)}</th><th>{e(nb)}</th></tr></thead><tbody>{rows}</tbody></table></div><h2>Bottom line on cost</h2><ul>{''.join(lines)}</ul>" + vs_btns({**a, "_n": na}, {**b, "_n": nb}) +
+     f"<p class=crumb><a href='{SLAND}'>Search & recommendations</a> › Comparison</p><h1>{e(na)} vs {e(nb)} pricing</h1><p class=lead>{e(na)} bills on {e(a['unit'].lower())}; {e(nb)} bills on {e(b['unit'].lower())}. Here's what each would cost the same Shopify store, using official prices checked {S['updated']}.</p>{HERO_END}<div class='box quick-answer' role='region' aria-label='Quick answer'><b>Quick answer:</b><ul>{''.join(lines)}</ul></div>{ssizes_html}"
+     f"<div class=tw><table class=vs><thead><tr><th scope=col>Metric</th><th scope=col>{e(na)}</th><th scope=col>{e(nb)}</th></tr></thead><tbody>{rows}</tbody></table></div><h2>Bottom line on cost</h2><ul>{''.join(lines)}</ul>" + vs_btns({**a, "_n": na}, {**b, "_n": nb}) +
      "<p class=muted>Cost is only one factor. Features, merchandising controls, AI quality and integrations differ, and your real catalog, traffic and orders will move these numbers. See the full math on each app's page.</p>" + NEWS,
      head=ld(webpage(cslug(x, y), _t, _d, S["updated"]), crumbs(("Stillprice", "index.html"), ("Search & recommendations", SLAND), (f"{na} vs {nb} pricing", cslug(x, y)))))
 
@@ -881,6 +937,7 @@ for x in SALTS:
     _d = f"{na} alternatives for Shopify compared on real monthly cost at three store sizes: Searchanise, Fast Simon, Doofinder, Algolia, Wiser, LimeSpot, Rebuy, Nosto and the free Shopify Search & Discovery."
     page(f"{x}-alternatives.html", _t, _d,
      f"<p class=crumb><a href='{SLAND}'>Search & recommendations</a> › Alternatives</p><h1>{e(na)} alternatives, compared on real cost</h1><p class=lead>For reference, {e(na)} comes out at {ref} on our assumptions (<a href='{x}-pricing.html'>see the math</a>). Here's how the alternatives price out for the same store.</p>{HERO_END}"
+     f"<div class='box quick-answer' role='region' aria-label='Quick answer'><b>Quick answer:</b> On our assumptions, {e(na)} comes out at {ref}. Among {len(alts)} alternatives we track, the lowest-priced paid option for a medium store is <a href='{next(o for o in alts if o['model']!='free' and o['est'][1]['total'] is not None)['slug']}-pricing.html'>{e(sshort(next(o for o in alts if o['model']!='free' and o['est'][1]['total'] is not None)))}</a> at {smoney(next(o for o in alts if o['model']!='free' and o['est'][1]['total'] is not None)['est'][1])}/mo, and <a href='shopify-search-discovery-pricing.html'>Shopify Search &amp; Discovery</a> is free ($0/mo).</div>"
      f"{ssizes_html}{stable(alts)}<p class=muted>Some of these are search & filter apps, and others (Wiser, LimeSpot, Rebuy) focus on recommendations and upsells. Compare like with like. <a href='methodology.html#search'>How we calculate</a>.</p>"
      + (vs_btns({**a, "_n": na}) + f"<p class=muted>{e(na)} is an affiliate app for us. Official pricing links go straight to the vendor. The labelled affiliate link is separate, and affiliate status never changes a verdict or the sort order.</p>" if a.get("affiliate_url") else "")
      + NEWS,
@@ -1068,14 +1125,15 @@ page("free-calculator.html", _fct, _fcd,
 <div class="calc box" data-track-event="calculator_interact" data-track-app="free-calculator"><div class=cin>
 <label for=c-conv>Support conversations a month</label><div class=crange><input id=c-slide type=range min=50 max=10000 step=50 value=1000 aria-label="Conversations a month"><input id=c-conv type=number min=1 max=100000 value=1000 inputmode=numeric></div>
 <div class=cpair><div><label for=c-seats>Agent seats</label><input id=c-seats type=number min=1 max=100 value=2 inputmode=numeric></div><div><label for=c-rate>Share handled by AI (%)</label><input id=c-rate type=number min=0 max=100 value={int(RATE*100)} inputmode=numeric></div></div></div>
-<div id=c-head class=chead></div></div>
+<div id=c-head class=chead></div>
+<div id=c-receipt-bar class=receipt-bar><label for=rc-app>Receipt app:</label><select id=rc-app aria-label="Choose app for receipt"></select><button id=rc-download type=button class="btn light sm" data-track-event="receipt_download" data-track-app="free-calculator">Download Real Bill Receipt (PNG)</button><button id=rc-copy type=button class="btn alt sm" data-track-event="receipt_copy" data-track-app="free-calculator">Copy Share Text</button><span id=rc-msg class=receipt-msg role=status aria-live=polite></span></div></div>
 <div class="gate box" id=c-gate><h2 style="margin-top:0">Get the full breakdown and the weekly price check</h2><p>Enter your email to see every app's bill with the math, plus the spreadsheet. You will also get The Ledger, our free weekly email on Substack when prices change. Unsubscribe anytime.</p>
 <form id=c-form class=cform novalidate><input id=c-email type=email required placeholder="you@store.com" autocomplete=email aria-label="Email"><button class="btn light" type=submit>Show the full breakdown <span class=arr>→</span></button></form><p id=c-err class=muted role=alert></p>
 <p class=muted style="font-size:14px">Substack opens in a new tab to confirm your subscription. We never see or share your email beyond that.</p></div>
 <div id=c-full><h2>Every app, cheapest first</h2><p class=muted>Tap an app to see the math. List prices, monthly billing unless noted. Prices checked by hand {_asof}. Not public means the vendor does not publish a price at that size.</p><div id=c-rows class=crows></div>
 <p style="margin-top:18px"><a class="btn light" href="downloads/Stillprice-AI-Support-Cost-Calculator-LITE.xlsx" data-umami-event="lite-download" download>Download the spreadsheet <span class=arr>→</span></a></p></div>
 <p class=muted>Assumes every AI touched conversation is billed (resolution based apps may bill less). Taxes, setup and add-ons not included. See <a href="methodology.html">how we calculate</a>. Comparing email &amp; SMS? Try the <a href="klaviyo-cost-calculator.html">Klaviyo cost calculator</a>.</p>
-<script>window.SP_APPS={json.dumps(_capps)};</script><script src="calc.js" defer></script>
+<script>window.SP_APPS={json.dumps(_capps)};</script><script src="receipt.js" defer></script><script src="calc.js" defer></script>
 """ + NEWS,
  head=ld({"@context": "https://schema.org", "@type": "WebApplication", "name": "Stillprice AI Support Cost Calculator", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": curl("free-calculator.html"), "description": _fcd, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Stillprice", "url": S["base_url"] + "/"}}, crumbs(("Stillprice", "index.html"), ("Free calculator", "free-calculator.html"))))
 
@@ -1159,13 +1217,22 @@ _llms += [
 for _x in ES:
     _llms.append(f"- [{_x['title']}]({S['base_url']}/{efn(_x)[:-5]}) ({_x['date']})")
 (O / "llms.txt").write_text("\n".join(_llms) + "\n")
-(O / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {S['base_url']}/sitemap.xml\nSitemap: {S['base_url']}/sitemap.txt\n")
+(O / "robots.txt").write_text(
+    "User-agent: GPTBot\nAllow: /\n\n"
+    "User-agent: OAI-SearchBot\nAllow: /\n\n"
+    "User-agent: ClaudeBot\nAllow: /\n\n"
+    "User-agent: PerplexityBot\nAllow: /\n\n"
+    "User-agent: Google-Extended\nAllow: /\n\n"
+    "User-agent: *\nAllow: /\n\n"
+    f"Sitemap: {S['base_url']}/sitemap.xml\n"
+    f"Sitemap: {S['base_url']}/sitemap.txt\n"
+)
 (O / ".nojekyll").write_text("")
 print("built", len(PAGES), "pages")
 
 # Shared design assets are sources, not disposable generated output.
 import shutil
-for asset in ("table-sizes.js", "track.js", "og-default.jpg", "hero-statue.jpg"):
+for asset in ("table-sizes.js", "track.js", "receipt.js", "og-default.jpg", "hero-statue.jpg"):
     shutil.copyfile(R / "assets" / asset, O / asset)
 ess_dir = R / "assets" / "essays"
 if ess_dir.is_dir():

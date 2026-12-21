@@ -618,5 +618,60 @@ class DesignTests(unittest.TestCase):
                 broken.append((page_path.name, url))
         self.assertEqual(broken, [], f'Broken internal links/assets: {broken[:10]}')
 
+    def test_geo_robots_quick_answers_and_internal_links(self):
+        robots = (ROOT / 'site' / 'robots.txt').read_text()
+        for bot in ('GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended', '*'):
+            self.assertIn(f'User-agent: {bot}\nAllow: /', robots)
+        self.assertIn('Sitemap: https://stillprice.com/sitemap.xml', robots)
+
+        site = ROOT / 'site'
+        htmls = sorted(site.glob('*.html'))
+        app_pages = [p for p in htmls if p.name.endswith('-pricing.html') and '-vs-' not in p.name]
+        vs_pages = [p for p in htmls if '-vs-' in p.name and p.name.endswith('-pricing.html')]
+        alt_pages = [p for p in htmls if p.name.endswith('-alternatives.html')]
+        self.assertEqual(len(app_pages), 29)
+        self.assertEqual(len(vs_pages), 29)
+        self.assertEqual(len(alt_pages), 13)
+
+        for p in app_pages + vs_pages + alt_pages:
+            t = p.read_text()
+            self.assertIn('box quick-answer', t, p.name)
+            self.assertIn('<table', t, p.name)
+            self.assertIn('"@type": "BreadcrumbList"', t, p.name)
+            m = re.search(r'<main[^>]*>(.*?)</main>', t, re.S)
+            self.assertIsNotNone(m, p.name)
+            body = m.group(1)
+            self.assertIn('box related-links', body, p.name)
+            self.assertIn('/price-moves', body, p.name)
+            self.assertTrue(
+                ('/free-calculator' in body) or ('/klaviyo-cost-calculator' in body),
+                p.name,
+            )
+            self.assertTrue(
+                any(h in body for h in ('/shopify-ai-support-apps', '/shopify-ai-search-apps', '/shopify-ai-email-sms-apps')),
+                p.name,
+            )
+
+    def test_real_bill_receipt_export(self):
+        receipt_js = (ROOT / 'site' / 'receipt.js').read_text()
+        self.assertIn('createElement("canvas")', receipt_js)
+        self.assertIn('receipt_download', receipt_js)
+        self.assertIn('receipt_copy', receipt_js)
+        self.assertNotIn('https://cdn.', receipt_js)
+        self.assertNotIn('unpkg.com', receipt_js)
+
+        fc = self.read('free-calculator.html')
+        self.assertIn('<script src="receipt.js" defer></script>', fc)
+        self.assertIn('Download Real Bill Receipt (PNG)', fc)
+        self.assertIn('Copy Share Text', fc)
+        self.assertIn('data-track-event="receipt_download"', fc)
+        self.assertIn('id=rc-app', fc)
+
+        kc = self.read('klaviyo-cost-calculator.html')
+        self.assertIn('<script src="receipt.js" defer></script>', kc)
+        self.assertIn('Download Real Bill Receipt (PNG)', kc)
+        self.assertIn('Copy Share Text', kc)
+        self.assertIn('data-track-event="receipt_download"', kc)
+
 if __name__ == '__main__':
     unittest.main()

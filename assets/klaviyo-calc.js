@@ -140,6 +140,40 @@ function render(){
     }
   ];
 
+  window.__spKlaviyoReceiptSpec = function () {
+    var senderLabel = sender === 'shortcode' ? 'Short Code' : 'Toll-Free';
+    var inputsLine = n(profiles) + ' active profiles · ' + n(texts) + ' US SMS/mo · ' + senderLabel;
+    var kTotalStr = kTotal === null ? 'Not public' : (em(kTotal) + '/mo');
+    var kSmsStr = ks.cost === null ? 'Exceeds public tier' : ('+' + em(ks.cost) + '/mo');
+    var diff = kTotal === null ? null : (kTotal - oTotal);
+    var savingsBadge = diff === null ? ('Omnisend is ' + em(oTotal) + '/mo') : (diff > 0 ? ('Omnisend saves ' + em(diff) + '/mo') : (diff < 0 ? ('Klaviyo is ' + em(-diff) + '/mo lower') : 'Klaviyo and Omnisend tie'));
+    var shareText = 'Klaviyo (' + (kPlan === 'marketing' ? 'Marketing' : 'Email') + '): ' + em(kEmail) + '/mo email' + (ks.cost !== null ? (' + ' + em(ks.cost) + '/mo US SMS -> ' + em(kTotal) + '/mo real bill') : ' (SMS above public tier)') + ' at ' + inputsLine + '. Omnisend (' + oPlanName + '): ' + em(oTotal) + '/mo. Calculated on https://stillprice.com/klaviyo-cost-calculator';
+    return {
+      calculator: 'klaviyo-cost-calculator',
+      trackApp: 'klaviyo',
+      filename: 'stillprice-klaviyo-receipt-' + profiles + 'profiles-' + texts + 'sms',
+      title: 'Klaviyo Real Bill Receipt (Email + US SMS)',
+      inputsLine: inputsLine,
+      primaryLabel: 'Klaviyo · ' + (kPlan === 'marketing' ? 'Marketing plan' : 'Email plan'),
+      primaryApp: 'Klaviyo',
+      baseLabel: 'Email plan (' + n(profiles) + ' profiles)',
+      baseAmount: em(kEmail) + '/mo',
+      overageLabel: 'US SMS spend (' + n(texts) + ' texts)',
+      overageAmount: kSmsStr,
+      realTotal: kTotalStr,
+      primaryNote: 'Checked ' + D.klaviyo.checked + ' · regular list prices (USD)',
+      compareLabel: 'Like-for-like alternative',
+      compareApp: 'Omnisend (' + (texts > 0 ? 'Pro + US SMS' : 'Standard') + ')',
+      compareTotal: em(oTotal) + '/mo',
+      comparePlan: oPlanName + ' at ' + n(profiles) + ' contacts',
+      savingsBadge: savingsBadge,
+      secondaryLine: texts > 0 ? ('Postscript SMS only (' + pb.plan + '): ' + em(pb.total) + '/mo incl. avg US carrier fees (no email).') : 'Add US SMS volume to compare Postscript (SMS only).',
+      verifiedLine: 'Verified vendor prices (USD, monthly list prices) · checked ' + D.klaviyo.checked,
+      urlStamp: 'stillprice.com/klaviyo-cost-calculator',
+      shareText: shareText
+    };
+  };
+
   $('kc-rows').innerHTML=rows.map(function(r,idx){
     return '<details class=crow'+(idx===0?' open':'')+'><summary><span class=cn>'+esc(r.name)+'</span><span class=cp>'+esc(r.plan)+'</span><b class=ct>'+r.total+'</b></summary><ul>'+r.math.map(function(l){return '<li>'+esc(l)+'</li>';}).join('')+'</ul><p class=muted style="margin:6px 0 0;font-size:14px"><a href="'+esc(r.detail)+'">Full breakdown</a> · <a href="'+esc(r.url)+'" rel="nofollow noopener" target="_blank">Official pricing</a> · checked '+esc(r.checked)+'</p></details>';
   }).join('');
@@ -149,6 +183,9 @@ document.addEventListener('DOMContentLoaded',function(){
   ['kc-profiles','kc-plan','kc-sender'].forEach(function(id){$(id).addEventListener('change',render);});
   $('kc-slide').addEventListener('input',function(){$('kc-sms').value=this.value;render();});
   $('kc-sms').addEventListener('input',function(){$('kc-slide').value=this.value;render();});
+  var dl=$('kc-rc-download'),cp=$('kc-rc-copy'),msg=$('kc-rc-msg');
+  if(dl)dl.addEventListener('click',function(){if(window.__spKlaviyoReceiptSpec&&window.StillpriceReceipt)window.StillpriceReceipt.download(window.__spKlaviyoReceiptSpec());});
+  if(cp)cp.addEventListener('click',function(){if(window.__spKlaviyoReceiptSpec&&window.StillpriceReceipt)window.StillpriceReceipt.copyText(window.__spKlaviyoReceiptSpec(),msg);});
   render();
 });
 })();
