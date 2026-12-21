@@ -19,6 +19,7 @@ Last updated: 2026-12-14
 - [Klaviyo Cost Calculator](https://stillprice.com/klaviyo-cost-calculator): Interactive calculator for Klaviyo vs Omnisend vs Postscript
 - [Essays & The Ledger](https://stillprice.com/essays): Deep-dive pricing analyses and newsletter archive
 - [Price Moves](https://stillprice.com/price-moves): Dated log of verified vendor price changes
+- [Shopify App Price Index (December 2026)](https://stillprice.com/price-index): Real small, medium and large monthly bills for all 29 tracked Shopify AI apps, free to cite
 - [Methodology](https://stillprice.com/methodology): Store sizes, assumptions, and formulas
 - [Disclosure](https://stillprice.com/disclosure): Affiliate and editorial independence policy
 
