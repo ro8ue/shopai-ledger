@@ -230,7 +230,7 @@ def page(fn, title, desc, body, head="", footer_checked=None, og_image=None):
 <header class="top"><div class="wrap"><a class="logo" href="index.html" aria-label="Stillprice home"><span>Stillprice</span></a><nav class="main" aria-label="Main">{nav}</nav><a class="btn light sm" href="{'#newsletter' if news else 'index.html#newsletter'}">Subscribe</a></div></header>
 {hero}<main class="wrap">{rest}</main>{_eb(NEWS) if news else ""}
 <footer class="site"><div class="wrap"><div><a class="logo" href="index.html"><span>Stillprice</span></a><p>Stillprice is independent and not owned by Shopify or any app listed. Some links are affiliate links, and they never change a verdict. Prices are in USD, checked by hand on the date shown, and can change at any time. Always confirm on the vendor's site.</p></div>
-<div class="links"><a href="gorgias-alternatives.html">Gorgias alternatives</a><a href="principles.html">Our principles</a><a href="price-moves.html">Price moves</a><a href="price-index.html">Price Index</a><a href="methodology.html">How we calculate</a><a href="disclosure.html">Affiliate disclosure</a><a href="changelog.html">Change log</a><a href="free-calculator.html">Free cost calculator</a><a href="https://stillprice.substack.com/subscribe">Weekly email signup</a><a href="advertise.html">Advertise / get listed</a><a href="mailto:{S['contact']}?subject=Stillprice%20correction">Report a wrong price</a></div>
+<div class="links"><a href="gorgias-alternatives.html">Gorgias alternatives</a><a href="principles.html">Our principles</a><a href="price-moves.html">Price moves</a><a href="price-index.html">Price Index</a><a href="mcp.html">MCP server</a><a href="methodology.html">How we calculate</a><a href="disclosure.html">Affiliate disclosure</a><a href="changelog.html">Change log</a><a href="free-calculator.html">Free cost calculator</a><a href="https://stillprice.substack.com/subscribe">Weekly email signup</a><a href="advertise.html">Advertise / get listed</a><a href="mailto:{S['contact']}?subject=Stillprice%20correction">Report a wrong price</a></div>
 <div class="base"><span>Prices checked {hd(footer_checked or S['updated'])}</span><a href="#">Back to top ↑</a></div></div></footer></body></html>"""))
 
 # Newsletter: Substack signup (stillprice.substack.com) inside the cream .news .embed card.
@@ -1151,6 +1151,7 @@ _audit_path.write_text(_audit)
 
 exec(open(R / "build_emailsms.py").read())  # Email & SMS category
 exec(open(R / "build_priceindex.py").read())  # /price-index (December 2026 Shopify App Price Index)
+exec(open(R / "build_mcp_page.py").read())  # /mcp (human-facing page for the read-only MCP server; needs node to read the tool schemas)
 (O / "style.css").write_text(CSS)
 (O / "favicon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#0c0c0c"/><rect x="7" y="9" width="18" height="2.6" rx="1.3" fill="#f3efe6"/><rect x="7" y="14.7" width="11.5" height="2.6" rx="1.3" fill="#f3efe6"/><rect x="7" y="20.4" width="14.5" height="2.6" rx="1.3" fill="#f3efe6" fill-opacity=".55"/></svg>')
 (O / "404.html").write_text(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Not found | Stillprice</title><meta name="robots" content="noindex"><link rel="icon" href="/favicon.svg" type="image/svg+xml">{FONTS}<link rel="stylesheet" href="/style.css">{ANALYTICS}</head><body><section class="hero"><div class="wrap"><p class="eyebrow">( 404 )</p><h1>Page not <em>found</em></h1><p style="margin:0"><a class="btn light" href="/">Go to the Stillprice comparison</a></p></div></section></body></html>')
@@ -1180,6 +1181,7 @@ _llms = [
     f"- [Essays & The Ledger]({S['base_url']}/essays): Deep-dive pricing analyses and newsletter archive",
     f"- [Price Moves]({S['base_url']}/price-moves): Dated log of verified vendor price changes",
     f"- [Shopify App Price Index (December 2026)]({S['base_url']}/price-index): Real small, medium and large monthly bills for all 29 tracked Shopify AI apps, free to cite",
+    f"- [Stillprice MCP Server]({S['base_url']}/mcp): Free, read-only MCP server (endpoint {S['base_url']}/api/mcp, no API key) with verified pricing for {len(A)+len(SA)+3} Shopify apps; connect Claude, Cursor, ChatGPT or any MCP client",
     f"- [Methodology]({S['base_url']}/methodology): Store sizes, assumptions, and formulas",
     f"- [Disclosure]({S['base_url']}/disclosure): Affiliate and editorial independence policy",
     "",

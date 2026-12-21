@@ -46,6 +46,28 @@ await t("GET discovery/health describes the server and its 3 tools", async () =>
 await t("GET asking only for text/event-stream gets 405 (no SSE stream offered)", async () => {
   const res = await fetch(URL_, { headers: { accept: "text/event-stream" } }); assert.equal(res.status, 405);
 });
+await t("GET /api/mcp with Accept */* (curl), application/json, no Accept or ?format=json keeps the 200 JSON discovery payload", async () => {
+  const BROWSER = "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8";
+  for (const [label, url, headers] of [
+    ["*/*", URL_, { accept: "*/*" }], ["application/json", URL_, { accept: "application/json" }], ["json before html", URL_, { accept: "application/json, text/html" }],
+    ["event-stream + json", URL_, { accept: "application/json, text/event-stream" }], ["no Accept header", URL_, {}],
+    ["browser Accept + ?format=json", URL_ + "?format=json", { accept: BROWSER }],
+  ]) {
+    const res = await fetch(url, { headers, redirect: "manual" }); assert.equal(res.status, 200, label);
+    assert.match(res.headers.get("content-type"), /application\/json/, label); assert.match(res.headers.get("vary"), /accept/i, label);
+    const j = await res.json(); assert.equal(j.status, "ok", label); assert.equal(j.tools.length, 3, label); assert.equal(j.data.apps, 29, label);
+  }
+});
+await t("GET /api/mcp with Accept text/html,application/xhtml+xml (a browser) gets 302 to /mcp; POST is untouched", async () => {
+  for (const accept of ["text/html,application/xhtml+xml", "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8", "text/html, application/json;q=0.5"]) {
+    const res = await fetch(URL_, { headers: { accept }, redirect: "manual" });
+    assert.equal(res.status, 302, accept); assert.equal(res.headers.get("location"), "/mcp"); assert.match(res.headers.get("vary"), /accept/i);
+  }
+  const res = await fetch(URL_, { method: "POST", headers: { "content-type": "application/json", accept: "text/html,application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 77, method: "ping" }), redirect: "manual" });
+  assert.equal(res.status, 200); assert.deepEqual((await res.json()).result, {});
+  const g = {}; await vercelHandler({ method: "GET", url: "/api/mcp", headers: { accept: "text/html,application/xhtml+xml", host: "stillprice.com" } }, { writeHead(s, h) { g.status = s; g.headers = h; }, end() { g.ended = true; } });
+  assert.equal(g.status, 302); assert.equal(g.headers.location, "/mcp"); assert.ok(g.ended);
+});
 await t("OPTIONS preflight returns CORS headers", async () => {
   const res = await fetch(URL_, { method: "OPTIONS" }); assert.equal(res.status, 204); assert.equal(res.headers.get("access-control-allow-origin"), "*");
 });
