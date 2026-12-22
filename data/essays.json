@@ -1,6 +1,94 @@
 {
   "essays": [
     {
+      "slug": "how-much-does-klaviyo-cost",
+      "date": "22 Dec 2026",
+      "iso": "2026-12-22",
+      "kind": "Pricing guide",
+      "title": "How much does Klaviyo cost at 2,500, 15,000 and 75,000 contacts?",
+      "html_title": "How Much Does Klaviyo Cost in 2026? Real Bills | Stillprice",
+      "description": "How much does Klaviyo cost in 2026? $105, $570 and $2,080 a month with US SMS at 2,500, 15,000 and 75,000 contacts. Full math vs Omnisend and Postscript.",
+      "thesis": "How much does Klaviyo cost a Shopify store in 2026? On the Email plan plus US toll-free SMS, our three sample stores pay $105, $570 and $2,080 a month.",
+      "dek": "Exact monthly bills for Klaviyo Email, Klaviyo Marketing and US SMS at three store sizes, compared line by line with Omnisend and Postscript.",
+      "checked": "22 Dec 2026",
+      "og": "essays-how-much-does-klaviyo-cost-og-1200x630.png",
+      "conflict": "We have no affiliate deal with Klaviyo, Omnisend or Postscript. Gorgias and Searchanise are affiliate apps elsewhere on Stillprice, and Merrows and Aide were listed at their founders' request. Affiliate status never changes prices, verdicts or sort order.",
+      "sections": [
+        [
+          "_intro",
+          [
+            "How much does Klaviyo cost a Shopify store in 2026? On the Email plan plus US toll-free SMS, our three sample stores pay <b>$105</b>, <b>$570</b> and <b>$2,080</b> a month at 2,500, 15,000 and 75,000 active profiles.",
+            "Pick Klaviyo's recommended Marketing plan instead and the same three bills rise to <b>$125</b>, <b>$650</b> and <b>$2,285</b> a month — before any extra AI add-on spend.",
+            "Klaviyo's pricing page starts at $20 a month for 500 profiles. That headline is real, but almost no active Shopify store stays there. The real invoice is built from two separate meters: active profiles for email and credit-burn spend tiers for SMS."
+          ]
+        ],
+        [
+          "Klaviyo monthly cost at small, medium and large Shopify store sizes",
+          [
+            "We price every email and SMS app on Stillprice against the same three store assumptions: 10 emails per contact a month, SMS subscribers equal to 20% of the list, and 6 single-segment US toll-free texts per SMS subscriber a month. All figures are monthly list prices in USD, checked 22 Dec 2026 on official pricing pages, excluding taxes and promos.",
+            "<div class=tw><table class=plans><thead><tr><th>App and plan</th><th>Small store<br><span class=muted>2,500 contacts · 3,000 US texts</span></th><th>Medium store<br><span class=muted>15,000 contacts · 18,000 US texts</span></th><th>Large store<br><span class=muted>75,000 contacts · 90,000 US texts</span></th></tr></thead><tbody><tr><td><b>Klaviyo (Email + US SMS)</b></td><td><b>$105/mo</b><br><span class=muted>$60 email + $45 SMS</span></td><td><b>$570/mo</b><br><span class=muted>$350 email + $220 SMS</span></td><td><b>$2,080/mo</b><br><span class=muted>$1,070 email + $1,010 SMS</span></td></tr><tr><td><b>Klaviyo (Marketing + US SMS)</b></td><td><b>$125/mo</b><br><span class=muted>$80 plan + $45 SMS</span></td><td><b>$650/mo</b><br><span class=muted>$430 plan + $220 SMS</span></td><td><b>$2,285/mo</b><br><span class=muted>$1,275 plan + $1,010 SMS</span></td></tr><tr><td><b>Omnisend (Pro + US SMS)</b></td><td><b>$86/mo</b><br><span class=muted>$59 Pro + $27 SMS</span></td><td><b>$501/mo</b><br><span class=muted>$348 Pro + $153 SMS</span></td><td><b>$1,809/mo</b><br><span class=muted>$1,044 Pro + $765 SMS</span></td></tr><tr><td><b>Postscript (Starter, SMS only)</b></td><td><b>$49/mo</b><br><span class=muted>$49 min spend ($40.05 usage)</span></td><td><b>$240.30/mo</b><br><span class=muted>$162 msg + $78.30 carrier</span></td><td><b>$1,201.50/mo</b><br><span class=muted>$810 msg + $391.50 carrier</span></td></tr></tbody></table></div>",
+            "Across all three sizes, Omnisend Pro with US SMS comes out lower than Klaviyo Email plus SMS: $19 a month less for a small store, $69 a month less for a medium store and $271 a month less for a large store. If you only need email with no SMS, Omnisend Standard is $44, $207 and $650 a month, compared with $60, $350 and $1,070 on Klaviyo Email.",
+            "Postscript publishes SMS rates only (email is behind a waitlist with no published rate), so it cannot be ranked on all-in email plus SMS totals. On the SMS line alone, Postscript Starter costs more than Klaviyo's SMS spend at every sample size: $49 vs $45 (small), $240.30 vs $220 (medium) and $1,201.50 vs $1,010 (large), once Postscript's published $0.00435 average US carrier fee is added. Run your own list size in the <a href='klaviyo-cost-calculator.html'>Klaviyo cost calculator</a>."
+          ]
+        ],
+        [
+          "Why Klaviyo bills jump: active profiles and automatic tier upgrades",
+          [
+            "Klaviyo's email price does not track your newsletter subscribers. It tracks <b>active profiles</b>: every contact in your account that you can email, whether or not they opted in to marketing. Checkout customers who never ticked the marketing box still count unless you actively suppress them.",
+            "Each paid Email tier includes 10 email sends per active profile per month (25,000 sends at 2,500 profiles; 150,000 at 15,000; 750,000 at 75,000). Klaviyo's Free plan stops at 250 active profiles and 500 emails a month. Cross your profile or send ceiling and Klaviyo moves the account up to a covering tier on the next billing cycle.",
+            "The Marketing plan — which Klaviyo labels Recommended on its <a href='https://www.klaviyo.com/pricing' rel='nofollow noopener' target='_blank'>official pricing page</a> — bundles Reviews, Social Marketing and Customer Hub into the profile tier. That adds $20/mo at 2,500 profiles, $80/mo at 15,000 profiles and $205/mo at 75,000 profiles even if you never use those modules."
+          ]
+        ],
+        [
+          "How Klaviyo SMS credits actually add up",
+          [
+            "Klaviyo prices SMS, MMS, WhatsApp and RCS on a separate monthly spend plan that burns down in credits, with carrier fees included. In Klaviyo's official calculator, one US toll-free SMS uses <b>1.24 credits</b>, one US short-code SMS uses <b>1.101 credits</b> and one US toll-free MMS uses <b>4.024 credits</b>.",
+            "<ul><li><b>Small store (3,000 US texts):</b> 3,000 × 1.24 = 3,720 credits. The cheapest tier that covers 3,720 credits is <b>$45/mo</b> (4,159 credits), because the $40 tier stops at 3,660 credits.</li><li><b>Medium store (18,000 US texts):</b> 18,000 × 1.24 = 22,320 credits. The cheapest covering tier is <b>$220/mo</b> (22,854 credits).</li><li><b>Large store (90,000 US texts):</b> 90,000 × 1.24 = 111,600 credits. The cheapest covering tier is <b>$1,010/mo</b> (113,816 credits).</li></ul>",
+            "AI tools sit on top of both meters. Klaviyo's Free and Email cards include $10 a month of Composer usage and small Customer Agent and Helpdesk allowances (10 resolutions and 10 tickets on Free); anything past those allowances is billed as an add-on. See the full <a href='klaviyo-pricing.html'>Klaviyo pricing breakdown</a> or compare side by side on <a href='klaviyo-vs-omnisend-pricing.html'>Klaviyo vs Omnisend pricing</a>."
+          ]
+        ],
+        [
+          "Where Omnisend and Postscript have their own catches",
+          [
+            "Omnisend is cheaper on all three sample bills, but its <a href='https://www.omnisend.com/pricing/' rel='nofollow noopener' target='_blank'>pricing page</a> has four sharp edges to check before switching. First, billable contacts also include non-subscribers who can receive automations. Second, since 4 May 2026 new paid subscribers can only buy SMS on Pro ($59, $348 and $1,044 at our sizes), not Standard. Third, unused SMS credits roll over once and expire after 60 days. Fourth, Omnisend's 30% discount for paying three months upfront is a one-time starter offer, and its pricing pages do not state whether US carrier fees are included in the published $0.009 to $0.007 SMS rates.",
+            "Postscript's <a href='https://postscript.io/pricing' rel='nofollow noopener' target='_blank'>pricing page</a> charges zero profile fees, which helps stores with huge lists that text rarely. Starter is $0/mo with a $49 minimum spend at $0.009/SMS plus $0.00435 average US carrier fee; Growth is $100/mo at $0.008/SMS plus carrier fees; Professional is $500/mo at $0.007/SMS plus carrier fees; the Postscript AI Plan is $699/mo plus $0.003 to $0.30 per message, and a dedicated short code is $750/mo. Browse all three apps on <a href='shopify-ai-email-sms-apps.html'>Shopify AI email and SMS apps</a>."
+          ]
+        ],
+        [
+          "FAQ",
+          [
+            "<div class=faq><details><summary>How much does Klaviyo cost for 15,000 contacts in 2026?</summary><p>At 15,000 active profiles, Klaviyo's Email plan is $350 a month (150,000 email sends included) and the Marketing plan is $430 a month. Adding 18,000 US toll-free texts requires 22,320 credits, which lands on the $220/mo SMS tier, bringing the all-in bill to $570/mo on Email or $650/mo on Marketing.</p></details><details><summary>Does Klaviyo charge for unsubscribed or non-marketing contacts?</summary><p>Unsubscribed and suppressed profiles are free. However, any active profile you can email — including checkout customers who never opted in to marketing — counts toward your paid profile tier until you suppress them.</p></details><details><summary>Is Omnisend cheaper than Klaviyo for a Shopify store?</summary><p>On our three sample stores, yes. With email and US SMS, Omnisend Pro costs $86, $501 and $1,809 a month versus $105, $570 and $2,080 on Klaviyo Email plus SMS (monthly list prices, checked 22 Dec 2026). Omnisend's pages do not state whether US carrier fees are included in its SMS rate, whereas Klaviyo's SMS spend includes carrier fees.</p></details></div>"
+          ]
+        ]
+      ],
+      "related": [
+        [
+          "klaviyo-pricing.html",
+          "Klaviyo pricing: full tier breakdown and math"
+        ],
+        [
+          "klaviyo-cost-calculator.html",
+          "Klaviyo cost calculator (Klaviyo vs Omnisend vs Postscript)"
+        ],
+        [
+          "klaviyo-vs-omnisend-pricing.html",
+          "Klaviyo vs Omnisend pricing side by side"
+        ],
+        [
+          "shopify-ai-email-sms-apps.html",
+          "All Shopify email and SMS apps by real monthly cost"
+        ],
+        [
+          "klaviyo-alternatives.html",
+          "Klaviyo alternatives for Shopify"
+        ],
+        [
+          "shopify-sms-marketing-cost-per-text.html",
+          "Shopify SMS marketing cost per text"
+        ]
+      ]
+    },
+    {
       "slug": "an-annual-discount-is-not-20-off",
       "date": "19 Dec 2026",
       "iso": "2026-12-19",
