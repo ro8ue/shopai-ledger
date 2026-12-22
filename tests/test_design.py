@@ -253,8 +253,8 @@ class DesignTests(unittest.TestCase):
         self.assertNotIn('$599', page)
         self.assertNotIn('$0.40', page)
         home = self.read('index.html')
-        self.assertIn("href='/essays-an-annual-discount-is-not-20-off'", home)
-        self.assertIn('An annual discount is not 20% off your bill', home)
+        self.assertIn("href='/essays-how-much-does-klaviyo-cost'", home)
+        self.assertIn('How much does Klaviyo cost at 2,500, 15,000 and 75,000 contacts?', home)
         essays = self.read('essays.html')
         self.assertIn("href='/essays-black-friday-ai-app-bill'", essays)
         self.assertIn('The cheapest app in October may not be the cheapest in November', essays)
@@ -422,9 +422,9 @@ class DesignTests(unittest.TestCase):
             self.assertTrue((ROOT / 'site' / f'{slug}.html').exists(), slug)
             self.assertIn(f'https://stillprice.com/{slug}', sitemap)
 
-        # All 19 Substack posts synced (9 essays + 10 Ledger issues)
+        # All essays and 10 Ledger issues synced (10 essays + 10 Ledger issues)
         essays_data = json.loads((ROOT / 'data/essays.json').read_text())
-        self.assertEqual(len(essays_data['essays']), 9)
+        self.assertEqual(len(essays_data['essays']), 10)
         self.assertEqual(len(essays_data['issues']), 10)
         # 21 Dec Ledger has its own page on the site, linked from the issues list, sitemap and llms.txt
         ledger = 'essays-the-ledger-richpanels-medium-store-2e7'
