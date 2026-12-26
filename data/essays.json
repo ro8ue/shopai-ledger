@@ -1,6 +1,98 @@
 {
   "essays": [
     {
+      "slug": "how-much-does-gorgias-cost",
+      "date": "26 Dec 2026",
+      "iso": "2026-12-26",
+      "kind": "Pricing guide",
+      "title": "How much does Gorgias cost at 200, 1,000 and 4,000 conversations?",
+      "html_title": "How Much Does Gorgias Cost in 2026? Real Bills | Stillprice",
+      "description": "How much does Gorgias cost in 2026? $195, $1,015 and $3,635 a month at 200, 1,000 and 4,000 conversations with the AI Agent. Full monthly math vs Tidio.",
+      "thesis": "How much does Gorgias cost a Shopify store in 2026? With the AI Agent added, our three sample stores pay $195, $1,015 and $3,635 a month at 200, 1,000 and 4,000 conversations.",
+      "dek": "Exact monthly Gorgias bills with and without the AI Agent at three store sizes, where the $1.50 AI overage comes from, and how Tidio compares.",
+      "checked": "26 Dec 2026",
+      "og": "essays-how-much-does-gorgias-cost-og-1200x630.png",
+      "conflict": "Gorgias is an affiliate app for us: we may earn a commission if you sign up through a link labelled \"affiliate link\", at no extra cost to you. We have no affiliate deal with Tidio. Searchanise is an affiliate app elsewhere on Stillprice, and Merrows and Aide were listed at their founders' request. Affiliate status never changes prices, verdicts or sort order.",
+      "sections": [
+        [
+          "_intro",
+          [
+            "How much does Gorgias cost a Shopify store in 2026? With the AI Agent added, our three sample stores pay <b>$195</b>, <b>$1,015</b> and <b>$3,635</b> a month at 200, 1,000 and 4,000 conversations.",
+            "Without the AI Agent, the same three stores pay the helpdesk price alone: <b>$60</b>, <b>$360</b> and <b>$900</b> a month. Most of the gap is AI overage, not the plan.",
+            "Gorgias pricing starts at $10 a month for the Starter helpdesk, or $40 with the AI Agent. That headline is real, but Starter includes only 50 tickets and 30 automated interactions. The real invoice is built from two meters: billable tickets, and automated interactions past the AI Agent allowance included with your plan."
+          ]
+        ],
+        [
+          "Gorgias monthly cost at small, medium and large Shopify store sizes",
+          [
+            "We price every support app on Stillprice against the same three store assumptions: 200, 1,000 and 4,000 support conversations a month, with AI resolving 50% of them (100, 500 and 2,000 automated interactions). All figures are monthly list prices in USD, checked 26 Dec 2026 on official pricing pages, excluding taxes, Voice and SMS add-ons.",
+            "<div class=tw><table class=plans><thead><tr><th>App and plan</th><th>Small store<br><span class=muted>200 conversations · 100 AI-resolved</span></th><th>Medium store<br><span class=muted>1,000 conversations · 500 AI-resolved</span></th><th>Large store<br><span class=muted>4,000 conversations · 2,000 AI-resolved</span></th></tr></thead><tbody><tr><td><b>Gorgias (helpdesk + AI Agent)</b></td><td><b>$195/mo</b><br><span class=muted>Basic $90 + $105 AI overage</span></td><td><b>$1,015/mo</b><br><span class=muted>Pro $550 + $465 AI overage</span></td><td><b>$3,635/mo</b><br><span class=muted>Advanced $1,430 + $2,205 AI overage</span></td></tr><tr><td><b>Gorgias (helpdesk only)</b></td><td><b>$60/mo</b><br><span class=muted>Basic, 300 tickets included</span></td><td><b>$360/mo</b><br><span class=muted>Pro, 2,000 tickets included</span></td><td><b>$900/mo</b><br><span class=muted>Advanced, 5,000 tickets included</span></td></tr><tr><td><b>Tidio (Growth AI, Lyro + team)</b></td><td><b>$140/mo</b><br><span class=muted>200 shared conversations</span></td><td><b>$700/mo</b><br><span class=muted>1,000 shared conversations</span></td><td><b>Not public</b><br><span class=muted>Plus, from $300 + usage</span></td></tr></tbody></table></div>",
+            "Here is the Gorgias math with the AI Agent, line by line:",
+            "<ul><li><b>Small store:</b> Basic with AI Agent is $90 (300 tickets, 30 automated interactions). 100 AI interactions minus 30 included leaves 70 × $1.50 = $105. Total <b>$195</b>.</li><li><b>Medium store:</b> Pro with AI Agent is $550 (2,000 tickets, 190 automated interactions). 500 minus 190 leaves 310 × $1.50 = $465. Total <b>$1,015</b>.</li><li><b>Large store:</b> Advanced with AI Agent is $1,430 (5,000 tickets, 530 automated interactions). 2,000 minus 530 leaves 1,470 × $1.50 = $2,205. Total <b>$3,635</b>.</li></ul>",
+            "None of the three stores pays ticket overage, because each plan's ticket allowance covers the store's whole conversation count. Run your own volume in the <a href='free-calculator.html'>free AI support cost calculator</a>."
+          ]
+        ],
+        [
+          "Gorgias pricing 2026: plan cards, tickets and seats",
+          [
+            "Gorgias bills by ticket volume, not by agent. On <a href='https://www.gorgias.com/pricing' rel='nofollow noopener' target='_blank'>gorgias.com/pricing</a> today, the monthly cards with the AI Agent are:",
+            "<ul><li><b>Starter:</b> $40/mo (helpdesk $10 + AI Agent $30), 50 tickets and 30 automated interactions. Monthly billing only.</li><li><b>Basic:</b> $90/mo (helpdesk $60 + AI Agent $30), 300 tickets and 30 automated interactions. Annual billing: $77/mo.</li><li><b>Pro:</b> $550/mo (helpdesk $360 + AI Agent $190), 2,000 tickets and 190 automated interactions. Annual billing: $471/mo.</li><li><b>Advanced:</b> $1,430/mo (helpdesk $900 + AI Agent $530), 5,000 tickets and 530 automated interactions. Annual billing: $1,227/mo. Sold through a demo.</li><li><b>Enterprise:</b> custom quote.</li></ul>",
+            "Tickets past the allowance cost $0.40 each on Starter and Basic, and $0.36 each on Pro and Advanced (the comparison table shows these as $40 and $36 per 100 tickets). The <a href='https://apps.shopify.com/helpdesk' rel='nofollow noopener' target='_blank'>Shopify App Store listing</a> shows the helpdesk on its own at $10, $60, $360 and $900, the same helpdesk figures as the pricing page.",
+            "Seats are not the meter. The comparison table lists 3 user seats on Starter and 500 on Basic, Pro and Advanced, so adding agents does not raise the bill on the bigger plans. See the full <a href='gorgias-pricing.html'>Gorgias pricing breakdown</a>."
+          ]
+        ],
+        [
+          "Why the AI Agent is most of a Gorgias bill",
+          [
+            "Gorgias's pricing page says \"AI Agent on every plan, pay only when it resolves a conversation.\" Its FAQ defines an automated interaction as a customer request fully resolved without a human agent, by AI Agent or by Flows, Quick Responses or Order Management. If a support agent replies within 72 hours of that resolution, the interaction is charged only as a billable helpdesk ticket.",
+            "Two details move the bill. First, the page's product data says each automated interaction also counts as one helpdesk ticket, so automation uses up your ticket allowance as well as your AI allowance. Second, past the included allowance, the same product data says overage \"is billed at $1.50 per interaction.\"",
+            "The comparison table on the same page lists a different \"per automated interaction\" rate: $1.00 on Starter, $0.90 on Basic, $0.90 on Pro and $0.85 on Advanced. On monthly billing, each plan's included AI Agent block works out to $1.00 per interaction (for example, Pro's $190 block covers 190 interactions). Our estimates use the $1.50 overage rate from the page's product data. If your contract bills overage at the table rate instead, the AI overage lines above would be lower, so get the overage rate in writing.",
+            "On our assumptions, AI overage is $105 of the $195 small-store bill, $465 of the $1,015 medium-store bill and $2,205 of the $3,635 large-store bill."
+          ]
+        ],
+        [
+          "Gorgias vs Tidio pricing at the same volumes",
+          [
+            "Tidio's <a href='https://www.tidio.com/pricing/' rel='nofollow noopener' target='_blank'>pricing page</a> gives Lyro and your team one shared monthly conversation quota. Any conversation with at least one reply from Lyro or your team uses one unit, resolved or not. Monthly With Lyro AI prices are $39 for 50 conversations, $75 for 100, $140 for 200, $210 for 300, $350 for 500, $525 for 750 and $700 for 1,000.",
+            "At our sizes, Tidio Growth AI costs $140 for a small store and $700 for a medium store, which is $55 and $315 a month less than Gorgias with the AI Agent. For a large store, Tidio's public quotas stop at 1,000 conversations; Plus starts at $300 a month plus usage, and the usage rates are not public, so we do not estimate it.",
+            "This is not a like-for-like swap. Gorgias is a full ecommerce helpdesk for email, chat and social tickets with order actions; Tidio is live chat and a helpdesk built around Lyro. Compare them side by side on <a href='gorgias-vs-tidio-pricing.html'>Gorgias vs Tidio pricing</a>, or see every app on <a href='shopify-ai-support-apps.html'>Shopify AI support apps</a> and <a href='gorgias-alternatives.html'>Gorgias alternatives</a>."
+          ]
+        ],
+        [
+          "FAQ",
+          [
+            "<div class=faq><details><summary>How much does Gorgias cost per month in 2026?</summary><p>With the AI Agent added, Gorgias costs $195 a month for a small store (200 conversations), $1,015 for a medium store (1,000 conversations) and $3,635 for a large store (4,000 conversations), assuming AI resolves 50% of conversations. Without the AI Agent, the helpdesk alone is $60, $360 and $900 a month. Monthly list prices, checked 26 Dec 2026.</p></details><details><summary>Does Gorgias charge per agent seat?</summary><p>No. Gorgias bills by ticket volume. Its comparison table lists 3 user seats on Starter and 500 on Basic, Pro and Advanced, so team size does not drive the bill; ticket volume and automated interactions do.</p></details><details><summary>How much does Gorgias charge for extra AI interactions?</summary><p>The product data on Gorgias's pricing page says overage above the plan's included allowance is billed at $1.50 per automated interaction. The comparison table lists $1.00, $0.90, $0.90 and $0.85 per automated interaction on Starter, Basic, Pro and Advanced. On monthly billing, each plan's included AI Agent block works out to $1.00 per interaction. Confirm the overage rate in your quote.</p></details></div>"
+          ]
+        ]
+      ],
+      "related": [
+        [
+          "gorgias-pricing.html",
+          "Gorgias pricing: full plan breakdown and math"
+        ],
+        [
+          "gorgias-vs-tidio-pricing.html",
+          "Gorgias vs Tidio pricing side by side"
+        ],
+        [
+          "free-calculator.html",
+          "Free AI support cost calculator"
+        ],
+        [
+          "shopify-ai-support-apps.html",
+          "All Shopify AI support apps by real monthly cost"
+        ],
+        [
+          "gorgias-alternatives.html",
+          "Gorgias alternatives for Shopify"
+        ],
+        [
+          "tidio-pricing.html",
+          "Tidio pricing: full plan breakdown and math"
+        ]
+      ]
+    },
+    {
       "slug": "how-much-does-klaviyo-cost",
       "date": "22 Dec 2026",
       "iso": "2026-12-22",
