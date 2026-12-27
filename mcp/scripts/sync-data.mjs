@@ -59,12 +59,13 @@ const EM = {
 for (const [slug, e] of Object.entries(EM)) {
   out.apps[slug] = {
     slug, name: e.name, category: "email_sms", type: e.type, model: slug, summary: null, ai_billing: null, ai_short: null, plans: null,
-    params: email[slug], free_alt: null, notes: null, unconfirmed: [], sources: [[e.name + " pricing page", e.official]],
+    params: (({ affiliate_url, ...rest }) => rest)(email[slug]), free_alt: null,  // affiliate_url is deliberately NOT bundled notes: null, unconfirmed: [], sources: [[e.name + " pricing page", e.official]],
     checked: email[slug].checked, official_pricing_url: e.official, site_url: null, shopify_url: null, stillprice_url: pageFor(slug), disclosure: null,
   };
+  if (email[slug].affiliate_url) { affiliate.push(slug); out.apps[slug].disclosure = "affiliate"; } // affiliate_url is deliberately NOT bundled
 }
 // Guard rails: the disclosure rules in Ali's brief
-const expectAff = ["gorgias", "searchanise"].sort().join(","), expectFounder = ["aide", "merrows"].sort().join(",");
+const expectAff = ["gorgias", "searchanise", "omnisend"].sort().join(","), expectFounder = ["aide", "merrows"].sort().join(",");
 if (affiliate.sort().join(",") !== expectAff) console.warn("WARN: affiliate set in data is " + affiliate + " (expected " + expectAff + "), review disclosure text in lib/format.mjs");
 if (founderRequested.sort().join(",") !== expectFounder) console.warn("WARN: founder-requested set is " + founderRequested + " (expected " + expectFounder + ")");
 const count = Object.keys(out.apps).length;

@@ -35,9 +35,9 @@ _PS3 = [PBEST[k]["total"] for k in range(3)]; assert _PS3 == [49, 240.3, 1201.5]
 _ngor_aide = BY["gorgias"]["est"][2]["total"] / BY["aide"]["est"][2]["total"]; assert _pix(_ngor_aide) == "24.4x"
 def _mm(a, k): return money(a["est"][k])
 # ---- affiliate / founder-request labelling (same wording as the rest of the site)
-PI_AFF = {"gorgias", "searchanise"}; PI_FOUNDER = {"merrows", "aide"}
+PI_AFF = {"gorgias", "searchanise", "omnisend"}; PI_FOUNDER = {"merrows", "aide"}
 def _mark(slug): return "**" if slug in PI_AFF else ("*" if slug in PI_FOUNDER else "")
-_DISC = ("<p class=muted>* Listed at the founder's request (Merrows, Aide). ** Affiliate partner (Gorgias, Searchanise): Stillprice may earn a commission if a reader signs up through a link labelled &quot;affiliate link&quot;, at no extra cost. "
+_DISC = ("<p class=muted>* Listed at the founder's request (Merrows, Aide). ** Affiliate partner (Gorgias, Searchanise, Omnisend): Stillprice may earn a commission if a reader signs up through a link labelled &quot;affiliate link&quot;, at no extra cost. "
          "Neither status changes a price, the math or the sort order. See the <a href='disclosure.html'>affiliate disclosure</a>.</p>")
 def _td(o, mx, k, lab):
     t = o["total"]
@@ -67,7 +67,7 @@ _EML = [
  ("Postscript", "postscript", "SMS only", "Starter + average carrier fees; email prices not public", [_eo(PBEST[k]["total"], "SMS only, Starter", ap(PBEST[k]["total"])) for k in range(3)]),
 ]
 _mxe = [max(r[4][k]["total"] for r in _EML) for k in range(3)]
-_eml_rows = "".join(_row(n, s, t, e(mech), es, _mxe, f"{s}-pricing.html", "") for n, s, t, mech, es in _EML)
+_eml_rows = "".join(_row(n, s, t, e(mech), es, _mxe, f"{s}-pricing.html", _mark(s)) for n, s, t, mech, es in _EML)
 # ---- sections
 def _sizes_block():
     sup = " &middot; ".join(f"<b>{s['label'].split()[0]}</b>: {s['conv']:,} conversations/mo, {s['seats']} seat{'s' if s['seats'] > 1 else ''}" for s in SIZES)
@@ -84,7 +84,7 @@ _QA = ("<div class='box quick-answer' role='region' aria-label='Quick answer'><b
  f"<li><b>Richpanel lowered its sample-store bills on 21 Dec 2026</b> after its pricing page showed a cheaper Pro seat ({m(89)}) again: small {m(319)} to {m(_rp['est'][0]['total'])}, medium {m(438)} to {m(_rp['est'][1]['total'])}, large {m(1395)} to {m(_rp['est'][2]['total'])}.</li>"
  f"<li><b>LimeSpot raised its sample-store bills on 14 Dec 2026</b> after moving to a single revenue-based plan: small {m(19.99)} to {m(_ls['est'][0]['total'])}, medium {m(149.99)} to {m(_ls['est'][1]['total'])}, large {m(525)} to {m(_ls['est'][2]['total'])}.</li>"
  f"<li><b>In email and SMS, Omnisend is cheaper than Klaviyo at every size we track</b>: {em(OL[0]['total'])} vs {em(KL[0]['total'])} (small), {em(OL[1]['total'])} vs {em(KL[1]['total'])} (medium), {em(OL[2]['total'])} vs {em(KL[2]['total'])} (large).</li>"
- "</ul><p class=muted style='margin:10px 0 0'><b>Disclosure:</b> Gorgias and Searchanise are affiliate partners; Merrows and Aide are listed at their founders' request. None of this changes a price or a sort order. <a href='#methodology'>Methodology and disclosures</a>.</p></div>")
+ "</ul><p class=muted style='margin:10px 0 0'><b>Disclosure:</b> Gorgias, Searchanise and Omnisend are affiliate partners; Merrows and Aide are listed at their founders' request. None of this changes a price or a sort order. <a href='#methodology'>Methodology and disclosures</a>.</p></div>")
 _METERS = [
  ("Zendesk", "zendesk-pricing.html", "$2.00", "per automated resolution, pay-as-you-go ($1.50 committed), plus seats", ""),
  ("Gorgias", "gorgias-pricing.html", "$1.50", "per automated interaction past the plan's included AI Agent block (the block itself is $1.00 each monthly, $0.90 annual; each interaction also counts as a ticket)", "**"),
@@ -125,7 +125,7 @@ _meth = (
  "<p><b>Sources.</b> Every price comes from the vendor's official pricing page or its official Shopify App Store listing, read by hand. No scraping, no third-party price lists. If a number is not published, Stillprice says &quot;Not public&quot; instead of guessing. Pages are re-checked weekly and changes are logged on the <a href='changelog.html'>change log</a>.</p>"
  "<p><b>How the bills are built.</b> Stillprice picks the cheapest published plan that covers the store, at monthly-billing prices where published (annual where only annual is public). Included allowances are subtracted first. Excluded: taxes, one-time fees, optional add-ons, SMS, voice and WhatsApp fees on support apps, and negotiated discounts. Support assumes the AI resolves 50% of conversations. Ratios and medians marked &quot;Stillprice arithmetic&quot; are calculated from the published figures and nothing else. Full detail: <a href='methodology.html'>how we calculate</a>.</p>"
  "<div class=callout><b>Disclosures (required).</b><ul>"
- "<li><b>Gorgias</b> (since 18 Oct 2026) and <b>Searchanise</b> (since 24 Oct 2026) are affiliate partners: Stillprice may earn a commission if a reader signs up through a link labelled &quot;affiliate link&quot;, at no extra cost. Links on this page go to Stillprice's own pricing pages, official-pricing links elsewhere go straight to the vendor with no affiliate code, and affiliate status never changes prices, the math or the sort order (always by estimated cost).</li>"
+ "<li><b>Gorgias</b> (since 18 Oct 2026), <b>Searchanise</b> (since 24 Oct 2026) and <b>Omnisend</b> (since 22 Dec 2026) are affiliate partners: Stillprice may earn a commission if a reader signs up through a link labelled &quot;affiliate link&quot;, at no extra cost. Links on this page go to Stillprice's own pricing pages, official-pricing links elsewhere go straight to the vendor with no affiliate code, and affiliate status never changes prices, the math or the sort order (always by estimated cost).</li>"
  "<li><b>Merrows</b> and <b>Aide</b> are listed at their founders' request. They are not affiliates.</li>"
  "<li>Stillprice is independent and not owned by Shopify or any app listed. Stillprice may offer clearly labelled sponsored placements (see <a href='advertise.html'>Advertise</a>); sponsored content never changes an app's price data.</li>"
  "<li>Prices were checked by hand on 14 Dec 2026 (support, search, email and SMS) and re-checked on 21 Dec 2026 (Richpanel was the only change); Postscript email rates were last checked 24 Nov 2026. Prices can change at any time, so confirm on the vendor's site.</li>"

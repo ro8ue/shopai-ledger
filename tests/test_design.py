@@ -282,6 +282,7 @@ class DesignTests(unittest.TestCase):
         allowed = {
             'https://partner.gorgias.com/7bk6ikez45x3',
             'https://searchanise.io/affiliate-program/get/?fpr=ali-922346',
+            'https://your.omnisend.com/qWJ1Gy',
         }
         for name in wanted:
             text = self.read(name)
@@ -356,7 +357,9 @@ class DesignTests(unittest.TestCase):
         self.assertIn('$86 vs $105', box)
         self.assertIn('$501 vs $570', box)
         self.assertIn('$1,809 vs $2,080', box)
-        self.assertNotIn('Try Omnisend (affiliate link)', box)
+        # Omnisend is the honest lowest pick here and an affiliate since 22 Dec 2026, so its labelled link may appear
+        self.assertIn('Try Omnisend (affiliate link)', box)
+        self.assertIn('affiliate disclosure', box)
         self.assertNotIn('Try Klaviyo (affiliate link)', box)
 
         ps = self.read('klaviyo-vs-postscript-pricing.html')
@@ -510,6 +513,10 @@ class DesignTests(unittest.TestCase):
         self.assertEqual(set(affiliates), {
             'https://partner.gorgias.com/7bk6ikez45x3',
             'https://searchanise.io/affiliate-program/get/?fpr=ali-922346'})
+        omnisend = json.loads((ROOT / 'data/emailsms_apps.json').read_text())['omnisend']
+        if omnisend.get('affiliate_url'):
+            affiliates[omnisend['affiliate_url']] = {'slug': 'omnisend'}
+        self.assertEqual(omnisend.get('affiliate_url'), 'https://your.omnisend.com/qWJ1Gy')
         anchor = re.compile(r"<a ([^>]*?)href=(['\"])(https?://[^'\"]+)\2([^>]*)>")
         for path in sorted((ROOT / 'site').glob('*.html')):
             text = path.read_text()
@@ -525,7 +532,7 @@ class DesignTests(unittest.TestCase):
                 if 'sponsored' in attrs:
                     self.assertIn(url, affiliates, f'{path.name} unexpected sponsored link {url}')
                 # A Shopify App Store link must never sit in a button beside an affiliate app's own CTA.
-                if url in ('https://apps.shopify.com/helpdesk', 'https://apps.shopify.com/searchanise') and re.search(r'\bbtn\b', attrs):
+                if url in ('https://apps.shopify.com/helpdesk', 'https://apps.shopify.com/searchanise', 'https://apps.shopify.com/omnisend') and re.search(r'\bbtn\b', attrs):
                     self.fail(f'{path.name} has a Shopify App Store button for an affiliate app')
         for name, app, official in (('gorgias-pricing.html', 'Gorgias', 'https://www.gorgias.com/pricing'),
                                     ('searchanise-pricing.html', 'Searchanise', 'https://searchanise.io/pricing/')):
@@ -534,6 +541,27 @@ class DesignTests(unittest.TestCase):
             self.assertIn(f"href='{official}' rel='nofollow noopener' target='_blank' data-track-event='partner_click' data-track-link='official'", text)
             self.assertIn('Installing straight from the Shopify App Store may not be', text)
             self.assertIn("href='/disclosure'", text)
+        for name, app, official in (('omnisend-pricing.html', 'Omnisend', 'https://www.omnisend.com/pricing/'),):
+            text = self.read(name)
+            self.assertIn(f'Try {app} (affiliate link)', text)
+            self.assertIn("href='https://your.omnisend.com/qWJ1Gy' rel='sponsored noopener'", text)
+            self.assertIn(f"href='{official}' rel='nofollow noopener' target='_blank' data-track-event='partner_click' data-track-link='official'", text)
+            self.assertIn('Installing straight from the Shopify App Store may not be', text)
+        # every Omnisend official pricing link stays untracked
+        for path in sorted((ROOT / 'site').glob('*.html')):
+            for pre, _q, url, post in anchor.findall(path.read_text()):
+                if 'omnisend.com' in url and 'your.omnisend.com' not in url:
+                    self.assertNotIn('sponsored', pre + post, path.name)
+                    self.assertNotIn('your.omnisend.com', url, path.name)
+        # pages that used to say there was no Omnisend affiliate deal now disclose it; Klaviyo and Postscript stay non-affiliate
+        for path in sorted((ROOT / 'site').glob('*.html')):
+            self.assertNotRegex(path.read_text(), r'no affiliate deal with (Klaviyo, Omnisend|Omnisend)', path.name)
+        for name in ('omnisend-pricing.html', 'klaviyo-pricing.html', 'postscript-pricing.html', 'klaviyo-vs-omnisend-pricing.html',
+                     'omnisend-vs-postscript-pricing.html', 'klaviyo-cost-calculator.html', 'shopify-sms-marketing-cost-per-text.html',
+                     'essays-how-much-does-omnisend-cost.html', 'essays-how-much-does-klaviyo-cost.html'):
+            self.assertRegex(self.read(name), r'Omnisend[^.]{0,40}affiliate apps?', name)
+        self.assertNotRegex(self.read('shopify-sms-marketing-cost-per-text.html'), r'rel=[\'"]?sponsored')
+        self.assertIn('Omnisend (since 22 Dec 2026)', self.read('disclosure.html'))
         disclosure = self.read('disclosure.html')
         self.assertIn('Umami', disclosure)
         self.assertIn('price-alert box stores only the email address', disclosure)
@@ -765,9 +793,9 @@ class DesignTests(unittest.TestCase):
             self.assertIn('id=%s' % h, text)
         self.assertIn('/price-moves', text); self.assertIn('/free-calculator', text)
         self.assertIn('/klaviyo-cost-calculator', text); self.assertIn('/api/mcp', text)
-        self.assertIn('Gorgias</b> (since 18 Oct 2026) and <b>Searchanise</b> (since 24 Oct 2026) are affiliate partners', text)
+        self.assertIn('Gorgias</b> (since 18 Oct 2026), <b>Searchanise</b> (since 24 Oct 2026) and <b>Omnisend</b> (since 22 Dec 2026) are affiliate partners', text)
         self.assertIn("<b>Merrows</b> and <b>Aide</b> are listed at their founders' request", text)
-        self.assertEqual(text.count('Affiliate partner (Gorgias, Searchanise)'), 3)
+        self.assertEqual(text.count('Affiliate partner (Gorgias, Searchanise, Omnisend)'), 3)
         # structured data
         blocks = [json.loads(b) for b in re.findall(r'<script type="application/ld\+json">(.*?)<\/script>', text)]
         self.assertEqual({b['@type'] for b in blocks}, {'Article', 'Dataset', 'BreadcrumbList'})
@@ -869,7 +897,7 @@ class DesignTests(unittest.TestCase):
         self.assertEqual(logo.read_bytes()[25], 2, 'logo must be RGB with no alpha (solid plate)')
         self.assertEqual(logo.read_bytes(), (ROOT / 'assets' / 'stillprice-logo-512.png').read_bytes())
         for slug, title, needles in (
-            ('privacy', 'Privacy Policy | Stillprice', ('Effective 21 Dec 2026', 'price-alert', 'Resend', 'cookieless', 'https://stillprice.com/api/mcp', 'no authentication', 'Gorgias and Searchanise', 'Substack', 'mailto:ali@stillprice.com')),
+            ('privacy', 'Privacy Policy | Stillprice', ('Effective 21 Dec 2026', 'price-alert', 'Resend', 'cookieless', 'https://stillprice.com/api/mcp', 'no authentication', 'Gorgias, Searchanise and Omnisend', 'Substack', 'mailto:ali@stillprice.com')),
             ('terms', 'Terms of Service | Stillprice', ('Effective 21 Dec 2026', 'informational purposes only', 'official pricing page', 'No warranty or advice', 'read-only', 'href="/disclosure"', 'mailto:ali@stillprice.com')),
         ):
             text = self.read(f'{slug}.html')
