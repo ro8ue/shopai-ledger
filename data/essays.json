@@ -1,6 +1,101 @@
 {
   "essays": [
     {
+      "slug": "how-much-does-omnisend-cost",
+      "date": "27 Dec 2026",
+      "iso": "2026-12-27",
+      "kind": "Pricing guide",
+      "title": "How much does Omnisend cost at 2,500, 15,000 and 75,000 contacts?",
+      "html_title": "How Much Does Omnisend Cost in 2026? Real Bills | Stillprice",
+      "description": "How much does Omnisend cost in 2026? $86, $501 and $1,809 a month on Pro with US SMS at 2,500, 15,000 and 75,000 contacts. Full monthly math vs Klaviyo.",
+      "thesis": "How much does Omnisend cost a Shopify store in 2026? On Pro plus US SMS, our three sample stores pay $86, $501 and $1,809 a month at 2,500, 15,000 and 75,000 billable contacts.",
+      "dek": "Exact monthly Omnisend bills for email only and email plus US SMS at three store sizes, the tier edges just above each size, and how Klaviyo compares.",
+      "checked": "27 Dec 2026",
+      "og": "essays-how-much-does-omnisend-cost-og-1200x630.png",
+      "conflict": "We have no affiliate deal with Omnisend, Klaviyo or Postscript. Gorgias and Searchanise are affiliate apps elsewhere on Stillprice, and Merrows and Aide were listed at their founders' request. Affiliate status never changes prices, verdicts or sort order.",
+      "sections": [
+        [
+          "_intro",
+          [
+            "How much does Omnisend cost a Shopify store in 2026? On Pro plus US SMS, our three sample stores pay <b>$86</b>, <b>$501</b> and <b>$1,809</b> a month at 2,500, 15,000 and 75,000 billable contacts.",
+            "Email only, on Standard, the same three stores pay <b>$44</b>, <b>$207</b> and <b>$650</b> a month. If you want SMS, you pay the Pro price, because new paid subscribers can only buy SMS on Pro.",
+            "Omnisend pricing starts at $16 a month for Standard (up to 500 contacts) and $59 a month for Pro (up to 2,500 contacts). The pricing page shows $11.20 and $41.30 instead, because it applies a one-time 30% starter discount for paying three months upfront. After three months the regular price applies. The real invoice is built from two meters: billable contacts for the plan, and a separate SMS credits subscription priced per text."
+          ]
+        ],
+        [
+          "Omnisend monthly cost at small, medium and large Shopify store sizes",
+          [
+            "We price every email and SMS app on Stillprice against the same three store assumptions: 10 emails per contact a month, SMS subscribers equal to 20% of the list, and 6 single-segment US texts per SMS subscriber a month. All figures are monthly list prices in USD, checked 27 Dec 2026 on official pricing pages, excluding taxes, promos and add-ons.",
+            "<div class=tw><table class=plans><thead><tr><th>App and plan</th><th>Small store<br><span class=muted>2,500 contacts · 3,000 US texts</span></th><th>Medium store<br><span class=muted>15,000 contacts · 18,000 US texts</span></th><th>Large store<br><span class=muted>75,000 contacts · 90,000 US texts</span></th></tr></thead><tbody><tr><td><b>Omnisend (Pro + US SMS)</b></td><td><b>$86/mo</b><br><span class=muted>$59 Pro + $27 SMS</span></td><td><b>$501/mo</b><br><span class=muted>$348 Pro + $153 SMS</span></td><td><b>$1,809/mo</b><br><span class=muted>$1,044 Pro + $765 SMS</span></td></tr><tr><td><b>Omnisend (Standard, email only)</b></td><td><b>$44/mo</b><br><span class=muted>2,001–2,500 contacts, no SMS</span></td><td><b>$207/mo</b><br><span class=muted>13,501–15,000 contacts, no SMS</span></td><td><b>$650/mo</b><br><span class=muted>70,001–75,000 contacts, no SMS</span></td></tr><tr><td><b>Klaviyo (Email + US SMS)</b></td><td><b>$105/mo</b><br><span class=muted>$60 email + $45 SMS</span></td><td><b>$570/mo</b><br><span class=muted>$350 email + $220 SMS</span></td><td><b>$2,080/mo</b><br><span class=muted>$1,070 email + $1,010 SMS</span></td></tr><tr><td><b>Klaviyo (Email only)</b></td><td><b>$60/mo</b><br><span class=muted>2,500 active profiles</span></td><td><b>$350/mo</b><br><span class=muted>15,000 active profiles</span></td><td><b>$1,070/mo</b><br><span class=muted>75,000 active profiles</span></td></tr><tr><td><b>Postscript (Starter, SMS only)</b></td><td><b>$49/mo</b><br><span class=muted>$49 min spend ($40.05 usage)</span></td><td><b>$240.30/mo</b><br><span class=muted>$162 msg + $78.30 carrier</span></td><td><b>$1,201.50/mo</b><br><span class=muted>$810 msg + $391.50 carrier</span></td></tr></tbody></table></div>",
+            "Here is the Omnisend math on Pro with US SMS, line by line:",
+            "<ul><li><b>Small store:</b> Pro at 2,500 contacts (tier 2,001–2,500) is $59. 3,000 US texts × $0.009 = $27, because $27 of SMS spend falls in the $10–$49.99 band. Total <b>$86</b>.</li><li><b>Medium store:</b> Pro at 15,000 contacts (tier 13,501–15,000) is $348. 18,000 US texts × $0.0085 = $153, because $153 of SMS spend falls in the $50–$999.99 band. Total <b>$501</b>.</li><li><b>Large store:</b> Pro at 75,000 contacts (tier 70,001–75,000) is $1,044. 90,000 US texts × $0.0085 = $765, also in the $50–$999.99 band. Total <b>$1,809</b>.</li></ul>",
+            "Run your own list size in the <a href='klaviyo-cost-calculator.html'>email and SMS cost calculator</a>, which prices Klaviyo, Omnisend and Postscript side by side."
+          ]
+        ],
+        [
+          "Omnisend pricing 2026: plans, billable contacts and tier edges",
+          [
+            "Omnisend bills by billable contacts, and it adjusts the tier automatically each billing cycle. On <a href='https://www.omnisend.com/pricing/' rel='nofollow noopener' target='_blank'>omnisend.com/pricing</a> today, the regular monthly list prices are:",
+            "<ul><li><b>Free:</b> $0, up to 250 contacts, 500 emails and 500 web push notifications a month.</li><li><b>Standard:</b> from $16/mo (up to 500 contacts). $44 at 2,001–2,500 contacts, $207 at 13,501–15,000 and $650 at 70,001–75,000. Email credits of 12 per contact per billing cycle.</li><li><b>Pro:</b> from $59/mo (up to 2,500 contacts). $59 at 2,001–2,500 contacts, $348 at 13,501–15,000 and $1,044 at 70,001–75,000. Unlimited emails, subject to a fair use limit of 60× your billable contacts per billing cycle.</li><li><b>Custom:</b> 150,001+ contacts, quoted by sales.</li></ul>",
+            "The <a href='https://apps.shopify.com/omnisend' rel='nofollow noopener' target='_blank'>Shopify App Store listing</a> shows the same starting prices: Standard $16 a month for up to 500 contacts and Pro $59 a month for up to 2,500 contacts.",
+            "Billable contacts are subscribers plus non-subscribers who can receive automated messages: customers who ordered without opting in, abandoned a cart, created an account without subscribing, or were imported without an opt-in date. Only unsubscribed contacts are excluded. Your bill can rise while your subscriber count stays flat.",
+            "Each of our sample stores sits at the top of its tier, so one more contact moves it up:",
+            "<ul><li><b>Small store:</b> at 2,501 contacts, Standard goes from $44 to $50 and Pro from $59 to $70.</li><li><b>Medium store:</b> at 15,001 contacts, Standard goes from $207 to $228 and Pro from $348 to $372.</li><li><b>Large store:</b> at 75,001 contacts, Standard goes from $650 to $700 and Pro from $1,044 to $1,102.</li></ul>",
+            "Standard caps email at 12 sends per contact a month. At our assumption of 10 emails per contact, all three stores stay under that cap. If you go over, Omnisend offers an upgrade, and you confirm it before it happens. See the full <a href='omnisend-pricing.html'>Omnisend pricing breakdown</a>."
+          ]
+        ],
+        [
+          "Why SMS is a separate bill on Omnisend Pro",
+          [
+            "Omnisend's <a href='https://support.omnisend.com/en/articles/3533018-omnisend-pricing-plans-2026' rel='nofollow noopener' target='_blank'>pricing plans help article</a> says: \"SMS is not included with the Pro plan.\" You buy an SMS credits subscription separately. If you subscribed to a paid plan on or after 4 May 2026, you must be on Pro to buy it. Standard users who had an active SMS subscription before that date and kept it can continue at legacy rates.",
+            "US SMS rates fall as monthly SMS spend rises: $0.009 per text from $10 to $49.99, $0.0085 from $50 to $999.99, $0.008 from $1,000 to $9,999.99 and $0.007 from $10,000. Other countries cost more. Unused credits roll over to the next 30 days and expire after 60 days.",
+            "One wording conflict to know about. The FAQ on the pricing page lists \"bonus SMS credits equal to your monthly bill\" as a reason to choose Pro. The help article says Pro SMS is an add-on \"(no included credits)\". Our estimates follow the help article and price SMS in full. If your Pro plan does include bonus credits, your SMS line would be lower.",
+            "The Omnisend pages we checked do not say whether US carrier fees are included in the published SMS rates or billed on top. We price the published rate only."
+          ]
+        ],
+        [
+          "Omnisend vs Klaviyo pricing at the same list sizes",
+          [
+            "On our three sample stores, Omnisend is lower than Klaviyo both with and without SMS. With email and US SMS, Omnisend Pro costs $19 a month less for a small store ($86 vs $105), $69 less for a medium store ($501 vs $570) and $271 less for a large store ($1,809 vs $2,080). Email only, Omnisend Standard is $16, $143 and $420 a month less than Klaviyo Email ($44 vs $60, $207 vs $350 and $650 vs $1,070).",
+            "Klaviyo's SMS spend includes carrier fees, and one US toll-free text uses 1.24 credits. Omnisend's SMS line is the published per-text rate, and its pages do not say whether carrier fees are included, so the SMS gap may be smaller than it looks. Postscript is SMS only, so it is not ranked on email plus SMS totals. On the SMS line alone it costs $49, $240.30 and $1,201.50, against $27, $153 and $765 on Omnisend.",
+            "Compare them side by side on <a href='klaviyo-vs-omnisend-pricing.html'>Klaviyo vs Omnisend pricing</a>, or see every app on <a href='shopify-ai-email-sms-apps.html'>Shopify AI email and SMS apps</a> and <a href='omnisend-alternatives.html'>Omnisend alternatives</a>."
+          ]
+        ],
+        [
+          "FAQ",
+          [
+            "<div class=faq><details><summary>How much does Omnisend cost per month in 2026?</summary><p>On Pro with US SMS, Omnisend costs $86 a month for a small store (2,500 contacts, 3,000 texts), $501 for a medium store (15,000 contacts, 18,000 texts) and $1,809 for a large store (75,000 contacts, 90,000 texts). Email only on Standard, the same stores pay $44, $207 and $650 a month. Monthly list prices, checked 27 Dec 2026.</p></details><details><summary>Can I send SMS on Omnisend Standard?</summary><p>Not if you subscribed to a paid Omnisend plan on or after 4 May 2026. New paid subscribers can only buy an SMS credits subscription on Pro. Standard users who had an active SMS subscription before that date and kept it can continue at legacy rates.</p></details><details><summary>Is Omnisend cheaper than Klaviyo for a Shopify store?</summary><p>On our three sample stores, yes. With email and US SMS, Omnisend Pro costs $86, $501 and $1,809 a month, against $105, $570 and $2,080 on Klaviyo Email plus SMS. Email only, Omnisend Standard is $44, $207 and $650, against $60, $350 and $1,070 on Klaviyo Email. Klaviyo's SMS spend includes carrier fees; Omnisend's pages do not say whether its SMS rates do.</p></details></div>"
+          ]
+        ]
+      ],
+      "related": [
+        [
+          "omnisend-pricing.html",
+          "Omnisend pricing: full tier breakdown and math"
+        ],
+        [
+          "klaviyo-vs-omnisend-pricing.html",
+          "Klaviyo vs Omnisend pricing side by side"
+        ],
+        [
+          "klaviyo-cost-calculator.html",
+          "Email and SMS cost calculator (Klaviyo vs Omnisend vs Postscript)"
+        ],
+        [
+          "shopify-ai-email-sms-apps.html",
+          "All Shopify email and SMS apps by real monthly cost"
+        ],
+        [
+          "omnisend-alternatives.html",
+          "Omnisend alternatives for Shopify"
+        ],
+        [
+          "omnisend-vs-postscript-pricing.html",
+          "Omnisend vs Postscript pricing side by side"
+        ]
+      ]
+    },
+    {
       "slug": "how-much-does-gorgias-cost",
       "date": "26 Dec 2026",
       "iso": "2026-12-26",
