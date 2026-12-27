@@ -257,7 +257,7 @@ def page(fn, title, desc, body, head="", footer_checked=None, og_image=None):
 <header class="top"><div class="wrap"><a class="logo" href="index.html" aria-label="Stillprice home"><span>Stillprice</span></a><nav class="main" aria-label="Main">{nav}</nav><a class="btn light sm" href="{'#newsletter' if news else 'index.html#newsletter'}">Subscribe</a></div></header>
 {hero}<main class="wrap">{rest}</main>{_eb(NEWS) if news else ""}
 <footer class="site"><div class="wrap"><div><a class="logo" href="index.html"><span>Stillprice</span></a><p>Stillprice is independent and not owned by Shopify or any app listed. Some links are affiliate links, and they never change a verdict. Prices are in USD, checked by hand on the date shown, and can change at any time. Always confirm on the vendor's site.</p></div>
-<div class="links"><a href="gorgias-alternatives.html">Gorgias alternatives</a><a href="principles.html">Our principles</a><a href="price-moves.html">Price moves</a><a href="price-index.html">Price Index</a><a href="mcp.html">MCP server</a><a href="methodology.html">How we calculate</a><a href="disclosure.html">Affiliate disclosure</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="changelog.html">Change log</a><a href="free-calculator.html">Free cost calculator</a><a href="https://stillprice.substack.com/subscribe">Weekly email signup</a><a href="advertise.html">Advertise / get listed</a><a href="mailto:{S['contact']}?subject=Stillprice%20correction">Report a wrong price</a></div>
+<div class="links"><a href="gorgias-alternatives.html">Gorgias alternatives</a><a href="principles.html">Our principles</a><a href="price-moves.html">Price moves</a><a href="price-index.html">Price Index</a><a href="mcp.html">MCP server</a><a href="methodology.html">How we calculate</a><a href="disclosure.html">Affiliate disclosure</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="changelog.html">Change log</a><a href="free-calculator.html">Free cost calculator</a><a href="https://stillprice.substack.com/subscribe">Weekly email signup</a><a href="advertise.html">Advertise / get listed</a><a href="verified-badge.html">Pricing Verified badge</a><a href="mailto:{S['contact']}?subject=Stillprice%20correction">Report a wrong price</a></div>
 <div class="base"><span>Prices checked {hd(footer_checked or S['updated'])}</span><a href="#">Back to top ↑</a></div></div></footer></body></html>"""))
 
 # Newsletter: Substack signup (stillprice.substack.com) inside the cream .news .embed card.
@@ -406,7 +406,7 @@ def vendor_badge_box(slug, name, fn):
         f"<button type='button' class='btn alt sm' data-track-event='badge_copy' data-track-app='{e(slug)}' data-track-variant='light' data-copy-code='{e(light_snip)}'>Copy light badge HTML</button>"
         f"<span class='badge-msg' role='status' aria-live='polite'></span>"
         f"</div>"
-        f"<p class=muted style='margin-top:12px'>Links directly to {e(page_url)}. Want a labelled vendor note or Founding Verified Sponsor placement? See <a href='advertise.html#verified-badge'>Advertise &amp; vendor tools</a>.</p>"
+        f"<p class=muted style='margin-top:12px'>Links directly to {e(page_url)}. Want a labelled vendor note or Founding Verified Sponsor placement? See the <a href='verified-badge.html'>Pricing Verified badge page</a> or <a href='advertise.html'>Advertise &amp; vendor tools</a>.</p>"
         f"</div></details>"
     )
 
@@ -1159,7 +1159,7 @@ page("methodology.html", "How We Calculate Shopify AI App Costs | Stillprice", "
 page("disclosure.html", "Affiliate Disclosure | Stillprice", "How Stillprice makes money and how that is kept separate from prices and rankings.",
  """<h1>Affiliate disclosure</h1><!--/hero--><div class=box><p><b>Stillprice earns a commission from some apps.</b> If you sign up through a link labelled "affiliate link", the app maker may pay us, at no extra cost to you. Every "official pricing" link still goes straight to the vendor with no affiliate code added. We do count clicks on outbound vendor buttons, use of the calculators and price-alert signups, using cookieless analytics (Vercel Web Analytics and Umami). The price-alert box stores only the email address you type, the app or page you signed up from, and the date.</p>
 <p>Apps we're currently an affiliate of: Gorgias (since 18 Oct 2026), Searchanise (since 24 Oct 2026) and Omnisend (since 22 Dec 2026). This list is updated whenever that changes. Affiliate status never changes the prices we show, the math, or the sort order (always by estimated cost).</p>
-<p>We may also offer clearly-labelled sponsored placements. Sponsored content is always marked "Sponsored" and never changes an app's price data. See <a href="advertise.html">Advertise</a>.</p></div>""")
+<p>We may also offer clearly-labelled sponsored placements, such as the Founding Verified Sponsor slot on <a href="advertise.html">Advertise</a>. Sponsored content is always marked "Sponsor" or "Sponsored" and never changes an app's prices, math, verdicts, or sort order. Current sponsors: none yet. Any sponsor will be named on this page.</p></div>""")
 
 # ---- privacy and terms (marketplace and directory listings need both URLs)
 page("privacy.html", "Privacy Policy | Stillprice", "What Stillprice collects on stillprice.com and through its read-only MCP server, why, who receives it, and how to ask for deletion.",
@@ -1192,33 +1192,36 @@ page("terms.html", "Terms of Service | Stillprice", "Terms for using stillprice.
 
 # ---- advertise
 _adt = "Advertise, Sponsor or Get Your App Listed | Stillprice"
-_add = "App makers: claim the $199/mo Founding Verified Sponsor slot, embed the free Pricing Verified by Stillprice badge, get listed for free, or submit a pricing correction."
+_add = "App makers: claim a $199/mo Founding Verified Sponsor slot, embed the free Pricing Verified by Stillprice badge, get listed for free, or submit a pricing correction."
 page("advertise.html", _adt, _add,
  f"""<p class=eyebrow>( Advertise &amp; listings )</p><h1>Advertise or <em>get your app listed</em></h1><p class=lead>Stillprice is read by Shopify merchants comparing real monthly bills for AI support, search, recommendation, and email &amp; SMS apps.</p><!--/hero-->
-<h2>Founding Verified Sponsor</h2>
+<h2>Founding Verified Sponsor: $199/month</h2>
 <div class=sponsor-featured>
 <p class=eyebrow>Monthly sponsorship · clearly labelled "Sponsor"</p>
 <div class=sponsor-price>$199 <span>/ month · month-to-month</span></div>
-<p>Built for Shopify AI app teams that want high-intent visibility in front of merchants comparing real monthly bills, without compromising editorial trust.</p>
+<p>A limited number of founding slots for Shopify AI app teams that want clearly labelled visibility in front of merchants comparing real monthly bills, without compromising editorial trust. Founding sponsors keep the $199/month rate for as long as their sponsorship runs without a break.</p>
+<p><b>What's included</b></p>
 <ul>
-<li><b>Category &amp; comparison placement:</b> A clearly labelled "Sponsor" placement on your relevant category hub and head-to-head comparison pages (Support, Search &amp; Recommendations, or Email &amp; SMS).</li>
-<li><b>Weekly newsletter mention:</b> A clearly labelled "Sponsor" mention in <em>The Ledger</em> on <a href="https://stillprice.substack.com" rel="noopener">Substack</a>.</li>
-<li><b>Pricing Verified badge &amp; vendor note:</b> The embeddable "Pricing Verified by Stillprice" SVG badge (dark &amp; light) linking to your audited pricing page, plus an optional labelled official vendor note or verified merchant perk on your app's pricing page.</li>
-<li><b>Transparent reporting:</b> Current traffic and subscriber numbers are shared directly on request before you commit. Month-to-month; cancel anytime.</li>
+<li><b>Labelled placement:</b> A clearly labelled "Sponsor" placement on your relevant category hub and head-to-head comparison pages (Support, Search &amp; Recommendations, or Email &amp; SMS).</li>
+<li><b>Weekly Ledger mention:</b> A clearly labelled "Sponsor" mention in <em>The Ledger</em>, our weekly newsletter on <a href="https://stillprice.substack.com" rel="noopener">Substack</a>.</li>
+<li><b>Pricing Verified badge:</b> The embeddable "Pricing Verified by Stillprice" SVG badge (dark and light) with a direct link to your Stillprice pricing breakdown, plus an optional labelled official vendor note on your app's pricing page.</li>
+<li><b>Priority re-checks:</b> When you tell us your published pricing changed, we re-check it first in that week's pass and log the move. The numbers still come only from your official public pricing page.</li>
+<li><b>Numbers before you commit:</b> Current traffic and subscriber numbers are shared directly on request. Month-to-month; cancel anytime.</li>
 </ul>
-<p style="margin-bottom:0"><a class=btn href="mailto:{S['contact']}?subject=Stillprice%20Founding%20Verified%20Sponsor%20(%24199%2Fmo)">Inquire about Founding Verified Sponsor ($199/mo)</a><a class="btn alt" href="mailto:{S['contact']}?subject=Stillprice%20free%20listing%20%2F%20correction">Request a free listing or correction</a></p>
+<p style="margin-bottom:0"><a class=btn href="mailto:ali@stillprice.com?subject=Stillprice%20Founding%20Verified%20Sponsor%20(%24199%2Fmo)">Ask about a Founding Verified Sponsor slot ($199/mo)</a><a class="btn alt" href="mailto:{S['contact']}?subject=Stillprice%20free%20listing%20%2F%20correction">Request a free listing or correction</a></p>
 </div>
-<div class=callout><b>Strict editorial independence.</b> Sponsors never buy rankings, verdicts, sort order, or altered pricing math. Every app on Stillprice is audited on the exact same hand-checked published numbers, every table is sorted strictly by estimated monthly cost, and every paid placement is clearly labelled "Sponsor" or "Sponsored". Read our <a href="principles.html">principles</a> and <a href="disclosure.html">disclosure</a>.</div>
+<div class=callout><b>Strict editorial independence.</b> Sponsorship never changes an app's prices, math, verdicts, or sort order. Every app on Stillprice is checked on the same hand-checked published numbers, every table is sorted strictly by estimated monthly cost, and every paid placement is clearly labelled "Sponsor" and listed on our <a href="disclosure.html">disclosure</a> page. Sponsorship is month-to-month; cancel anytime. Read our <a href="principles.html">principles</a>.</div>
 <h2>Free for every app with public pricing</h2>
 <div class=grid><div class=card><b>Free listing</b><p class=muted>Have a Shopify AI support, search, recommendation, or email &amp; SMS app with public pricing? Send us your pricing page URL. We list apps for free whenever the pricing is public.</p></div>
 <div class=card><b>Pricing corrections</b><p class=muted>Changed your plans, limits, or overage rates? Send us the updated official page and we will re-check and log the move within a week.</p></div>
-<div class=card><b>Embeddable Pricing Verified badge</b><p class=muted>Already listed on Stillprice? Open your app's pricing page and expand the "For vendors: Embed the Pricing Verified by Stillprice badge" box to copy your free HTML snippet.</p></div></div>
+<div class=card><b>Embeddable Pricing Verified badge</b><p class=muted>Already listed on Stillprice? Pick your app on the <a href="verified-badge.html">Pricing Verified badge page</a> to copy your free HTML snippet, or expand the vendor badge box on your app's pricing page.</p></div></div>
 <h2 id="verified-badge">Free "Pricing Verified by Stillprice" badge</h2>
-<p class=muted>Every app with public pricing on Stillprice can embed our lightweight SVG badge on its own pricing page or footer for free — no sponsorship or affiliate relationship required. Each app's pricing page includes a one-click copyable HTML snippet linking straight back to its verified cost breakdown.</p>
+<p class=muted>Every app with public pricing on Stillprice can embed our lightweight SVG badge on its own pricing page or footer for free, with no sponsorship or affiliate relationship required. The <a href="verified-badge.html">Pricing Verified badge page</a> explains what the badge means and gives you a copyable HTML snippet that links straight back to your verified cost breakdown.</p>
 <div class="badge-previews">
 <div class="badge-preview-tile"><span>Dark badge (/badges/pricing-verified.svg)</span><img src="/badges/pricing-verified.svg" alt="Pricing Verified by Stillprice" width="240" height="56"></div>
 <div class="badge-preview-tile light-surface"><span>Light badge (/badges/pricing-verified-light.svg)</span><img src="/badges/pricing-verified-light.svg" alt="Pricing Verified by Stillprice" width="240" height="56"></div>
 </div>
+<p><a class="btn alt" href="verified-badge.html">Get your badge snippet</a></p>
 <p class=muted>Not listed yet? <a href="mailto:{S['contact']}?subject=Stillprice%20free%20listing">Email us your public pricing page URL</a> and we will verify and add your app for free.</p>""",
  head=ld(webpage("advertise.html", _adt, _add, S["updated"]), crumbs(("Stillprice", "index.html"), ("Advertise", "advertise.html"))))
 
@@ -1263,6 +1266,63 @@ exec(open(R / "build_mcp_page.py").read())  # /mcp (human-facing page for the re
 (O / "style.css").write_text(CSS)
 (O / "favicon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#0c0c0c"/><rect x="7" y="9" width="18" height="2.6" rx="1.3" fill="#f3efe6"/><rect x="7" y="14.7" width="11.5" height="2.6" rx="1.3" fill="#f3efe6"/><rect x="7" y="20.4" width="14.5" height="2.6" rx="1.3" fill="#f3efe6" fill-opacity=".55"/></svg>')
 (O / "404.html").write_text(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Not found | Stillprice</title><meta name="robots" content="noindex"><link rel="icon" href="/favicon.svg" type="image/svg+xml">{FONTS}<link rel="stylesheet" href="/style.css">{ANALYTICS}</head><body><section class="hero"><div class="wrap"><p class="eyebrow">( 404 )</p><h1>Page not <em>found</em></h1><p style="margin:0"><a class="btn light" href="/">Go to the Stillprice comparison</a></p></div></section></body></html>')
+# ---- /verified-badge: vendor badge page with an app picker
+_vb_apps = []
+for _p in sorted(O.glob("*-pricing.html")):
+    if "-vs-" in _p.name: continue
+    _t = _p.read_text()
+    _m = re.search(r"data-badge-app='([^']+)'", _t)
+    _n = re.search(r"badge for ([^<]*)</summary>", _t)
+    if _m and _n:
+        _vb_apps.append((_m.group(1), _n.group(1)))
+_vb_apps.sort(key=lambda x: html.unescape(x[1]).lower())
+assert len(_vb_apps) == 29, len(_vb_apps)
+_vb_dark = S["base_url"] + "/badges/pricing-verified.svg"
+_vb_light = S["base_url"] + "/badges/pricing-verified-light.svg"
+def _vb_snip(slug, src):
+    return f'<a href="{S["base_url"]}/{slug}-pricing" target="_blank" rel="noopener"><img src="{src}" alt="Pricing Verified by Stillprice" width="240" height="56"></a>'
+_vb_default = "zipchat" if any(s == "zipchat" for s, _ in _vb_apps) else _vb_apps[0][0]
+_vb_opts = "".join(
+    f'<option value="{e(sl)}" data-url="{S["base_url"]}/{e(sl)}-pricing" data-dark="{e(_vb_snip(sl, _vb_dark))}" data-light="{e(_vb_snip(sl, _vb_light))}"' + (" selected" if sl == _vb_default else "") + f'>{nm}</option>'
+    for sl, nm in _vb_apps)
+_vb_list = " ".join(f'<a href="{e(sl)}-pricing.html">{nm}</a>' for sl, nm in _vb_apps)
+_vbt = "Pricing Verified by Stillprice Badge for App Makers | Stillprice"
+_vbd = "Embed the free Pricing Verified by Stillprice badge on your app's pricing page. Pick your app, copy the HTML snippet, and link to your hand-checked Stillprice breakdown."
+page("verified-badge.html", _vbt, _vbd,
+ f"""<p class=eyebrow>( For app makers )</p><h1>The Pricing Verified <em>badge</em></h1><p class=lead>A free badge for any app listed on Stillprice. It links merchants from your site to your hand-checked pricing breakdown on Stillprice.</p><!--/hero-->
+<div class="badge-previews vb-previews">
+<div class="badge-preview-tile"><span>Dark badge, on a dark page</span><a id=vb-link-dark href="{S['base_url']}/{_vb_default}-pricing"><img src="/badges/pricing-verified.svg" alt="Pricing Verified by Stillprice" width="240" height="56"></a></div>
+<div class="badge-preview-tile light-surface"><span>Light badge, on a light page</span><a id=vb-link-light href="{S['base_url']}/{_vb_default}-pricing"><img src="/badges/pricing-verified-light.svg" alt="Pricing Verified by Stillprice" width="240" height="56"></a></div>
+</div>
+<p class=muted>Files: <a href="/badges/pricing-verified.svg">pricing-verified.svg</a> (dark) and <a href="/badges/pricing-verified-light.svg">pricing-verified-light.svg</a> (light). Both are 240 × 56 SVG.</p>
+<h2>What "Pricing Verified" means</h2>
+<ul>
+<li><b>Hand-checked against your official pricing page.</b> We read each app's official public pricing page by hand and link it as the source, with the date we checked it.</li>
+<li><b>Re-checked weekly.</b> Every listed app's pricing page is read again each week, and changes are logged on <a href="price-moves.html">price moves</a> and the <a href="changelog.html">change log</a>.</li>
+<li><b>The same sample-store method as every other app.</b> We price a small, medium and large store with the same assumptions used for every app in the category, and show the math. See <a href="methodology.html">how we calculate</a>.</li>
+<li><b>Free for any listed app.</b> The badge costs nothing and needs no sponsorship or affiliate relationship.</li>
+<li><b>No pay-for-placement.</b> The badge does not change an app's prices, verdict, or position in any table. Tables are sorted by estimated monthly cost.</li>
+</ul>
+<p class=muted>The badge says we checked the published prices. It is not an endorsement of an app, and prices can change after the date shown.</p>
+<h2>Copy your embed snippet</h2>
+<div class="badge-embed vb-picker" data-badge-app="{_vb_default}">
+<div class="badge-embed-body" style="margin-top:0;padding-top:0;border-top:0">
+<div class="vb-select"><label for=vb-app>Your app</label><select id=vb-app aria-label="Choose your app">{_vb_opts}</select></div>
+<p class=muted>The snippet links to <a id=vb-dest href="{S['base_url']}/{_vb_default}-pricing">{S['base_url']}/{_vb_default}-pricing</a>.</p>
+<pre class='badge-code-wrap'><code class='badge-code'>{e(_vb_snip(_vb_default, _vb_dark))}</code></pre>
+<div class='badge-actions'>
+<button type='button' class='btn sm' data-track-event='badge_copy' data-track-app='{_vb_default}' data-track-variant='dark' data-copy-code='{e(_vb_snip(_vb_default, _vb_dark))}'>Copy dark badge HTML</button>
+<button type='button' class='btn alt sm' data-track-event='badge_copy' data-track-app='{_vb_default}' data-track-variant='light' data-copy-code='{e(_vb_snip(_vb_default, _vb_light))}'>Copy light badge HTML</button>
+<span class='badge-msg' role='status' aria-live='polite'></span>
+</div>
+<p class=muted style='margin-top:12px'>Paste it into your pricing page or footer. Use the dark badge on dark backgrounds and the light badge on light backgrounds. Please link the badge to your Stillprice pricing page, and do not change the badge image.</p>
+</div></div>
+<noscript><p class=muted>The app picker needs JavaScript. Each app's pricing page also has its own snippet in the "For vendors" box: {_vb_list}</p></noscript>
+<h2>Not listed, or want a custom check?</h2>
+<p>If your app is not on Stillprice yet, email <a href="mailto:ali@stillprice.com?subject=Stillprice%20free%20listing">ali@stillprice.com</a> with your public pricing page URL and we will check it and list your app for free. If you want us to check a plan or billing detail that our standard sample stores do not cover, email <a href="mailto:ali@stillprice.com?subject=Stillprice%20custom%20pricing%20check">ali@stillprice.com</a> and tell us what you need.</p>
+<p>Want a clearly labelled "Sponsor" placement as well? See the <a href="advertise.html">Founding Verified Sponsor slot</a>.</p>""",
+ head=ld(webpage("verified-badge.html", _vbt, _vbd, S["updated"]), crumbs(("Stillprice", "index.html"), ("Advertise", "advertise.html"), ("Pricing Verified badge", "verified-badge.html"))))
+
 (O / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{S['base_url']}/{'' if p=='index.html' else p[:-5]}</loc><lastmod>{S['updated']}</lastmod></url>\n" for p in PAGES) + "</urlset>\n")
 (O / "sitemap.txt").write_text("".join(f"{S['base_url']}/{'' if p=='index.html' else p[:-5]}\n" for p in PAGES))
 # ---- llms.txt for LLM crawlers
@@ -1294,6 +1354,7 @@ _llms = [
     f"- [Disclosure]({S['base_url']}/disclosure): Affiliate and editorial independence policy",
     "",
     f"- [Advertise & Vendor Badge]({S['base_url']}/advertise): $199/mo Founding Verified Sponsor slot and free embeddable Pricing Verified by Stillprice SVG badge",
+    f"- [Pricing Verified Badge]({S['base_url']}/verified-badge): Free embeddable Pricing Verified by Stillprice SVG badge (dark and light) with a copyable HTML snippet for each listed app",
     "",
     "## Alternatives Pages",
     f"- [Gorgias Alternatives]({S['base_url']}/gorgias-alternatives)",
