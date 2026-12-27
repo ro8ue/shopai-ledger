@@ -197,13 +197,13 @@ def related_links_box(fn):
     return "<nav class='box related-links' aria-label='Related Stillprice guides'><p><b>Keep comparing:</b> " + " · ".join(links) + "</p></nav>"
 
 def disclosure_note(fn, rest):
-    """Required disclosures: Gorgias and Searchanise (affiliates), Merrows and Aide (listed at the founder's request).
+    """Required disclosures: Gorgias, Searchanise and Omnisend (affiliates), Merrows and Aide (listed at the founder's request).
     Added to every app, comparison, alternatives and hub page that names one of them without already disclosing it."""
     if not (fn.endswith("-alternatives.html") or (fn.endswith("-pricing.html") and "-vs-" in fn) or fn in (SUPPORT, SLAND, "shopify-ai-email-sms-apps.html")):
         return ""
     txt = html.unescape(re.sub(r"<[^>]+>", " ", rest))
     out = []
-    aff = [n for n in ("Gorgias", "Searchanise") if re.search(rf"\b{n}\b", txt)]
+    aff = [n for n in ("Gorgias", "Searchanise", "Omnisend") if re.search(rf"\b{n}\b", txt)]
     if aff and not re.search(r"commission|is an affiliate|affiliate partner|affiliate app", txt, re.I):
         out.append(f"{' and '.join(aff)} {'is an affiliate app' if len(aff) == 1 else 'are affiliate apps'} for us: we may earn a commission if you sign up through a link labelled &quot;affiliate link&quot;, at no extra cost to you. Official pricing links go straight to the vendor, and affiliate status never changes a price, a verdict or a sort order. <a href='disclosure.html'>Affiliate disclosure</a>.")
     fnd = [n for n in ("Merrows", "Aide") if re.search(rf"\b{n}\b", txt)]
@@ -330,6 +330,8 @@ def sshort(a): return {"shopify-search-discovery": "Shopify Search & Discovery",
 
 # ---- Price-alert capture + click tagging (assets/track.js reads these data attributes; POSTs go to site/api/price-alert.js)
 AFFILIATES = {a["affiliate_url"]: a["slug"] for a in list(A) + list(SA) if a.get("affiliate_url")}
+_OMNI = json.load(open(R / "data/emailsms_apps.json"))["omnisend"]
+if _OMNI.get("affiliate_url"): AFFILIATES[_OMNI["affiliate_url"]] = "omnisend"  # Omnisend (Impact), approved 22 Dec 2026
 _OFFICIAL = {}
 for _a in list(A) + list(SA):
     for _k in ("pricing_url", "site_url", "shopify_url"):
@@ -596,13 +598,13 @@ def _bv_parse_vs(fn):
 def _bv_email_apps():
     if "KL" not in globals() or "OL" not in globals():
         return None
-    def pack(slug, name, totals, official):
-        return dict(slug=slug, name=name, pricing_url=official, affiliate_url=None,
+    def pack(slug, name, totals, official, affiliate=None):
+        return dict(slug=slug, name=name, pricing_url=official, affiliate_url=affiliate,
                     est=[{"total": t} for t in totals])
     kl = pack("klaviyo", "Klaviyo", [x["total"] for x in KL], "https://www.klaviyo.com/pricing")
-    om = pack("omnisend", "Omnisend", [x["total"] for x in OL], "https://www.omnisend.com/pricing")
+    om = pack("omnisend", "Omnisend", [x["total"] for x in OL], "https://www.omnisend.com/pricing", OM.get("affiliate_url"))
     ps = pack("postscript", "Postscript", [x["Starter"]["total"] for x in PL], "https://postscript.io/pricing")
-    om_sms = pack("omnisend", "Omnisend", [x["sms"] for x in OL], "https://www.omnisend.com/pricing")
+    om_sms = pack("omnisend", "Omnisend", [x["sms"] for x in OL], "https://www.omnisend.com/pricing", OM.get("affiliate_url"))
     return kl, om, ps, om_sms
 
 def _bv_email_category():
@@ -636,7 +638,7 @@ def _bv_email_category():
     else:
         para = ("Among email and SMS apps we can compare like for like, " + "; ".join(bits)
                 + ". Postscript is priced as SMS only, so it is not in that email and SMS total.")
-    return _bv_box([para], winners, aff_slugs=set())
+    return _bv_box([para], winners, aff_slugs={w["slug"] for w in winners if w.get("affiliate_url")})
 
 def best_value_html(fn):
     vs = _bv_parse_vs(fn)
@@ -1156,7 +1158,7 @@ page("methodology.html", "How We Calculate Shopify AI App Costs | Stillprice", "
 # ---- disclosure
 page("disclosure.html", "Affiliate Disclosure | Stillprice", "How Stillprice makes money and how that is kept separate from prices and rankings.",
  """<h1>Affiliate disclosure</h1><!--/hero--><div class=box><p><b>Stillprice earns a commission from some apps.</b> If you sign up through a link labelled "affiliate link", the app maker may pay us, at no extra cost to you. Every "official pricing" link still goes straight to the vendor with no affiliate code added. We do count clicks on outbound vendor buttons, use of the calculators and price-alert signups, using cookieless analytics (Vercel Web Analytics and Umami). The price-alert box stores only the email address you type, the app or page you signed up from, and the date.</p>
-<p>Apps we're currently an affiliate of: Gorgias (since 18 Oct 2026) and Searchanise (since 24 Oct 2026). This list is updated whenever that changes. Affiliate status never changes the prices we show, the math, or the sort order (always by estimated cost).</p>
+<p>Apps we're currently an affiliate of: Gorgias (since 18 Oct 2026), Searchanise (since 24 Oct 2026) and Omnisend (since 22 Dec 2026). This list is updated whenever that changes. Affiliate status never changes the prices we show, the math, or the sort order (always by estimated cost).</p>
 <p>We may also offer clearly-labelled sponsored placements. Sponsored content is always marked "Sponsored" and never changes an app's price data. See <a href="advertise.html">Advertise</a>.</p></div>""")
 
 # ---- privacy and terms (marketplace and directory listings need both URLs)
@@ -1171,7 +1173,7 @@ page("privacy.html", "Privacy Policy | Stillprice", "What Stillprice collects on
 </ul><p>We do not sell personal data, and we do not use it for advertising.</p></div>
 <div class=box><h2 style="margin-top:0">The MCP server</h2><p>The Stillprice MCP server at <code>https://stillprice.com/api/mcp</code> is read-only. It needs no authentication, no API key and no account. It answers pricing questions from Stillprice's published data and does not connect to your Shopify store, so it never receives store data. The server code keeps no database and stores no record of your requests or personal information. As with any website, the host processes technical request data to deliver each response. See <a href="mcp.html">the MCP server page</a>.</p></div>
 <div class=box><h2 style="margin-top:0">Other services and links</h2><ul>
-<li><b>Affiliate links.</b> Some links to Gorgias and Searchanise are affiliate links, labelled as such. If you follow one, that vendor or its affiliate network may record the referral under its own privacy policy. See our <a href="disclosure.html">affiliate disclosure</a>.</li>
+<li><b>Affiliate links.</b> Some links to Gorgias, Searchanise and Omnisend are affiliate links, labelled as such. If you follow one, that vendor or its affiliate network may record the referral under its own privacy policy. See our <a href="disclosure.html">affiliate disclosure</a>.</li>
 <li><b>Substack newsletter.</b> <a href="https://stillprice.substack.com/subscribe" rel="noopener">The Ledger</a> is sent through Substack. If you subscribe, Substack handles your email address under its own privacy policy.</li>
 <li><b>Fonts.</b> Pages load fonts from Google Fonts, which receives your browser's request for those files.</li>
 </ul></div>
@@ -1273,7 +1275,7 @@ _llms = [
     "",
     "## Editorial Rules & Disclosures",
     "- Official pricing links go directly to the vendor with no affiliate code added.",
-    "- Current affiliates: Gorgias (since 18 Oct 2026) and Searchanise (since 24 Oct 2026). Affiliate status never changes prices, math, verdicts, or sort order.",
+    "- Current affiliates: Gorgias (since 18 Oct 2026), Searchanise (since 24 Oct 2026) and Omnisend (since 22 Dec 2026). Affiliate status never changes prices, math, verdicts, or sort order.",
     "- Merrows and Aide were listed at their founders' request and are not affiliates.",
     "- Unpublished prices are marked 'Not public' rather than estimated.",
     "",

@@ -36,7 +36,7 @@ Boost, Klevu and Nosto assign tiers by quote, so for them the tool returns `quot
 ### `get_recent_price_moves`
 The dated `/price-moves` log, newest first (15 entries), with the verbatim change-log text, structured old vs new figures where Stillprice published them, and the source link. Filters: `limit` (1-50, default 10), `app`, `since` (YYYY-MM-DD). Example: LimeSpot, 14 Dec 2026: small $19.99 → $79, medium $149.99 → $299, large $525 → $899.
 
-Disclosures are attached to results automatically: **Gorgias and Searchanise** are affiliate partners (affiliate status never changes prices, math or order; the affiliate URLs themselves are deliberately *not* in the data bundle) and **Merrows and Aide** are listed at their founders' request.
+Disclosures are attached to results automatically: **Gorgias, Searchanise and Omnisend** are affiliate partners (affiliate status never changes prices, math or order; the affiliate URLs themselves are deliberately *not* in the data bundle) and **Merrows and Aide** are listed at their founders' request.
 
 ## Human page at /mcp
 
@@ -111,7 +111,7 @@ Tools:
 - estimate_app_cost: the real bill for your volume (conversations and AI resolution, email profiles and US texts, or catalog and traffic), with the math shown line by line.
 - get_recent_price_moves: the dated price-moves log, newest first, with old vs new figures and source links.
 
-Read-only, free, no sign-in. Affiliate relationships (Gorgias, Searchanise) and founder-requested listings (Merrows, Aide) are disclosed in the results and never change a price, a calculation or the ranking.
+Read-only, free, no sign-in. Affiliate relationships (Gorgias, Searchanise, Omnisend) and founder-requested listings (Merrows, Aide) are disclosed in the results and never change a price, a calculation or the ranking.
 
 **Example prompts:**
 1. "Compare Gorgias and Zipchat for a Shopify store with 1,000 support conversations a month."

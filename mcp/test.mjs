@@ -153,7 +153,8 @@ await t("Klaviyo vs Omnisend: $105/$570/$2,080 vs $86/$501/$1,809", async () => 
   assert.deepEqual(["small", "medium", "large"].map((s) => bill(r, "omnisend", s)), [86, 501, 1809]);
   assert.equal(r.structuredContent.comparison_pages[0].url, "https://stillprice.com/klaviyo-vs-omnisend-pricing");
   assert.equal(r.structuredContent.sample_store_definitions.email_sms[2].active_profiles, 75000);
-  assert.deepEqual(r.structuredContent.disclosures, []);
+  assert.equal(r.structuredContent.disclosures.length, 1); assert.match(r.structuredContent.disclosures[0], /^Omnisend: Affiliate disclosure/);  // Omnisend affiliate since 22 Dec 2026
+  assert.equal(r.structuredContent.apps.find((a) => a.slug === "klaviyo").disclosure, null);
 });
 await t("Disclosures: Searchanise affiliate, Merrows and Aide founder-requested", async () => {
   const r = await call("compare_shopify_apps", { apps: ["Merrows", "Aide", "Gorgias"] });
@@ -264,8 +265,8 @@ await t("bundle: 29 apps (15 support / 11 search / 3 email), every app has a Sti
   assert.equal(APPS.length, 29);
   const c = {}; for (const a of APPS) c[a.category] = (c[a.category] || 0) + 1; assert.deepEqual(c, { support: 15, search_recs: 11, email_sms: 3 });
   for (const a of APPS) { assert.match(a.stillprice_url, /^https:\/\/stillprice\.com\/[a-z0-9-]+-pricing$/, a.slug); assert.ok(a.checked, a.slug + " checked date"); }
-  assert.equal(JSON.stringify(DATA).includes("affiliate_url"), false); assert.equal(JSON.stringify(DATA).includes("partner."), false);
-  assert.deepEqual(APPS.filter((a) => a.disclosure === "affiliate").map((a) => a.slug).sort(), ["gorgias", "searchanise"]);
+  assert.equal(JSON.stringify(DATA).includes("affiliate_url"), false); assert.equal(JSON.stringify(DATA).includes("partner."), false); assert.equal(JSON.stringify(DATA).includes("your.omnisend.com"), false, "affiliate URL must never be served");
+  assert.deepEqual(APPS.filter((a) => a.disclosure === "affiliate").map((a) => a.slug).sort(), ["gorgias", "omnisend", "searchanise"]);
   assert.deepEqual(APPS.filter((a) => a.disclosure === "founder_requested").map((a) => a.slug).sort(), ["aide", "merrows"]);
 });
 await t("all 29 apps x 3 sample stores: JS engine == Stillprice's Python models (exact totals and plans)", async () => {

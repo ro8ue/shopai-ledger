@@ -2,7 +2,7 @@
 # Every price comes from /workspace/stillprice-emailsms-2026-11/price-sheet.md (official prices
 # hand-checked 9 Nov 2026, Option B sizes locked 11 Nov 2026). Totals are computed here and
 # asserted against the sheet so a typo cannot slip through.
-import json as _json
+import json as _json, html as _html
 ED = _json.load(open(R / "data/emailsms_apps.json")); EC = ED["category"]; ES_ = EC["sizes"]
 ELAND = EC["slug"] + ".html"
 ECK = hd(EC["checked"])  # "9 Nov 2026"
@@ -25,6 +25,10 @@ for s in ES_:
 assert [x["total"] for x in KL] == [105, 570, 2080], KL
 # ---- Omnisend
 OM = ED["omnisend"]
+OM_AFF = OM.get("affiliate_url")  # labelled "Try Omnisend (affiliate link)" button only; official pricing links never carry it
+OM_AFF_BTN = (f"<a class='btn alt' href='{_html.escape(OM_AFF)}' rel='sponsored noopener' target='_blank'>Try Omnisend (affiliate link)</a>" if OM_AFF else "")
+OM_NOTE = ("<p class=muted>Omnisend is an affiliate app for us. Official pricing links go straight to the vendor. The labelled affiliate link is separate, "
+           "and affiliate status never changes a verdict or the sort order. We have no affiliate deal with Klaviyo or Postscript.</p>")
 def o_tier(n):
     return max([t for t in OM["tiers_used"] if t[0] <= n], key=lambda t: t[0])
 def o_rate(spend_guess):
@@ -68,7 +72,7 @@ def vbox(app, suits, over, gotchas, bottom, over_label="Who overpays, and why.")
     g = "".join(f"<li>{x}</li>" for x in gotchas)
     return (f"<div class='box verdict'><p class=eyebrow style='color:inherit;opacity:.6;margin:0 0 6px'>( Our verdict )</p><h2 style='margin-top:0'>Honest take: {e(app)}</h2>"
             f"<p><b>Who it suits.</b> {suits}</p><p><b>{over_label}</b> {over}</p><p><b>Gotchas.</b></p><ul>{g}</ul><p><b>Bottom line.</b> {bottom}</p>"
-            "<p class=muted style='font-size:14px'>Opinion, written by a person. Numbers come from the estimates on this site. We have no affiliate deal with Klaviyo, Omnisend or Postscript. <a href='principles.html'>Affiliate status never changes a verdict.</a></p></div>")
+            "<p class=muted style='font-size:14px'>Opinion, written by a person. Numbers come from the estimates on this site. " + ("Omnisend is an affiliate app for us: we may earn a commission if you sign up through a link labelled &quot;affiliate link&quot;, at no extra cost to you. We have no affiliate deal with Klaviyo or Postscript." if OM_AFF and app.startswith("Omnisend") else ("We have no affiliate deal with Klaviyo or Postscript. Omnisend is an affiliate app for us." if OM_AFF else "We have no affiliate deal with Klaviyo, Omnisend or Postscript.")) + " <a href='principles.html'>Affiliate status never changes a verdict.</a></p></div>")
 def card(label, s, total, plan, math):
     return (f"<div class=card><b>{label}</b> <span class=muted>({s['contacts']:,} contacts, {s['emails']:,} emails, {s['sms']:,} US texts a month)</span>"
             f"<div class=num>{total}<span class=muted>/mo</span></div><span class=plan>{e(plan)}</span><ul class=math>" + "".join(f"<li>{x}</li>" for x in math) + "</ul></div>")
@@ -156,7 +160,8 @@ page("omnisend-pricing.html", "Omnisend Pricing 2026: Real Monthly Cost, Plans &
  + "<h2>How SMS is billed</h2><p>SMS is a separate monthly credits subscription. US rates drop as your monthly SMS spend rises: $0.009 per text from $10 to $49.99 of spend, $0.0085 from $50 to $999.99, $0.008 from $1,000 to $9,999.99 and $0.007 from $10,000. Other countries cost more, and MMS goes to US and Canada recipients only. Unused credits roll over once and expire after 60 days.</p>"
  + "<h2>How AI is billed</h2><p>Omnisend's AI tools (Omnisend Agent, AI segment builder, AI subject lines, product recommender, personalized send time) are bundled by plan. Pro gets the fuller Agent Pro set. Standard gets a smaller set, and some Pro features are paid add-ons on Standard. We do not add any add-ons to the totals.</p>"
  + f"<h2>Estimated monthly cost by store size</h2><div class='grid est'>{oc}</div>{ASSUME}"
- + f"<p><a class=btn href='https://www.omnisend.com/pricing/' rel='nofollow noopener' target='_blank'>See Omnisend's official pricing</a><a class='btn alt' href='https://apps.shopify.com/omnisend' rel='nofollow noopener' target='_blank'>Shopify App Store listing</a></p>"
+ + (f"<p><a class=btn href='https://www.omnisend.com/pricing/' rel='nofollow noopener' target='_blank'>See Omnisend's official pricing</a>{OM_AFF_BTN}</p>" + AFF_NOTE.format(nm="Omnisend") + OM_NOTE if OM_AFF else
+    f"<p><a class=btn href='https://www.omnisend.com/pricing/' rel='nofollow noopener' target='_blank'>See Omnisend's official pricing</a><a class='btn alt' href='https://apps.shopify.com/omnisend' rel='nofollow noopener' target='_blank'>Shopify App Store listing</a></p>")
  + faqh(ofaq)
  + srcs([("Omnisend pricing page", "https://www.omnisend.com/pricing/", ECK), ("Omnisend pricing plans 2026 (help center)", "https://support.omnisend.com/en/articles/3533018-omnisend-pricing-plans-2026", ECK), ("Manage your Omnisend SMS credits (help center)", "https://support.omnisend.com/en/articles/1832295-manage-your-omnisend-sms-credits-subscription", ECK), ("Shopify App Store listing", "https://apps.shopify.com/omnisend", ECK)])
  + vendor_badge_box("omnisend", "Omnisend", "omnisend-pricing.html")
@@ -214,7 +219,20 @@ def lower_line(lab, na, va, nb, vb, note=""):
     return f"<li><b>{lab}:</b> {lo} is lower on our assumptions ({ap(vl)} vs {ap(vh)}, {em(round(vh - vl, 2))} a month less).{note}</li>"
 def vs_tbl(na, nb, rows):
     return f"<div class=tw><table class=vs><thead><tr><th scope=col>Metric</th><th scope=col>{na}</th><th scope=col>{nb}</th></tr></thead><tbody>" + "".join(f"<tr><th scope=row>{l}</th><td>{a}</td><td>{b}</td></tr>" for l, a, b in rows) + "</tbody></table></div>"
-OFF = lambda *ns: "<p>" + "".join(f"<a class='btn{' alt' if i else ''}' href='{u}' rel='nofollow noopener' target='_blank'>{n} official pricing</a>" for i, (n, u) in enumerate(ns)) + "</p><p class=muted>We have no affiliate deal with these apps. Official links go straight to the vendor.</p>"
+def OFF(*ns, affiliate=True):
+    # Official pricing buttons stay untracked. When Omnisend is one of the apps and affiliate=True, its separate labelled affiliate button follows its official button.
+    bits, has_om = [], False
+    for i, (n, u) in enumerate(ns):
+        bits.append(f"<a class='btn{' alt' if i else ''}' href='{u}' rel='nofollow noopener' target='_blank'>{n} official pricing</a>")
+        if n == "Omnisend" and OM_AFF and affiliate:
+            bits.append(OM_AFF_BTN); has_om = True
+    if not OM_AFF or not any(n == "Omnisend" for n, _ in ns):
+        note = "<p class=muted>We have no affiliate deal with these apps. Official links go straight to the vendor.</p>"
+    elif has_om:
+        note = OM_NOTE
+    else:
+        note = "<p class=muted>Omnisend is an affiliate app for us: we may earn a commission if you sign up through a link labelled &quot;affiliate link&quot;, at no extra cost to you. Official pricing links go straight to the vendor, and affiliate status never changes a price, a verdict or a sort order. We have no affiliate deal with Klaviyo or Postscript.</p>"
+    return "<p>" + "".join(bits) + "</p>" + note
 KU, OU, PU = ("Klaviyo", "https://www.klaviyo.com/pricing"), ("Omnisend", "https://www.omnisend.com/pricing/"), ("Postscript", "https://postscript.io/pricing")
 VS = {}
 # Klaviyo vs Omnisend
@@ -308,7 +326,7 @@ page(SMSFN, "Shopify SMS Marketing Cost per Text 2026: Klaviyo vs Omnisend vs Po
  + f"<li><b>Dedicated numbers.</b> A dedicated short code is ${PS['short_code']} a month on Postscript.</li>"
  + f"<li><b>AI.</b> Postscript's AI Plan is ${PS['ai_plan']} a month on top of the totals above. None of our figures include AI add-ons.</li>"
  + "<li><b>Inbound replies and other countries.</b> Some carriers charge for inbound messages, and rates outside the US are higher.</li></ul>"
- + OFF(KU, OU, PU) + faqh(_sfaq)
+ + OFF(KU, OU, PU, affiliate=False) + faqh(_sfaq)
  + srcs([("Klaviyo pricing page and calculator", "https://www.klaviyo.com/pricing", ECK), ("Omnisend pricing page", "https://www.omnisend.com/pricing/", ECK), ("Manage your Omnisend SMS credits (help center)", "https://support.omnisend.com/en/articles/1832295-manage-your-omnisend-sms-credits-subscription", ECK), ("Postscript pricing page", "https://postscript.io/pricing", ECK), ("Understanding carrier fees (Postscript help center)", "https://help.postscript.io/en/articles/13563901-understanding-carrier-fees", ECK)])
  + f"<p>Compare: {compare_links().replace(' · <a href=' + chr(39) + SMSFN + chr(39) + '>SMS marketing cost per text</a>', '')} · {HUBLINK}</p>{NEWS}",
  head=ld(webpage(SMSFN, "Shopify SMS Marketing Cost per Text 2026: Klaviyo vs Omnisend vs Postscript | Stillprice", "SMS cost per text on Klaviyo, Omnisend and Postscript for Shopify stores.", EC["checked"]), crumbsld(SMSFN, "SMS cost per text")) + faqp(_sfaq), footer_checked=EC["checked"])
@@ -405,6 +423,7 @@ page("klaviyo-cost-calculator.html", _kct, _kcd,
 <h2>Side-by-side breakdown</h2><p class=muted>Tap any app to inspect the exact math. List prices checked by hand {ECK}. Profile tiers are locked to the three official sizes we check weekly because Stillprice never guesses unpublished intermediate tiers.</p>
 <div id=kc-rows class=crows></div>
 <p class=muted>Assumes 1-segment US SMS (under 160 characters, no emoji). Taxes, MMS, international SMS, and AI add-ons excluded. See <a href="klaviyo-pricing.html">Klaviyo pricing</a>, <a href="klaviyo-alternatives.html">Klaviyo alternatives</a>, and <a href="methodology.html#emailsms">how we calculate email &amp; SMS</a>.</p>
+""" + (("<p class=muted>Omnisend is an affiliate app for us: we may earn a commission if you sign up through a link labelled &quot;affiliate link&quot;, at no extra cost to you. Official pricing links go straight to the vendor, and affiliate status never changes a price, a verdict or a sort order. We have no affiliate deal with Klaviyo or Postscript. <a href='disclosure.html'>Affiliate disclosure</a>.</p>") if OM_AFF else "") + """
 <script>window.SP_EMAILSMS={json.dumps({"klaviyo": K, "omnisend": OM, "postscript": PS})};</script><script src="receipt.js" defer></script><script src="klaviyo-calc.js" defer></script>"""
  + NEWS,
  head=ld({"@context": "https://schema.org", "@type": "WebApplication", "name": "Stillprice Klaviyo Cost Calculator", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": curl("klaviyo-cost-calculator.html"), "description": _kcd, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Stillprice", "url": S["base_url"] + "/"}}, crumbsld("klaviyo-cost-calculator.html", "Klaviyo cost calculator")),
@@ -429,7 +448,8 @@ page("omnisend-alternatives.html", _oat, _oad,
  f"{CRUMB}Omnisend alternatives</p><h1>Omnisend alternatives, compared on real cost</h1><p class=lead>On our assumptions, Omnisend (Pro + US SMS) costs about <b>{em(OL[0]['total'])}</b> a month for a small store, <b>{em(OL[1]['total'])}</b> for a medium store, and <b>{em(OL[2]['total'])}</b> for a large store (<a href='omnisend-pricing.html'>see the math</a>). Here is how the alternatives compare for the same store.</p>{HERO_END}"
  f"<div class='box quick-answer' role='region' aria-label='Quick answer'><b>Quick answer:</b> On our email + US SMS assumptions, Omnisend Pro ({em(OL[0]['total'])} / {em(OL[1]['total'])} / {em(OL[2]['total'])}) is lower than <a href='klaviyo-pricing.html'>Klaviyo</a> ({em(KL[0]['total'])} / {em(KL[1]['total'])} / {em(KL[2]['total'])}) at all three store sizes. <a href='postscript-pricing.html'>Postscript</a> publishes SMS-only pricing ($49 / {ap(PL[1]['Starter']['total'])} / {ap(PL[2]['Starter']['total'])}); Attentive is quote-only.</div>"
  f"{ESZ}<div class=tw><table class=cmp>" + hub_head("How it bills") + f"<tbody>{_oa_rows}</tbody></table></div>{ASSUME}"
- f"<p><a class=btn href='klaviyo-cost-calculator.html'>Compare in the interactive calculator</a><a class='btn alt' href='{OU[1]}' rel='nofollow noopener' target='_blank'>Omnisend official pricing</a></p>"
+ f"<p><a class=btn href='klaviyo-cost-calculator.html'>Compare in the interactive calculator</a><a class='btn alt' href='{OU[1]}' rel='nofollow noopener' target='_blank'>Omnisend official pricing</a>{OM_AFF_BTN}</p>"
+ + (OM_NOTE if OM_AFF else "")
  + faqh(_oa_faq)
  + f"<p class=muted>Compare: <a href='klaviyo-vs-omnisend-pricing.html'>Klaviyo vs Omnisend</a> · <a href='omnisend-vs-postscript-pricing.html'>Omnisend vs Postscript</a> · <a href='klaviyo-alternatives.html'>Klaviyo alternatives</a> · {HUBLINK}</p>{NEWS}",
  head=faqp(_oa_faq) + ld(webpage("omnisend-alternatives.html", _oat, _oad, EC["checked"]), crumbsld("omnisend-alternatives.html", "Omnisend alternatives")),
