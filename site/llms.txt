@@ -26,6 +26,7 @@ Last updated: 2026-12-21
 - [Disclosure](https://stillprice.com/disclosure): Affiliate and editorial independence policy
 
 - [Advertise & Vendor Badge](https://stillprice.com/advertise): $199/mo Founding Verified Sponsor slot and free embeddable Pricing Verified by Stillprice SVG badge
+- [Pricing Verified Badge](https://stillprice.com/verified-badge): Free embeddable Pricing Verified by Stillprice SVG badge (dark and light) with a copyable HTML snippet for each listed app
 
 ## Alternatives Pages
 - [Gorgias Alternatives](https://stillprice.com/gorgias-alternatives)

@@ -611,8 +611,8 @@ class DesignTests(unittest.TestCase):
         self.assertIn('clearly labelled "Sponsor"', adv)
         self.assertIn('The Ledger', adv)
         self.assertIn('Strict editorial independence', adv)
-        self.assertIn('Sponsors never buy rankings, verdicts, sort order, or altered pricing math', adv)
-        self.assertIn('mailto:alinkewu@gmail.com?subject=Stillprice%20Founding%20Verified%20Sponsor', adv)
+        self.assertIn("Sponsorship never changes an app's prices, math, verdicts, or sort order", adv)
+        self.assertIn('mailto:ali@stillprice.com?subject=Stillprice%20Founding%20Verified%20Sponsor', adv)
         self.assertIn('id="verified-badge"', adv)
         self.assertIn('/badges/pricing-verified.svg', adv)
         self.assertIn('/badges/pricing-verified-light.svg', adv)
@@ -915,3 +915,59 @@ class DesignTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class VerifiedBadgePageTests(unittest.TestCase):
+    def read(self, name):
+        return (ROOT / 'site' / name).read_text()
+
+    def test_verified_badge_page(self):
+        vb = self.read('verified-badge.html')
+        self.assertIn('<link rel="canonical" href="https://stillprice.com/verified-badge">', vb)
+        self.assertIn('src="/badges/pricing-verified.svg"', vb)
+        self.assertIn('src="/badges/pricing-verified-light.svg"', vb)
+        self.assertIn('light-surface', vb)
+        for phrase in ('official public pricing page', 'weekly', 'same sample-store method', 'Free for any listed app', 'No pay-for-placement'):
+            self.assertIn(phrase, vb)
+        self.assertIn("<select id=vb-app", vb)
+        self.assertEqual(vb.count('<option value='), 29)
+        self.assertIn('data-url="https://stillprice.com/zipchat-pricing"', vb)
+        self.assertIn("<code class='badge-code'>", vb)
+        self.assertIn('https://stillprice.com/zipchat-pricing', vb)
+        self.assertIn("data-track-variant='dark'", vb)
+        self.assertIn("data-track-variant='light'", vb)
+        self.assertIn('mailto:ali@stillprice.com', vb)
+        self.assertIn('href="/advertise"', vb)
+        track = self.read('track.js')
+        self.assertIn('initBadgePicker', track)
+        self.assertIn('initBadgePicker();', track)
+
+    def test_verified_badge_svg_assets(self):
+        for fname in ('pricing-verified.svg', 'pricing-verified-light.svg'):
+            src = (ROOT / 'assets' / 'badges' / fname).read_text()
+            out = self.read('badges/' + fname)
+            self.assertEqual(src, out)
+            self.assertIn('Pricing Verified by Stillprice', out)
+            self.assertIn('width="240" height="56"', out)
+            self.assertLess(len(out), 4096)
+
+    def test_verified_badge_listed_and_linked(self):
+        for name in ('sitemap.xml', 'sitemap.txt', 'llms.txt'):
+            self.assertIn('https://stillprice.com/verified-badge', self.read(name), name)
+        self.assertIn('href="/verified-badge"', self.read('advertise.html'))
+        self.assertIn('href="/verified-badge"', self.read('index.html'))
+        self.assertIn('href="/verified-badge"', self.read('zipchat-pricing.html'))
+
+    def test_advertise_founding_sponsor_terms(self):
+        adv = self.read('advertise.html')
+        self.assertIn('Founding Verified Sponsor: $199/month', adv)
+        self.assertIn('limited number of founding slots', adv)
+        self.assertIn('keep the $199/month rate', adv)
+        self.assertIn('Priority re-checks', adv)
+        self.assertIn('direct link to your Stillprice pricing breakdown', adv)
+        self.assertIn('clearly labelled "Sponsor"', adv)
+        self.assertIn('listed on our <a href="/disclosure">disclosure</a>', adv)
+        self.assertIn('cancel anytime', adv)
+        self.assertIn('mailto:ali@stillprice.com?subject=Stillprice%20Founding%20Verified%20Sponsor%20(%24199%2Fmo)', adv)
+        self.assertNotRegex(adv, r'\d[\d,.]*\s*(monthly visitors|visitors|subscribers|pageviews)')
+        self.assertIn('Any sponsor will be named on this page', self.read('disclosure.html'))

@@ -481,3 +481,8 @@ main .stats{margin:28px 0 8px}
 @media(max-width:900px){.mcp-tester{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.mcp-endpoint{flex-direction:column}.mcp-endpoint .mcp-copy{border-left:0;border-top:1px solid var(--bd);border-radius:0 0 var(--r) var(--r);padding:14px 22px}.mcp-tool{padding:22px}.mcp-tester-in,.mcp-tester-out{padding:18px}.mcp-code pre{padding-right:20px;padding-top:54px}.mcp-regid{margin-left:0}}
 @media(prefers-reduced-motion:reduce){.mcp-tab,.mcp-preset{transition:none}}
+.vb-select{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:0 0 12px}
+.vb-select label{font-size:13px;color:var(--mute);margin:0}
+.vb-select select{background:var(--surf);border:1px solid #4a4742;border-radius:var(--r);padding:8px 10px;font:400 13.5px/1.2 var(--sans);color:var(--tx);max-width:320px;min-width:220px}
+.vb-select select option{background:var(--surf);color:var(--tx)}
+.vb-previews{margin:8px 0 10px}

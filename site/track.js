@@ -139,6 +139,36 @@
     });
   }
 
+  // /verified-badge: the app picker swaps the embed snippet, copy buttons and preview links.
+  function initBadgePicker() {
+    var sel = document.getElementById("vb-app");
+    if (!sel) return;
+    var box = closest(sel, ".badge-embed");
+    function apply() {
+      var opt = sel.options[sel.selectedIndex];
+      if (!opt) return;
+      var dark = opt.getAttribute("data-dark") || "";
+      var light = opt.getAttribute("data-light") || "";
+      var url = opt.getAttribute("data-url") || "";
+      var pre = box && box.querySelector("code.badge-code");
+      if (pre) pre.textContent = dark;
+      var btns = box ? box.querySelectorAll('button[data-track-event="badge_copy"]') : [];
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].setAttribute("data-copy-code", btns[i].getAttribute("data-track-variant") === "light" ? light : dark);
+        btns[i].setAttribute("data-track-app", sel.value);
+      }
+      if (box) box.setAttribute("data-badge-app", sel.value);
+      var dest = document.getElementById("vb-dest");
+      if (dest && url) { dest.setAttribute("href", url); dest.textContent = url; }
+      var links = [document.getElementById("vb-link-dark"), document.getElementById("vb-link-light")];
+      for (var j = 0; j < links.length; j++) if (links[j] && url) links[j].setAttribute("href", url);
+      var msg = box && box.querySelector(".badge-msg");
+      if (msg) msg.textContent = "";
+    }
+    sel.addEventListener("change", apply);
+    apply();
+  }
+
   function init() {
     var calcs = document.querySelectorAll('[data-track-event="calculator_interact"]');
     for (var i = 0; i < calcs.length; i++) watchCalc(calcs[i]);
@@ -146,6 +176,7 @@
     for (var j = 0; j < forms.length; j++) watchForm(forms[j]);
     var copies = document.querySelectorAll('button[data-track-event="badge_copy"]');
     for (var k = 0; k < copies.length; k++) watchBadgeCopy(copies[k]);
+    initBadgePicker();
     // No-JS fallback lands back on the page with ?alert=ok|error
     try {
       var q = new URLSearchParams(location.search).get("alert");
