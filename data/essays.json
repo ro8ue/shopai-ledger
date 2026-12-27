@@ -96,6 +96,185 @@
       ]
     },
     {
+      "slug": "gorgias-pro-is-550-on-the-page-1015",
+      "date": "26 Dec 2026",
+      "iso": "2026-12-26",
+      "kind": "The Fine Print",
+      "title": "Gorgias Pro is $550 on the page. $1,015 on the bill",
+      "html_title": "Gorgias Pro is $550 on the page. $1,015 on the bill | Stillprice",
+      "description": "For a store with 1,000 chats a month, $465 of the Gorgias Pro bill is AI interactions past the 190 included.",
+      "thesis": "For a store with 1,000 chats a month, $465 of the bill is AI interactions past the 190 included.",
+      "dek": "For a store with 1,000 chats a month, $465 of the bill is AI interactions past the 190 included.",
+      "checked": "26 Dec 2026",
+      "og": "essays-gorgias-pro-is-550-on-the-page-1015-og-1200x630.png",
+      "conflict": "We earn a commission if you sign up to Gorgias or Searchanise through our labelled affiliate links on stillprice.com. Affiliate status never changes prices, verdicts or sort order.",
+      "substack": "https://stillprice.substack.com/p/gorgias-pro-is-550-on-the-page-1015",
+      "sections": [
+        [
+          "_intro",
+          [
+            "Gorgias Pro with AI Agent is $550 a month on the pricing page: $360 for the helpdesk plus $190 for the AI Agent. On our numbers, a medium store with 1,000 conversations a month pays $1,015. The extra $465 is AI interactions past the 190 included.",
+            "The plan card shows one number. The bill can show another. Here's where the gap comes from, in numbers."
+          ]
+        ],
+        [
+          "1. What the $550 buys",
+          [
+            "<a href='https://www.gorgias.com/pricing' rel='noopener'>Gorgias's pricing page</a>, read on 26 Dec 2026, lists Pro at $550 a month on monthly billing. The card breaks it down: Helpdesk $360/mo and AI Agent $190/mo. Included: 2,000 tickets a month and 190 automated interactions."
+          ]
+        ],
+        [
+          "2. What happens past 190",
+          [
+            "The page's own product data says: \"Overage above the plan's included allowance is billed at $1.50 per interaction.\" It also says each automated interaction counts as one helpdesk ticket.",
+            "Our medium sample store has 1,000 conversations a month. We assume AI handles 50% of them, which is Stillprice's assumption, not a Gorgias figure. That's 500 AI interactions.",
+            "<ul><li>500 AI interactions - 190 included = 310 extra</li><li>310 x $1.50 = $465</li><li>$550 + $465 = $1,015</li></ul>",
+            "Tickets: 1,000 conversations, AI-handled ones included, sit inside the 2,000 included, so there's no ticket overage in this example. Pro charges $36 per extra 100 tickets."
+          ]
+        ],
+        [
+          "3. The table shows a different rate",
+          [
+            "The comparison table on the same page lists \"Per automated interaction\" at $1.00, $0.90, $0.90 and $0.85 across Starter, Basic, Pro and Advanced. The page's product data prices the included AI Agent block at $1.00 per interaction on a monthly contract and $0.90 on annual, and 190 x $1.00 = $190, the AI Agent line on the Pro card. The $1.50 is the rate the page's product data gives for interactions past the allowance. If your quote uses a different overage rate, the bill changes. Get it in writing."
+          ]
+        ],
+        [
+          "4. Annual billing lowers the plan, not necessarily the overage",
+          [
+            "On annual billing, Pro's helpdesk is $300 a month and the AI Agent is $171, so the card is $471 a month. That's $79 a month under $550. We didn't find an annual overage rate, so we don't assume the $1.50 changes."
+          ]
+        ],
+        [
+          "5. Your AI share moves the bill",
+          [
+            "If AI handles fewer than 500 of your 1,000 conversations, the overage shrinks. At 190 or fewer, there's no AI overage and the bill is the $550 card. Check your own automation rate in Gorgias before you budget."
+          ]
+        ],
+        [
+          "What to do today",
+          [
+            "<ol><li>Open last month's Gorgias reports and count conversations, and how many the AI resolved.</li><li>Subtract the 190 included on Pro. Multiply what's left by $1.50.</li><li>Add $550 on monthly billing, or $471 on annual.</li><li>Put your own volume into the <a href='free-calculator.html'>free calculator</a> and compare other support apps at the same volume.</li></ol>",
+            "Sources, read on 26 Dec 2026: <a href='https://www.gorgias.com/pricing' rel='noopener'>gorgias.com/pricing</a> (plan cards, included tickets and interactions, the $1.50 overage in the page's product data, annual prices in the page data, the comparison table rates) and <a href='https://apps.shopify.com/helpdesk' rel='noopener'>apps.shopify.com/helpdesk</a> (helpdesk prices and ticket overage). The 310, $465, $1,015 and $79 figures are our arithmetic. Estimates assume AI handles 50% of conversations, monthly billing unless noted, and exclude taxes, add-ons, SMS and voice."
+          ]
+        ]
+      ],
+      "related": [
+        [
+          "gorgias-pricing.html",
+          "Gorgias pricing: full breakdown and real monthly bills"
+        ],
+        [
+          "gorgias-alternatives.html",
+          "Gorgias alternatives by real monthly cost"
+        ],
+        [
+          "free-calculator.html",
+          "Free Shopify AI support cost calculator"
+        ],
+        [
+          "shopify-ai-support-apps.html",
+          "All Shopify AI support apps by real monthly cost"
+        ]
+      ]
+    },
+    {
+      "slug": "tidio-charges-the-ai-price-for-chats",
+      "date": "26 Dec 2026",
+      "iso": "2026-12-26",
+      "kind": "Thursday deep-dive",
+      "title": "Tidio charges the AI price for chats your team answers",
+      "html_title": "Tidio charges the AI price for chats your team answers | Stillprice",
+      "description": "On Tidio, Lyro and your team share one conversation quota, so 1,000 conversations cost $700 with Lyro instead of $199 without.",
+      "thesis": "On Tidio, Lyro and your team share one conversation quota, so the bill does not fall when the AI does less.",
+      "dek": "On Tidio, Lyro and your team share one conversation quota, so the bill does not fall when the AI does less.",
+      "checked": "26 Dec 2026",
+      "og": "essays-tidio-charges-the-ai-price-for-chats-og-1200x630.png",
+      "conflict": "Merrows and Aide asked to be listed and are not Stillprice affiliates. We checked every number on their pricing pages ourselves. Gorgias and Searchanise are affiliate apps elsewhere on Stillprice. Affiliate status never changes prices, verdicts or sort order.",
+      "substack": "https://stillprice.substack.com/p/tidio-charges-the-ai-price-for-chats",
+      "sections": [
+        [
+          "_intro",
+          [
+            "On Tidio, 1,000 conversations a month cost $199 if your team answers them. With Lyro, Tidio's AI agent, the same 1,000 conversations cost $700.",
+            "The quota is the same. The price is not. Tidio's pricing page says AI and human conversations \"share one plan limit,\" and its FAQ says it plainly: \"Your conversation quota stays the same. Only the price changes: With Lyro AI costs more than Human only for the same quota.\"",
+            "So on Tidio you do not buy AI conversations. You buy a conversation quota, and turning Lyro on raises the price of every conversation in it, including the ones your team answers."
+          ]
+        ],
+        [
+          "What Tidio counts as a conversation",
+          [
+            "Tidio's FAQ defines a conversation as \"an interaction that includes at least one message from your team or Lyro AI Agent.\" It counts once either of them replies, and \"one conversation always uses exactly one unit of your quota,\" however many messages it takes. A visitor who writes and gets no reply does not count. Neither does spam.",
+            "It does not matter who answered, or whether the question was solved. A chat Lyro closes in one reply and a chat your team works through over a day each use one unit of the same quota.",
+            "The With Lyro AI quotas and monthly prices, from the price data on Tidio's pricing page:",
+            "<ul><li>50 conversations: $39 (Starter AI)</li><li>100 conversations: $75</li><li>200 conversations: $140</li><li>300 conversations: $210</li><li>500 conversations: $350</li><li>750 conversations: $525</li><li>1,000 conversations: $700</li></ul>",
+            "The same quotas on Human only: 100 for $29, 200 for $49, 300 for $69, 500 for $109, 750 for $159 and 1,000 for $199. Above 1,000, Plus starts at $300 a month plus usage, and the usage rates are not public."
+          ]
+        ],
+        [
+          "The same quota, two prices",
+          [
+            "What Lyro adds to the bill, quota by quota, on monthly billing:",
+            "<ul><li>100 conversations: $75 with Lyro, $29 without. $46 more.</li><li>200 conversations: $140 with Lyro, $49 without. $91 more.</li><li>300 conversations: $210 with Lyro, $69 without. $141 more.</li><li>500 conversations: $350 with Lyro, $109 without. $241 more.</li><li>750 conversations: $525 with Lyro, $159 without. $366 more.</li><li>1,000 conversations: $700 with Lyro, $199 without. $501 more.</li></ul>",
+            "Our small store, 200 conversations, pays $140 with Lyro. Our medium store, 1,000 conversations, pays $700. Both are the figures on <a href='tidio-pricing.html'>our Tidio page</a>. Our large store, 4,000 conversations, is above the published quotas, so its price is not public and we do not estimate it."
+          ]
+        ],
+        [
+          "A better bot does not lower the bill",
+          [
+            "Our usual assumption is that the AI resolves half of all conversations. On Tidio that assumption does not change the price. If Lyro resolves 800 of our medium store's 1,000 conversations, the bill is $700. If it resolves 200, the bill is $700. The 500 conversations your team answers in our half-solved case sit in the same quota, at the same AI price.",
+            "That is different from a meter that charges per resolution, where a weak month costs less. It is also different from apps that count only the AI's work. <a href='aide-pricing.html'>Aide</a> says \"Your team's replies and notes are never counted,\" and Starter is $39 for 1,000 AI replies. <a href='merrows-pricing.html'>Merrows</a> charges a credit only when its AI \"resolves the request or warmly hands the customer to your team,\" and Growth is $399 for 1,200 credits. <a href='zipchat-pricing.html'>Zipchat</a> counts AI replies, \"any response the AI sends,\" and Pro is $300 a month on monthly billing for 3,000 replies.",
+            "Those three are not the same product as Tidio. Tidio's $700 includes the helpdesk your team works in, with up to 10 agent seats on Starter and Growth. Aide, Merrows and Zipchat are priced around the AI. But they show the other way to meter: the human side of the work is not on the AI's bill."
+          ]
+        ],
+        [
+          "The limit moves you up a tier",
+          [
+            "At checkout you can turn on automatic upgrades. The FAQ says that when you use 95% of a limit, \"it moves up to the next tier and you pay that tier's price from then on.\"",
+            "For our medium store that matters at the top of the published range. It sits exactly on the last published quota, 1,000 conversations, at $700 with Lyro. Past 1,000, Plus is a quote. And with automatic upgrades on, the move up happens at 95% of the limit, which is 950 conversations on that quota.",
+            "Annual billing gives \"2 months free\" on Starter and Growth. Every figure here is monthly billing."
+          ]
+        ],
+        [
+          "My verdict",
+          [
+            "Opinion, written by a person. The numbers come from the estimates on this site.",
+            "If you are on Tidio and thinking about turning Lyro on, compare the two prices for your quota, not Lyro's price against another app's AI rate. At 1,000 conversations, Lyro adds $501 a month, and it adds that whether it answers most of your chats or a few.",
+            "Before you switch, count how many of last month's conversations Lyro would actually have closed on its own. If that share is small, most of the $501 is paying the AI price for chats your team still answers.",
+            "If you already use Lyro, check which quota you are on and how close you get to it. With automatic upgrades on, crossing 95% moves you up a tier.",
+            "Then ask any support app one question: does a conversation my team answers count toward the AI plan? On Tidio, it does.",
+            "On Tidio, the AI does not get its own bill. It raises the price of everyone's.",
+            "Prices are from official pricing pages and the Shopify App Store listing, read on 26 Dec 2026, in USD, monthly billing. Our stores are 200, 1,000 and 4,000 conversations, and we assume the AI resolves 50% of them. Official pricing: <a href='https://www.tidio.com/pricing/' rel='noopener'>tidio.com/pricing</a>."
+          ]
+        ]
+      ],
+      "related": [
+        [
+          "tidio-pricing.html",
+          "Tidio pricing: full quota table and real monthly bills"
+        ],
+        [
+          "tidio-alternatives.html",
+          "Tidio alternatives for Shopify"
+        ],
+        [
+          "free-calculator.html",
+          "Free Shopify AI support cost calculator"
+        ],
+        [
+          "aide-pricing.html",
+          "Aide pricing"
+        ],
+        [
+          "merrows-pricing.html",
+          "Merrows pricing"
+        ],
+        [
+          "zipchat-pricing.html",
+          "Zipchat pricing"
+        ]
+      ]
+    },
+    {
       "slug": "how-much-does-gorgias-cost",
       "date": "26 Dec 2026",
       "iso": "2026-12-26",

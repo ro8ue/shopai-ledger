@@ -422,9 +422,20 @@ class DesignTests(unittest.TestCase):
             self.assertTrue((ROOT / 'site' / f'{slug}.html').exists(), slug)
             self.assertIn(f'https://stillprice.com/{slug}', sitemap)
 
-        # All essays and 10 Ledger issues synced (12 essays + 10 Ledger issues)
+        # All essays and 10 Ledger issues synced (14 essays + 10 Ledger issues)
         essays_data = json.loads((ROOT / 'data/essays.json').read_text())
-        self.assertEqual(len(essays_data['essays']), 12)
+        self.assertEqual(len(essays_data['essays']), 14)
+        for slug, substack_url in (
+            ('essays-gorgias-pro-is-550-on-the-page-1015', 'https://stillprice.substack.com/p/gorgias-pro-is-550-on-the-page-1015'),
+            ('essays-tidio-charges-the-ai-price-for-chats', 'https://stillprice.substack.com/p/tidio-charges-the-ai-price-for-chats'),
+        ):
+            page_html = self.read(f'{slug}.html')
+            self.assertIn(f'<link rel="canonical" href="https://stillprice.com/{slug}">', page_html)
+            self.assertIn(f'https://stillprice.com/{slug}-og-1200x630.png', page_html)
+            self.assertTrue((ROOT / 'site' / f'{slug}-og-1200x630.png').exists())
+            self.assertIn(substack_url, page_html)
+            self.assertIn(f'https://stillprice.com/{slug}', self.read('sitemap.xml'))
+            self.assertIn(f'https://stillprice.com/{slug}', self.read('llms.txt'))
         self.assertEqual(len(essays_data['issues']), 10)
         # 21 Dec Ledger has its own page on the site, linked from the issues list, sitemap and llms.txt
         ledger = 'essays-the-ledger-richpanels-medium-store-2e7'
