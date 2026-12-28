@@ -439,7 +439,21 @@ class DesignTests(unittest.TestCase):
             self.assertIn(substack_url, page_html)
             self.assertIn(f'https://stillprice.com/{slug}', self.read('sitemap.xml'))
             self.assertIn(f'https://stillprice.com/{slug}', self.read('llms.txt'))
-        self.assertEqual(len(essays_data['issues']), 10)
+        self.assertEqual(len(essays_data['issues']), 11)
+        # 28 Dec Ledger has its own page on the site, linked from the issues list, sitemap and llms.txt
+        ledger28 = 'essays-the-ledger-all-29-apps-held-their'
+        ledger28_page = self.read(f'{ledger28}.html')
+        self.assertIn(f'<link rel="canonical" href="https://stillprice.com/{ledger28}">', ledger28_page)
+        self.assertIn(f'https://stillprice.com/{ledger28}-og-1200x630.png', ledger28_page)
+        self.assertTrue((ROOT / 'site' / f'{ledger28}-og-1200x630.png').exists())
+        self.assertIn('https://stillprice.substack.com/p/the-ledger-all-29-apps-held-their', ledger28_page)
+        for amount in ('$80', '$11.20', '$41.30', '$19', '$89', '$39'):
+            self.assertIn(amount, ledger28_page)
+        self.assertIn('Merrows and Aide', ledger28_page)
+        self.assertIn(f"href='/{ledger28}'", self.read('essays.html'))
+        self.assertIn(f'https://stillprice.com/{ledger28}', self.read('sitemap.xml'))
+        self.assertIn(f'https://stillprice.com/{ledger28}', self.read('sitemap.txt'))
+        self.assertIn(f'https://stillprice.com/{ledger28}', self.read('llms.txt'))
         # 21 Dec Ledger has its own page on the site, linked from the issues list, sitemap and llms.txt
         ledger = 'essays-the-ledger-richpanels-medium-store-2e7'
         ledger_page = self.read(f'{ledger}.html')

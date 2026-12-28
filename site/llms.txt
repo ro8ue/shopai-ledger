@@ -139,4 +139,5 @@ Last updated: 2026-12-21
 - [AI support under $50 a month?](https://stillprice.com/essays-ai-support-under-50-a-month) (29 Oct 2026)
 
 ## Latest Issues of The Ledger on Stillprice
+- [The Ledger: all 29 apps held their list prices](https://stillprice.com/essays-the-ledger-all-29-apps-held-their) (28 Dec 2026; also on Substack: https://stillprice.substack.com/p/the-ledger-all-29-apps-held-their)
 - [The Ledger: Richpanel’s medium-store bill is $378, down from $438](https://stillprice.com/essays-the-ledger-richpanels-medium-store-2e7) (21 Dec 2026; also on Substack: https://stillprice.substack.com/p/the-ledger-richpanels-medium-store-2e7)
