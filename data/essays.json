@@ -1241,6 +1241,101 @@
   ],
   "issues": [
     {
+      "date": "28 Dec 2026",
+      "title": "The Ledger: all 29 apps held their list prices",
+      "dek": "No list price changed from 21 Dec to 28 Dec. The movement was in year-end promos and one pricing-page test.",
+      "substack": "https://stillprice.substack.com/p/the-ledger-all-29-apps-held-their",
+      "site": [
+        "price-index.html",
+        "Shopify App Price Index"
+      ],
+      "slug": "the-ledger-all-29-apps-held-their",
+      "iso": "2026-12-28",
+      "kind": "Monday Ledger",
+      "html_title": "The Ledger: all 29 apps held their list prices | Stillprice",
+      "checked": "28 Dec 2026",
+      "og": "essays-the-ledger-all-29-apps-held-their-og-1200x630.png",
+      "sections": [
+        [
+          "_intro",
+          [
+            "Hi,",
+            "No app on our ledger changed its list price this week. All 29 held. What moved was on the banners: year-end promos, two promos that ended, and one pricing page that still shows two versions."
+          ]
+        ],
+        [
+          "Price moves this week",
+          [
+            "None. We reread all 29 apps: 15 support apps, 11 search and recommendation apps, and Klaviyo, Omnisend and Postscript. Every published price, tier and overage matches what we recorded on 21 Dec, including LimeSpot’s eight revenue steps ($79 to $5,499) and Richpanel’s Pro seat at $89 a month ($69 billed annually)."
+          ]
+        ],
+        [
+          "What did move: promos and a pricing-page test",
+          [
+            "These are not price changes. We show list prices.",
+            "<ul><li><b>Klaviyo</b> says: “Limited time: Get your first month of an eligible Klaviyo Marketing Plan for just $1, for up to 5,000 active profiles.” At 2,500 profiles the Marketing plan lists at $80.</li><li><b>Omnisend</b> shows 30% off for the first 3 months. Its help article says the starter discount is for new subscribers who pay 3 months upfront. The page shows $11.20 and $41.30 where the list prices are $16 and $59.</li><li><b>Intercom</b>’s annual Essential seat still shows $19 with “New customers save 35%”. The annual list price is $29.</li><li><b>HubSpot</b> Starter shows “Limited-time · 65% off” on annual billing and “50% off” on monthly billing. The seat prices shown are still $7 and $10.</li><li><b>Searchanise</b>’s 70% off banner is gone. It ran until 24 Dec 2026. Its list prices are the same.</li><li><b>Chatty</b>’s “Black Friday price” labels are gone. Its list prices are the same.</li><li><b>Richpanel</b> still serves two versions of its pricing page. With no cookie, or with the webflow version, it shows Pro at $89 a month ($69 billed annually) and Pro Max at $119 ($99 billed annually). The other version shows one plan, “Your helpdesk and AI,” at $119 per seat a month ($99 annual). We record the Pro and Pro Max page, which is unchanged since 21 Dec.</li><li>The <b>Rebuy</b> and <b>Boost</b> Shopify App Store listings show prices. Our notes had recorded that, from our location, those listings showed “not currently available.” No plan prices changed.</li></ul>",
+            "Two wording changes, with no price change: LimeSpot now says “online store revenue” where it said “store’s revenue,” and Merrows dropped “about” before its credit counts.",
+            "Changelog: <a href=\"/changelog\">https://stillprice.com/changelog</a>"
+          ]
+        ],
+        [
+          "Year-end promos, in one line of math",
+          [
+            "At 2,500 profiles, Klaviyo’s Marketing plan lists at $80. The promo makes the first month $1, for up to 5,000 active profiles. That is $79 less for one month, and then the list price.",
+            "Omnisend’s starter discount takes 30% off for three months. $16 becomes $11.20, and $59 becomes $41.30. After three months the regular price applies.",
+            "Intercom’s annual Essential seat lists at $29 and shows $19 for new customers.",
+            "None of these change the bills on our ledger, because we show list prices."
+          ]
+        ],
+        [
+          "New this week on stillprice.com",
+          [
+            "Since the 21 Dec Ledger we published three cost guides and two notes:",
+            "<ul><li><a href=\"/essays-how-much-does-klaviyo-cost\">How much does Klaviyo cost at 2,500, 15,000 and 75,000 contacts?</a> On the Email plan plus US toll-free SMS, our three sample stores pay $105, $570 and $2,080 a month.</li><li><a href=\"/essays-how-much-does-gorgias-cost\">How much does Gorgias cost at 200, 1,000 and 4,000 conversations?</a> With the AI Agent added, $195, $1,015 and $3,635 a month.</li><li><a href=\"/essays-gorgias-pro-is-550-on-the-page-1015\">Gorgias Pro is $550 on the page. $1,015 on the bill</a> For a medium store, $465 of the bill is AI interactions past the 190 included.</li><li><a href=\"/essays-tidio-charges-the-ai-price-for-chats\">Tidio charges the AI price for chats your team answers</a> 1,000 conversations cost $199 if your team answers them, and $700 with Lyro.</li><li><a href=\"/essays-how-much-does-omnisend-cost\">How much does Omnisend cost at 2,500, 15,000 and 75,000 contacts?</a> On Pro plus US SMS, $86, $501 and $1,809 a month.</li></ul>",
+            "We also added a <a href=\"/verified-badge\">Pricing Verified badge</a> page, where a listed app can copy a free badge for its own pricing page."
+          ]
+        ],
+        [
+          "Lowest published bills this week",
+          [
+            "Among paid support apps with a published bill, Aide is the lowest: $39 a month for a small store (200 conversations), $39 for a medium store (1,000 conversations) and $149 for a large store (4,000 conversations). Shopify Inbox is free at every size we track. These are the published monthly bills on stillprice.com, at our three store sizes. Affiliate status never changes a verdict."
+          ]
+        ],
+        [
+          "Stack Audit",
+          [
+            "If you want a written read of your own stack against these numbers, the audit is $149, and the fee is waived for first requests. Details: <a href=\"/stack-audit\">https://stillprice.com/stack-audit</a>",
+            "One question: did a year-end promo change what you actually paid this month? Reply and tell us the app, the promo price and what you pay after it ends. We read every answer.",
+            "Every number, with sources: <a href=\"/\">stillprice.com</a>",
+            "See you Thursday,<br>Ali"
+          ]
+        ]
+      ],
+      "related": [
+        [
+          "price-index.html",
+          "Shopify App Price Index"
+        ],
+        [
+          "changelog.html",
+          "Price change log"
+        ],
+        [
+          "essays-how-much-does-klaviyo-cost.html",
+          "How much does Klaviyo cost"
+        ],
+        [
+          "essays-how-much-does-omnisend-cost.html",
+          "How much does Omnisend cost"
+        ],
+        [
+          "verified-badge.html",
+          "Pricing Verified badge"
+        ]
+      ],
+      "disclosure": "Disclosure: Stillprice is independent. We earn a commission if you sign up to Searchanise, Gorgias or Omnisend through our labelled links. This issue has no affiliate links. Merrows and Aide are listed at their founders’ request. Affiliate status never changes prices or sort order. <a href=\"/disclosure\">https://stillprice.com/disclosure</a>"
+    },
+    {
       "date": "21 Dec 2026",
       "title": "The Ledger: Richpanel’s medium-store bill is $378, down from $438",
       "dek": "Richpanel’s pricing page lists a cheaper Pro seat again, and all three sample bills fell.",
