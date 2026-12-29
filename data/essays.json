@@ -1,6 +1,105 @@
 {
   "essays": [
     {
+      "slug": "how-much-does-rebuy-cost",
+      "date": "29 Dec 2026",
+      "iso": "2026-12-29",
+      "kind": "Pricing guide",
+      "title": "How much does Rebuy cost at 200, 1,000 and 4,000 Shopify orders?",
+      "html_title": "How Much Does Rebuy Cost in 2026? | Stillprice",
+      "description": "How much does Rebuy cost in 2026? Search & Collections is $35, $69 and $264 a month at 200, 1,000 and 4,000 Shopify orders. Full package and bundle math.",
+      "thesis": "How much does Rebuy cost a Shopify store in 2026? Rebuy Search & Collections costs $35 a month for a small store with 200 orders, $69 for a medium store with 1,000 orders and $264 for a large store with 4,000 orders, on monthly billing.",
+      "dek": "Exact monthly Rebuy bills for every package and bundle at three Shopify store sizes, what happens between order tiers, and how Rebuy compares with Wiser and Searchanise.",
+      "checked": "29 Dec 2026",
+      "og": "essays-how-much-does-rebuy-cost-og-1200x630.png",
+      "conflict": "We have no affiliate deal with Rebuy or Wiser. Searchanise is an affiliate app for us: we may earn a commission if you sign up through a link labelled \"affiliate link\", at no extra cost to you. Gorgias and Omnisend are affiliate apps elsewhere on Stillprice, and Merrows and Aide were listed at their founders' request. Affiliate status never changes prices, verdicts or sort order.",
+      "sections": [
+        [
+          "_intro",
+          [
+            "How much does Rebuy cost a Shopify store in 2026? Rebuy Search & Collections costs <b>$35</b> a month for a small store with 200 orders, <b>$69</b> for a medium store with 1,000 orders and <b>$264</b> for a large store with 4,000 orders, on monthly billing.",
+            "How much does Rebuy cost with all four paid packages? <b>$98</b>, <b>$193.20</b> and <b>$739.20</b> a month for the same three stores, after the 30% bundle discount.",
+            "The $25 starting price on Rebuy's pricing page buys one package, Checkout & Post-Purchase, at up to 500 orders a month. Each package has its own price, and every price rises with your store's Shopify orders."
+          ]
+        ],
+        [
+          "How much does Rebuy cost for small, medium and large Shopify stores?",
+          [
+            "We use the same three store sizes as every search and recommendation app on Stillprice: small (200 orders a month, 500 products), medium (1,000 orders a month, 5,000 products) and large (4,000 orders a month, 25,000 products). All figures are monthly list prices in US dollars, checked 29 Dec 2026 on the <a href='https://www.rebuyengine.com/pricing' rel='nofollow noopener' target='_blank'>Rebuy pricing page</a>, excluding taxes and annual-billing discounts.",
+            "<div class=tw><table class=plans><thead><tr><th>App and package</th><th>Small store<br><span class=muted>200 orders, 500 products</span></th><th>Medium store<br><span class=muted>1,000 orders, 5,000 products</span></th><th>Large store<br><span class=muted>4,000 orders, 25,000 products</span></th></tr></thead><tbody><tr><td><b>Rebuy Checkout & Post-Purchase</b></td><td><b>$25/mo</b><br><span class=muted>Up to 500 orders</span></td><td><b>$49/mo</b><br><span class=muted>1,000 orders</span></td><td><b>$184/mo</b><br><span class=muted>4,000 orders</span></td></tr><tr><td><b>Rebuy Search & Collections</b></td><td><b>$35/mo</b></td><td><b>$69/mo</b></td><td><b>$264/mo</b></td></tr><tr><td><b>Rebuy Flows & A/B Testing</b></td><td><b>$35/mo</b></td><td><b>$69/mo</b></td><td><b>$264/mo</b></td></tr><tr><td><b>Rebuy Cart & Merchandising</b></td><td><b>$45/mo</b></td><td><b>$89/mo</b></td><td><b>$344/mo</b></td></tr><tr><td><b>Rebuy Cart + Checkout & Post-Purchase (10% off)</b></td><td><b>$63/mo</b><br><span class=muted>($45 + $25) × 0.9</span></td><td><b>$124.20/mo</b><br><span class=muted>($89 + $49) × 0.9</span></td><td><b>$475.20/mo</b><br><span class=muted>($344 + $184) × 0.9</span></td></tr><tr><td><b>Rebuy three packages: Cart, Checkout & Post-Purchase, Search (20% off)</b></td><td><b>$84/mo</b><br><span class=muted>($45 + $25 + $35) × 0.8</span></td><td><b>$165.60/mo</b><br><span class=muted>($89 + $49 + $69) × 0.8</span></td><td><b>$633.60/mo</b><br><span class=muted>($344 + $184 + $264) × 0.8</span></td></tr><tr><td><b>Rebuy all four packages (30% off)</b></td><td><b>$98/mo</b><br><span class=muted>$140 × 0.7</span></td><td><b>$193.20/mo</b><br><span class=muted>$276 × 0.7</span></td><td><b>$739.20/mo</b><br><span class=muted>$1,056 × 0.7</span></td></tr><tr><td><b>Wiser (upsells and recommendations)</b></td><td><b>$19/mo</b><br><span class=muted>101–300 orders</span></td><td><b>$99/mo</b><br><span class=muted>501–1,000 orders</span></td><td><b>Not public</b><br><span class=muted>Enterprise quote above 2,000 orders</span></td></tr><tr><td><b>Searchanise (search and filters, affiliate app)</b></td><td><b>$19/mo</b><br><span class=muted>Basic, up to 1,500 products</span></td><td><b>$39/mo</b><br><span class=muted>Essential, up to 7,500 products</span></td><td><b>$139/mo</b><br><span class=muted>Growth, up to 30,000 products</span></td></tr></tbody></table></div>",
+            "The single-package prices are read straight from Rebuy's published order table. Here is the four-package math:",
+            "<ul><li><b>Small store:</b> $45 + $25 + $35 + $35 = $140. Minus 30% ($42) = <b>$98</b>.</li><li><b>Medium store:</b> $89 + $49 + $69 + $69 = $276. Minus 30% ($82.80) = <b>$193.20</b>.</li><li><b>Large store:</b> $344 + $184 + $264 + $264 = $1,056. Minus 30% ($316.80) = <b>$739.20</b>.</li></ul>",
+            "A bundle discount does not make extra packages free. A small store that only needs search pays $35 for Search & Collections. Buying all four because of the 30% discount still costs $98, which is $63 more."
+          ]
+        ],
+        [
+          "Rebuy pricing 2026: every package and order tier",
+          [
+            "Rebuy sells four paid packages separately. From the monthly price table on the <a href='https://www.rebuyengine.com/pricing' rel='nofollow noopener' target='_blank'>Rebuy pricing page</a>, before discounts:",
+            "<div class=tw><table class=plans><thead><tr><th>Orders per month</th><th>Cart &amp; Merchandising</th><th>Checkout &amp; Post-Purchase</th><th>Search &amp; Collections</th><th>Flows &amp; A/B Testing</th></tr></thead><tbody><tr><td><b>Up to 500</b></td><td>$45</td><td>$25</td><td>$35</td><td>$35</td></tr><tr><td><b>750</b></td><td>$66.75</td><td>$36.75</td><td>$51.75</td><td>$51.75</td></tr><tr><td><b>1,000</b></td><td>$89</td><td>$49</td><td>$69</td><td>$69</td></tr><tr><td><b>1,500</b></td><td>$132</td><td>$72</td><td>$102</td><td>$102</td></tr><tr><td><b>2,000</b></td><td>$176</td><td>$96</td><td>$136</td><td>$136</td></tr><tr><td><b>3,000</b></td><td>$261</td><td>$141</td><td>$201</td><td>$201</td></tr><tr><td><b>4,000</b></td><td>$344</td><td>$184</td><td>$264</td><td>$264</td></tr><tr><td><b>5,000</b></td><td>$425</td><td>$225</td><td>$325</td><td>$325</td></tr><tr><td><b>7,500</b></td><td>$615</td><td>$315</td><td>$465</td><td>$465</td></tr><tr><td><b>10,000+</b></td><td>Talk to sales</td><td>Talk to sales</td><td>Talk to sales</td><td>Talk to sales</td></tr></tbody></table></div>",
+            "<ul><li><b>Checkout &amp; Post-Purchase:</b> Post-Purchase Offers and Checkout Extensions. Checkout Extensions are Shopify Plus exclusive.</li><li><b>Search &amp; Collections:</b> Smart Search and Smart Collections. This is the package used in our <a href='rebuy-pricing.html'>Rebuy pricing breakdown</a>.</li><li><b>Flows &amp; A/B Testing:</b> Smart Flows, A/B testing and Landing Pages.</li><li><b>Cart &amp; Merchandising:</b> Smart Cart, Merchandising Widgets, Dynamic Bundles and Bundle Builder. It is the most expensive single package at every published tier.</li></ul>",
+            "The <a href='https://apps.shopify.com/rebuy' rel='nofollow noopener' target='_blank'>Shopify App Store listing for Rebuy</a> shows the same starting prices: Post-Purchase from $25 a month, Search &amp; Flows from $35 and Cart &amp; Merchandise from $45, each scaling with orders per month. That listing groups Search and Flows under one heading; Rebuy's own pricing page lists Search &amp; Collections and Flows &amp; A/B Testing as separate packages, and our totals treat them as separate packages."
+          ]
+        ],
+        [
+          "What happens to Rebuy pricing when orders increase?",
+          [
+            "Rebuy's public table has no per-order overage fee. You move to another order tier. For Search & Collections, the published price goes from $35 at up to 500 orders to $51.75 at 750 orders, a rise of <b>$16.75</b>, then to $69 at 1,000 orders, another <b>$17.25</b>. From 1,000 to 4,000 orders it goes from $69 to $264, an increase of <b>$195</b>.",
+            "The first row says \"up to 500\". The rows above that are labelled with a single number, such as 750 or 1,000. Rebuy does not print a separate price between those rows, so we do not interpolate one. Check the estimate in the Rebuy app if your store sits between two published rows. The last published price is at 7,500 orders; at 10,000 or more, Rebuy sends you to sales.",
+            "<div><h3>How does Rebuy bill for orders?</h3></div>",
+            "Rebuy bills on a prorated 30-day cycle, not a calendar month. Each bill is set by the previous 30 days' metrics and covers the upcoming 30 days. Every package starts with a 14-day free trial, which begins when you install, and the first invoice after the trial uses your store's orders per month and the matching tier.",
+            "Existing customers are not automatically switched to package-based pricing. Rebuy's FAQ says they need to contact sales if they want to switch."
+          ]
+        ],
+        [
+          "How much do Rebuy bundle and annual billing discounts save?",
+          [
+            "Rebuy takes 10% off two packages, 20% off three and 30% off all four. Annual billing is advertised as saving an extra 10%. The table above uses monthly billing with bundle discounts only.",
+            "For a single package, applying the 10% annual discount to Search & Collections gives $35 × 0.9 = <b>$31.50</b>, $69 × 0.9 = <b>$62.10</b> and $264 × 0.9 = <b>$237.60</b> per month for our small, medium and large stores. Those are our calculations from the advertised percentage; Rebuy does not publish a separate annual table, and it does not spell out how the annual discount combines with bundle discounts.",
+            "Rebuy Monetize is free. It shows post-purchase partner offers, and Rebuy says merchants earn $0.20 to $0.35 or more per transaction. We do not subtract those earnings from any bill here.",
+            "Rebuy also lists a money-back guarantee with conditions: you must make a goodwill effort to use the product to drive additional revenue, not using it is not grounds for a refund, and requests must be made within 60 days of billing on your Shopify invoice."
+          ]
+        ],
+        [
+          "Is Rebuy cheaper than Wiser or Searchanise for Shopify?",
+          [
+            "That depends on which Rebuy package you need. Wiser and Rebuy both charge by store orders. Searchanise charges by the number of active products.",
+            "<b>Rebuy vs Wiser:</b> According to <a href='https://www.getwiser.ai/pricing' rel='nofollow noopener' target='_blank'>Wiser pricing</a>, Wiser is free up to 50 orders, then $9 for 51–100, $19 for 101–300, $49 for 301–500, $99 for 501–1,000 and $199 for 1,001–2,000. Above 2,000 orders it is an Enterprise quote. Wiser counts all orders in your store admin and switches plans automatically. At 200 orders, Wiser is $19 against $45 for Rebuy Cart &amp; Merchandising, a difference of $26. At 1,000 orders, Rebuy Cart &amp; Merchandising is $89 and Wiser is $99, so Rebuy is $10 less. At 4,000 orders, Rebuy Cart &amp; Merchandising is $344 and Wiser publishes no price. Wiser lists IntelliSearch under its Enterprise plan. See <a href='rebuy-vs-wiser-pricing.html'>Rebuy vs Wiser pricing</a>.",
+            "<b>Rebuy vs Searchanise:</b> <a href='https://searchanise.io/pricing/' rel='nofollow noopener' target='_blank'>Searchanise pricing</a> is by catalog size: Basic is $19 for up to 1,500 products, Essential $39 for up to 7,500 and Growth $139 for up to 30,000, on monthly billing. Against Rebuy Search &amp; Collections, Searchanise is $16 less for our small store ($19 vs $35), $30 less for our medium store ($39 vs $69) and $125 less for our large store ($139 vs $264). A store with many orders and a small catalog gets a different result from these two meters than a store with few orders and a large catalog. Searchanise is an affiliate app for Stillprice (<a href='https://searchanise.io/affiliate-program/get/?fpr=ali-922346' rel='sponsored noopener' target='_blank'>Try Searchanise (affiliate link)</a>). See <a href='searchanise-vs-rebuy-pricing.html'>Searchanise vs Rebuy pricing</a>.",
+            "If you only need basic filters and related-product recommendations, <a href='https://apps.shopify.com/search-and-discovery' rel='nofollow noopener' target='_blank'>Shopify Search &amp; Discovery</a> is free. Compare every option on <a href='shopify-ai-search-apps.html'>Shopify AI search and recommendation apps</a>."
+          ]
+        ],
+        [
+          "FAQ",
+          [
+            "<div class=faq><details><summary>How much does Rebuy cost per month in 2026?</summary><p>Rebuy starts at $25 a month for Checkout &amp; Post-Purchase at up to 500 orders. Search &amp; Collections, the package Stillprice tracks, costs $35 a month at 200 orders, $69 at 1,000 orders and $264 at 4,000 orders on monthly billing. All four paid packages together cost $98, $193.20 and $739.20 with the 30% bundle discount. Prices checked 29 Dec 2026.</p></details><details><summary>Is Rebuy free or does it have a free trial?</summary><p>Only Rebuy Monetize is free. It is a post-purchase partner-offers product. The four paid packages each start with a 14-day free trial, after which standard billing applies based on your orders per month.</p></details><details><summary>How much does Rebuy cost for a Shopify store with 10,000 orders?</summary><p>Rebuy does not publish a price for 10,000 or more orders a month; that row says talk to sales. The highest published row is 7,500 orders: $315 for Checkout &amp; Post-Purchase, $465 for Search &amp; Collections, $465 for Flows &amp; A/B Testing and $615 for Cart &amp; Merchandising, per month.</p></details></div>"
+          ]
+        ]
+      ],
+      "related": [
+        [
+          "rebuy-pricing.html",
+          "Rebuy pricing: full plan breakdown and math"
+        ],
+        [
+          "rebuy-vs-wiser-pricing.html",
+          "Rebuy vs Wiser pricing side by side"
+        ],
+        [
+          "searchanise-vs-rebuy-pricing.html",
+          "Searchanise vs Rebuy pricing side by side"
+        ],
+        [
+          "shopify-ai-search-apps.html",
+          "All Shopify AI search and recommendation apps by real monthly cost"
+        ],
+        [
+          "rebuy-alternatives.html",
+          "Rebuy alternatives for Shopify"
+        ]
+      ]
+    },
+    {
       "slug": "how-much-does-omnisend-cost",
       "date": "27 Dec 2026",
       "iso": "2026-12-27",
