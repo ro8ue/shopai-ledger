@@ -1046,9 +1046,124 @@
       "checked": "2026-12-21",
       "affiliate_url": null,
       "ai_short": "Per credit, only when AI resolves or hands off (plan allowances, then $0.32 to $0.45 each)"
+    },
+    {
+      "slug": "dori",
+      "name": "Dori",
+      "type": "AI shopping assistant + AI search (chat)",
+      "model": "dori",
+      "summary": "AI shopping assistant for Shopify: chat on every page, an assistant on product pages and AI search, billed per AI reply with flat plans and no overage. It's an AI layer, not a full helpdesk.",
+      "ai_billing": "Per AI reply, not per conversation. An AI reply is one answer from Dori to a shopper's message, or one AI-answered search (including photo search). Each plan includes a monthly AI reply allowance. There are no overage charges: at the limit Dori pauses until the count resets on the 1st of the month, or you can move up a plan. No seat fees and no fee on sales; billed through Shopify.",
+      "plans": [
+        {
+          "name": "Free",
+          "monthly": 0,
+          "annual": null,
+          "includes": "150 AI replies/mo, up to 2,000 products, every feature included"
+        },
+        {
+          "name": "Starter",
+          "monthly": 29,
+          "annual": null,
+          "includes": "500 AI replies/mo, up to 5,000 products, every feature included; $289/year (2 months free)"
+        },
+        {
+          "name": "Growth",
+          "monthly": 49,
+          "annual": null,
+          "includes": "1,000 AI replies/mo, up to 10,000 products, every feature included; $489/year (2 months free)"
+        },
+        {
+          "name": "Pro",
+          "monthly": 89,
+          "annual": null,
+          "includes": "2,000 AI replies/mo, up to 25,000 products, every feature included; $889/year (2 months free)"
+        },
+        {
+          "name": "Scale",
+          "monthly": 219,
+          "annual": null,
+          "includes": "5,000 AI replies/mo, up to 50,000 products, dedicated account manager, every feature included; $2,189/year (2 months free)"
+        },
+        {
+          "name": "Business",
+          "monthly": 429,
+          "annual": null,
+          "includes": "10,000 AI replies/mo, up to 100,000 products, dedicated account manager, every feature included; $4,289/year (2 months free)"
+        },
+        {
+          "name": "Enterprise",
+          "monthly": null,
+          "annual": null,
+          "includes": "Custom flat monthly price for more than 10,000 AI replies or 100,000 products"
+        }
+      ],
+      "params": {
+        "replies_per_chat": 1.6,
+        "plans": [
+          [
+            "Free",
+            0,
+            150
+          ],
+          [
+            "Starter",
+            29,
+            500
+          ],
+          [
+            "Growth",
+            49,
+            1000
+          ],
+          [
+            "Pro",
+            89,
+            2000
+          ],
+          [
+            "Scale",
+            219,
+            5000
+          ],
+          [
+            "Business",
+            429,
+            10000
+          ]
+        ]
+      },
+      "free_alt": "Dori's own Free plan covers 150 AI replies a month; Shopify Inbox is free for basic chat.",
+      "pricing_url": "https://dori.tech/pricing",
+      "site_url": "https://dori.tech/",
+      "shopify_url": "https://apps.shopify.com/dori",
+      "unconfirmed": [],
+      "notes": "Listing requested by Dori (agreed by Yasin, 29 Dec 2026), who asked us to calculate Dori's cost in AI replies, not conversations. We checked every number on dori.tech/pricing ourselves and cross-checked the Shopify App Store listing; both show the same plans, prices and AI reply allowances. Dori bills per AI reply, so we do not count one conversation as one AI reply. Dori's pricing page says its average is 1.6 AI replies per chat, and our estimate uses that: each support conversation in our sample stores counts as 1.6 AI replies. If your chats average more or fewer replies, your bill can differ. AI-answered searches also use AI replies and are not included. Estimates use monthly billing. Dori publishes yearly prices as yearly totals, so the annual per-month column is left blank and the yearly totals are shown in the plan list. Stores that installed Dori before the AI reply plans keep their earlier conversation-based plan. Paid plans start with a 14-day free trial.",
+      "sources": [
+        [
+          "Dori pricing page",
+          "https://dori.tech/pricing"
+        ],
+        [
+          "Dori on Shopify App Store",
+          "https://apps.shopify.com/dori"
+        ]
+      ],
+      "checked": "2026-12-29",
+      "affiliate_url": null,
+      "ai_short": "Per AI reply (flat plan allowances, no overage; we count 1.6 AI replies per conversation)"
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-29",
+      "title": "New support app: Dori",
+      "items": [
+        "Added Dori, an AI shopping assistant and AI search app for Shopify billed per AI reply, with flat plans and no overage. Plans: Free $0 (150 AI replies a month), Starter $29 (500), Growth $49 (1,000), Pro $89 (2,000), Scale $219 (5,000) and Business $429 (10,000); Enterprise is custom. Yearly billing is 2 months free: $289, $489, $889, $2,189 and $4,289 a year.",
+        "Dori bills per AI reply, not per conversation. Dori's pricing page says its average is 1.6 AI replies per chat, so our estimate counts 1.6 AI replies per support conversation: small store 320 AI replies, Starter $29; medium store 1,600 AI replies, Pro $89; large store 6,400 AI replies, Business $429. Listed with Dori's agreement. Sources: https://dori.tech/pricing and https://apps.shopify.com/dori, checked 29 Dec 2026.",
+        "The homepage now counts 30 apps we track."
+      ]
+    },
     {
       "date": "2026-12-21",
       "title": "Richpanel pricing page shows Pro and Pro Max again",

@@ -123,6 +123,17 @@ const SUPPORT = {
     if (opts.length > 1) o.math = [...o.math, "Cheapest plan at this size: " + o.plan + ", for " + m(o.total) + "/mo in total"];
     return o;
   },
+  dori(p, conv) {
+    // Dori bills per AI reply; Dori's published average is 1.6 AI replies per chat.
+    const ratio = p.replies_per_chat, replies = Math.round(conv * ratio * 1e6) / 1e6;
+    const lead = n(conv) + " conversations × " + ratio + " AI replies per chat (Dori's published average) = " + n(replies) + " AI replies";
+    for (const [name, price, included] of p.plans) {
+      if (replies <= included) return { total: price, plan: name, math: [lead,
+        n(replies) + " AI replies fits " + name + " (" + n(included) + " AI replies/mo included) → " + m(price) + "/mo (monthly billing, flat plan, no overage, no seat fees)"] };
+    }
+    const top = p.plans[p.plans.length - 1];
+    return { total: null, plan: "Enterprise (custom)", math: [lead + ", above " + top[0] + " (" + n(top[2]) + " AI replies/mo). Enterprise is a custom flat price. Not public, check site."] };
+  },
   merrows(p, conv) {
     const credits = conv, opts = [];
     for (const [name, price, included, overRate] of p.plans) {

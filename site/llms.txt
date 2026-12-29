@@ -7,21 +7,21 @@ Last updated: 2026-12-21
 ## Editorial Rules & Disclosures
 - Official pricing links go directly to the vendor with no affiliate code added.
 - Current affiliates: Gorgias (since 18 Oct 2026), Searchanise (since 24 Oct 2026) and Omnisend (since 22 Dec 2026). Affiliate status never changes prices, math, verdicts, or sort order.
-- Merrows and Aide were listed at their founders' request and are not affiliates.
+- Merrows, Aide and Dori were listed at their founders' request and are not affiliates.
 - Unpublished prices are marked 'Not public' rather than estimated.
 
 ## Key Hubs & Calculators
 - [Home](https://stillprice.com/): Overview and cheapest seven support apps for a medium store
-- [Shopify AI Support Apps](https://stillprice.com/shopify-ai-support-apps): All 15 support apps compared
+- [Shopify AI Support Apps](https://stillprice.com/shopify-ai-support-apps): All 16 support apps compared
 - [Shopify AI Search & Recommendation Apps](https://stillprice.com/shopify-ai-search-apps): All 11 search and recommendation apps compared
 - [Shopify AI Email & SMS Apps](https://stillprice.com/shopify-ai-email-sms-apps): Klaviyo, Omnisend, and Postscript compared
-- [Free AI Support Cost Calculator](https://stillprice.com/free-calculator): Interactive calculator for 15 support apps
+- [Free AI Support Cost Calculator](https://stillprice.com/free-calculator): Interactive calculator for 16 support apps
 - [Klaviyo Cost Calculator](https://stillprice.com/klaviyo-cost-calculator): Interactive calculator for Klaviyo vs Omnisend vs Postscript
 - [Shopify SMS Marketing Cost per Text](https://stillprice.com/shopify-sms-marketing-cost-per-text): Klaviyo vs Omnisend vs Postscript SMS line and cost per 1,000 texts at 3,000 / 18,000 / 90,000 US texts a month
 - [Essays & The Ledger](https://stillprice.com/essays): Deep-dive pricing analyses and newsletter archive
 - [Price Moves](https://stillprice.com/price-moves): Dated log of verified vendor price changes
-- [Shopify App Price Index (December 2026)](https://stillprice.com/price-index): Real small, medium and large monthly bills for all 29 tracked Shopify AI apps, free to cite
-- [Stillprice MCP Server](https://stillprice.com/mcp): Free, read-only MCP server (endpoint https://stillprice.com/api/mcp, no API key) with verified pricing for 29 Shopify apps; connect Claude, Cursor, ChatGPT or any MCP client
+- [Shopify App Price Index (December 2026)](https://stillprice.com/price-index): Real small, medium and large monthly bills for all 30 tracked Shopify AI apps, free to cite
+- [Stillprice MCP Server](https://stillprice.com/mcp): Free, read-only MCP server (endpoint https://stillprice.com/api/mcp, no API key) with verified pricing for 30 Shopify apps; connect Claude, Cursor, ChatGPT or any MCP client
 - [Methodology](https://stillprice.com/methodology): Store sizes, assumptions, and formulas
 - [Disclosure](https://stillprice.com/disclosure): Affiliate and editorial independence policy
 
@@ -57,6 +57,7 @@ Last updated: 2026-12-21
 - [Gorgias vs Zipchat pricing](https://stillprice.com/gorgias-vs-zipchat-pricing)
 - [Gorgias vs Aide pricing](https://stillprice.com/gorgias-vs-aide-pricing)
 - [Gorgias vs Merrows pricing](https://stillprice.com/gorgias-vs-merrows-pricing)
+- [Gorgias vs Dori pricing](https://stillprice.com/gorgias-vs-dori-pricing)
 - [Tidio vs Chatty AI Chatbot & Live Chat pricing](https://stillprice.com/tidio-vs-chatty-pricing)
 - [Tidio vs Re:amaze pricing](https://stillprice.com/tidio-vs-reamaze-pricing)
 - [Zendesk vs Freshdesk pricing](https://stillprice.com/zendesk-vs-freshdesk-pricing)
@@ -90,6 +91,7 @@ Last updated: 2026-12-21
 - [Shopify Inbox](https://stillprice.com/shopify-inbox-pricing): Small $0, Medium $0, Large $0 (checked 2026-12-21)
 - [Aide](https://stillprice.com/aide-pricing): Small $39, Medium $39, Large $149 (checked 2026-12-21)
 - [HelpCenter: AI Helpdesk & Chat](https://stillprice.com/helpcenter-pricing): Small $40, Medium $70, Large $320 (checked 2026-12-21)
+- [Dori](https://stillprice.com/dori-pricing): Small $29, Medium $89, Large $429 (checked 2026-12-29)
 - [Chatty AI Chatbot & Live Chat](https://stillprice.com/chatty-pricing): Small $59.99, Medium $199, Large $1,399 (checked 2026-12-21)
 - [Zipchat](https://stillprice.com/zipchat-pricing): Small $80, Medium $300, Large $960 (checked 2026-12-21)
 - [Richpanel](https://stillprice.com/richpanel-pricing): Small $289, Medium $378, Large $1,245 (checked 2026-12-21)

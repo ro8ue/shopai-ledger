@@ -1,6 +1,6 @@
 # Stillprice MCP server
 
-A free, **read-only** [Model Context Protocol](https://modelcontextprotocol.io) server that gives AI assistants Stillprice's hand-verified Shopify app pricing: what 29 apps *really* cost (not the headline plan price) at small, medium and large stores, how each one bills, and every dated price move since tracking began on 18 Oct 2026.
+A free, **read-only** [Model Context Protocol](https://modelcontextprotocol.io) server that gives AI assistants Stillprice's hand-verified Shopify app pricing: what 30 apps *really* cost (not the headline plan price) at small, medium and large stores, how each one bills, and every dated price move since tracking began on 18 Oct 2026.
 
 - Transport: **Streamable HTTP**, stateless. JSON-RPC 2.0 over `POST /api/mcp`, JSON responses. No auth, no database, no secrets, zero runtime dependencies.
 - Runs as a **Vercel Serverless Function** (`site/api/mcp.mjs`) and locally with `node mcp/server.mjs`.
@@ -9,7 +9,7 @@ A free, **read-only** [Model Context Protocol](https://modelcontextprotocol.io) 
 | | |
 |---|---|
 | Data snapshot | this repo (`ro8ue/shopai-ledger`), data last updated **2026-12-14** (regenerate with the sync script) |
-| Apps | 29: 15 AI support, 11 search & recommendations, 3 email & SMS |
+| Apps | 30: 16 AI support, 11 search & recommendations, 3 email & SMS |
 | Tools | `compare_shopify_apps`, `estimate_app_cost`, `get_recent_price_moves` (all `readOnlyHint: true`) |
 
 ## Tools
@@ -36,7 +36,7 @@ Boost, Klevu and Nosto assign tiers by quote, so for them the tool returns `quot
 ### `get_recent_price_moves`
 The dated `/price-moves` log, newest first (15 entries), with the verbatim change-log text, structured old vs new figures where Stillprice published them, and the source link. Filters: `limit` (1-50, default 10), `app`, `since` (YYYY-MM-DD). Example: LimeSpot, 14 Dec 2026: small $19.99 → $79, medium $149.99 → $299, large $525 → $899.
 
-Disclosures are attached to results automatically: **Gorgias, Searchanise and Omnisend** are affiliate partners (affiliate status never changes prices, math or order; the affiliate URLs themselves are deliberately *not* in the data bundle) and **Merrows and Aide** are listed at their founders' request.
+Disclosures are attached to results automatically: **Gorgias, Searchanise and Omnisend** are affiliate partners (affiliate status never changes prices, math or order; the affiliate URLs themselves are deliberately *not* in the data bundle) and **Merrows, Aide and Dori** are listed at their founders' request.
 
 ## Human page at /mcp
 
@@ -96,7 +96,7 @@ Check each form's current fields before you submit; these directories change oft
 **Privacy:** stateless and read-only. The server stores no user data, asks for no sign-in and sets no cookies; it serves public pricing data. Vercel's standard request logs (IP, path) apply to the host.
 
 **Short description (under 100 characters):**
-Verified real monthly costs of 29 Shopify apps, with every dated price change.
+Verified real monthly costs of 30 Shopify apps, with every dated price change.
 
 **Medium description (about 300 characters):**
 Stillprice is an independent tracker of what Shopify apps really cost. Compare apps side by side, estimate the real monthly bill for your own store volume, and get the dated log of price changes. Hand-checked against official pricing pages across AI support, email & SMS, and search & recommendations.
@@ -104,14 +104,14 @@ Stillprice is an independent tracker of what Shopify apps really cost. Compare a
 **Long description:**
 Stillprice tells you what a Shopify app will really cost, not just what its pricing card says. Gorgias Pro lists at $550 a month, but a medium store with 1,000 conversations and half resolved by AI pays $1,015 once AI overage lands. This server puts that kind of verified answer inside your AI assistant.
 
-It covers 29 apps: 15 AI customer support apps (Gorgias, Zendesk, Intercom Fin, Tidio, Zipchat, Richpanel and more), 3 email and SMS platforms (Klaviyo, Omnisend, Postscript) and 11 search and product recommendation apps (Searchanise, Fast Simon, Algolia, LimeSpot, Rebuy and more). Every price is read by hand from the vendor's official pricing page, dated, and linked. When a vendor doesn't publish a price, you get "not public", never a guess.
+It covers 30 apps: 16 AI customer support apps (Gorgias, Zendesk, Intercom Fin, Tidio, Zipchat, Richpanel and more), 3 email and SMS platforms (Klaviyo, Omnisend, Postscript) and 11 search and product recommendation apps (Searchanise, Fast Simon, Algolia, LimeSpot, Rebuy and more). Every price is read by hand from the vendor's official pricing page, dated, and linked. When a vendor doesn't publish a price, you get "not public", never a guess.
 
 Tools:
 - compare_shopify_apps: side-by-side small, medium and large monthly bills, pricing mechanics, caveats and links for 2-5 apps or a whole category.
 - estimate_app_cost: the real bill for your volume (conversations and AI resolution, email profiles and US texts, or catalog and traffic), with the math shown line by line.
 - get_recent_price_moves: the dated price-moves log, newest first, with old vs new figures and source links.
 
-Read-only, free, no sign-in. Affiliate relationships (Gorgias, Searchanise, Omnisend) and founder-requested listings (Merrows, Aide) are disclosed in the results and never change a price, a calculation or the ranking.
+Read-only, free, no sign-in. Affiliate relationships (Gorgias, Searchanise, Omnisend) and founder-requested listings (Merrows, Aide, Dori) are disclosed in the results and never change a price, a calculation or the ranking.
 
 **Example prompts:**
 1. "Compare Gorgias and Zipchat for a Shopify store with 1,000 support conversations a month."

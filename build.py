@@ -197,7 +197,7 @@ def related_links_box(fn):
     return "<nav class='box related-links' aria-label='Related Stillprice guides'><p><b>Keep comparing:</b> " + " · ".join(links) + "</p></nav>"
 
 def disclosure_note(fn, rest):
-    """Required disclosures: Gorgias, Searchanise and Omnisend (affiliates), Merrows and Aide (listed at the founder's request).
+    """Required disclosures: Gorgias, Searchanise and Omnisend (affiliates), Merrows, Aide and Dori (listed at the founder's request).
     Added to every app, comparison, alternatives and hub page that names one of them without already disclosing it."""
     if not (fn.endswith("-alternatives.html") or (fn.endswith("-pricing.html") and "-vs-" in fn) or fn in (SUPPORT, SLAND, "shopify-ai-email-sms-apps.html")):
         return ""
@@ -206,9 +206,9 @@ def disclosure_note(fn, rest):
     aff = [n for n in ("Gorgias", "Searchanise", "Omnisend") if re.search(rf"\b{n}\b", txt)]
     if aff and not re.search(r"commission|is an affiliate|affiliate partner|affiliate app", txt, re.I):
         out.append(f"{' and '.join(aff)} {'is an affiliate app' if len(aff) == 1 else 'are affiliate apps'} for us: we may earn a commission if you sign up through a link labelled &quot;affiliate link&quot;, at no extra cost to you. Official pricing links go straight to the vendor, and affiliate status never changes a price, a verdict or a sort order. <a href='disclosure.html'>Affiliate disclosure</a>.")
-    fnd = [n for n in ("Merrows", "Aide") if re.search(rf"\b{n}\b", txt)]
+    fnd = [n for n in ("Merrows", "Aide", "Dori") if re.search(rf"\b{n}\b", txt)]
     if fnd and not re.search(r"founder", txt, re.I):
-        out.append(f"{' and '.join(fnd)} {'is' if len(fnd) == 1 else 'are'} listed at {'its' if len(fnd) == 1 else 'their'} founder{'' if len(fnd) == 1 else 's'}' request, not as {'an affiliate' if len(fnd) == 1 else 'affiliates'}. We check every number on {'its' if len(fnd) == 1 else 'their'} own pricing page ourselves.")
+        out.append(f"{fnd[0] if len(fnd) == 1 else ', '.join(fnd[:-1]) + ' and ' + fnd[-1]} {'is' if len(fnd) == 1 else 'are'} listed at {'its' if len(fnd) == 1 else 'their'} founder{'' if len(fnd) == 1 else 's'}' request, not as {'an affiliate' if len(fnd) == 1 else 'affiliates'}. We check every number on {'its' if len(fnd) == 1 else 'their'} own pricing page ourselves.")
     return "".join(f"<p class=muted><b>Disclosure:</b> {o}</p>" for o in out)
 
 def page(fn, title, desc, body, head="", footer_checked=None, og_image=None):
@@ -301,7 +301,7 @@ def cost_sentence(nm, a, fmt, html=True, billing=True):  # shared "costs X a mon
     if billing and a.get("ai_short"): out += f" How it bills: {E_(a['ai_short'])}."
     return out
 def _lc(t): return t[0].lower() + t[1:] if t.startswith(("On our", "We do not")) else t
-COMPS = [("gorgias", "tidio"), ("gorgias", "intercom-fin"), ("zendesk", "gorgias"), ("intercom-fin", "zendesk"), ("tidio", "shopify-inbox"), ("gorgias", "richpanel"), ("gorgias", "reamaze"), ("gorgias", "freshdesk"), ("richpanel", "reamaze"), ("gorgias", "chatty"), ("gorgias", "zipchat"), ("gorgias", "aide"), ("gorgias", "merrows"), ("tidio", "chatty"), ("tidio", "reamaze"), ("zendesk", "freshdesk"),
+COMPS = [("gorgias", "tidio"), ("gorgias", "intercom-fin"), ("zendesk", "gorgias"), ("intercom-fin", "zendesk"), ("tidio", "shopify-inbox"), ("gorgias", "richpanel"), ("gorgias", "reamaze"), ("gorgias", "freshdesk"), ("richpanel", "reamaze"), ("gorgias", "chatty"), ("gorgias", "zipchat"), ("gorgias", "aide"), ("gorgias", "merrows"), ("gorgias", "dori"), ("tidio", "chatty"), ("tidio", "reamaze"), ("zendesk", "freshdesk"),
          ("gorgias", "shopify-inbox"), ("gorgias", "hubspot-service-hub"), ("tidio", "intercom-fin"), ("tidio", "zipchat"), ("zendesk", "hubspot-service-hub"), ("zendesk", "richpanel")]
 ALTS = ["gorgias", "tidio", "zendesk", "intercom-fin"]
 def vs_btns(*apps):  # official pricing links stay clean; affiliate is a separate labelled rel=sponsored button
@@ -1139,7 +1139,7 @@ page("methodology.html", "How We Calculate Shopify AI App Costs | Stillprice", "
 <li>Each app shows the date we checked it and links the source. If a number isn't published, we say <b>"Not public / check site"</b> instead of guessing.</li><li>We re-check weekly and log changes on the <a href="changelog.html">change log</a>.</li></ul></div>
 <div class=box><h2 style="margin-top:0">Support apps: store sizes</h2>{sizes_html}<p>For support apps we size stores by <b>support conversations per month</b>, not orders, because conversations are what these apps bill. Seats are the number of human agents paying for a seat.</p></div>
 <div class=box><h2 style="margin-top:0">Assumptions</h2><ul><li><b>AI resolves {int(RATE*100)}% of conversations.</b> Vendors advertise 50–75%+; your rate may be higher or lower, and the cost scales with it.</li>
-<li><b>Per-resolution apps</b> (Zendesk, Intercom Fin, HubSpot, Re:amaze) are charged for the resolved {int(RATE*100)}%.</li><li><b>Per-interaction apps</b> (Gorgias): Gorgias plans come with a block of automated interactions. Each one past the block costs $1.50. We count the resolved {int(RATE*100)}% as interactions.</li><li><b>Per-conversation, per-session or per-reply apps</b> (Tidio Lyro, Richpanel, Freshdesk, Zipchat) are charged for every conversation the AI touches, which we assume is all of them.</li><li><b>Merrows</b> bills one credit per chat or email conversation the AI resolves or hands to a person. We assume every conversation is billed, count chat and email only, and pick the cheapest plan once extra credits ($0.45, $0.38 or $0.32 each) are added.</li><li><b>Chatty</b> plans include an AI conversation allowance. Each extra AI conversation is $0.40. We count every conversation as an AI conversation and pick the cheapest plan once extras are added.</li>
+<li><b>Per-resolution apps</b> (Zendesk, Intercom Fin, HubSpot, Re:amaze) are charged for the resolved {int(RATE*100)}%.</li><li><b>Per-interaction apps</b> (Gorgias): Gorgias plans come with a block of automated interactions. Each one past the block costs $1.50. We count the resolved {int(RATE*100)}% as interactions.</li><li><b>Per-conversation, per-session or per-reply apps</b> (Tidio Lyro, Richpanel, Freshdesk, Zipchat) are charged for every conversation the AI touches, which we assume is all of them.</li><li><b>Merrows</b> bills one credit per chat or email conversation the AI resolves or hands to a person. We assume every conversation is billed, count chat and email only, and pick the cheapest plan once extra credits ($0.45, $0.38 or $0.32 each) are added.</li><li><b>Chatty</b> plans include an AI conversation allowance. Each extra AI conversation is $0.40. We count every conversation as an AI conversation and pick the cheapest plan once extras are added.</li><li><b>Dori</b> bills per AI reply, not per conversation, and has no overage. We do not count one conversation as one AI reply. Dori's pricing page says its average is 1.6 AI replies per chat, so we count 1.6 AI replies per support conversation and pick the cheapest flat plan whose AI reply allowance fits. AI-answered searches also use AI replies and are not included.</li>
 <li>Included allowances (e.g. 5 resolutions per agent, 3,000 HubSpot credits) are subtracted first.</li><li>We use <b>monthly-billing</b> prices where published; where only annual prices are public we say so. We pick the cheapest published plan that fits the size.</li>
 <li>Excluded: taxes, SMS/voice/WhatsApp fees, optional add-ons (Copilot etc.), one-time fees (shown separately) and negotiated discounts.</li></ul></div>
 <div class=box id=search><h2 style="margin-top:0">Search & recommendation apps: store sizes</h2>{ssizes_html}<p>These apps bill on different things, so each store size is described by every unit a vendor bills on: <b>active products</b> (Searchanise), <b>monthly sessions</b>, meaning all store visits (Fast Simon), <b>search requests</b> (Doofinder, Algolia), <b>orders per month</b> (Wiser, Rebuy) and <b>monthly online revenue/GMV</b> (Boost, LimeSpot, Nosto).</p>
@@ -1243,7 +1243,7 @@ page("free-calculator.html", _fct, _fcd,
 <p class=muted style="font-size:14px">Substack opens in a new tab to confirm your subscription. We never see or share your email beyond that.</p></div>
 <div id=c-full><h2>Every app, cheapest first</h2><p class=muted>Tap an app to see the math. List prices, monthly billing unless noted. Prices checked by hand {_asof}. Not public means the vendor does not publish a price at that size.</p><div id=c-rows class=crows></div>
 <p style="margin-top:18px"><a class="btn light" href="downloads/Stillprice-AI-Support-Cost-Calculator-LITE.xlsx" data-umami-event="lite-download" download>Download the spreadsheet <span class=arr>→</span></a></p></div>
-<p class=muted>Assumes every AI touched conversation is billed (resolution based apps may bill less). Taxes, setup and add-ons not included. See <a href="methodology.html">how we calculate</a>. Comparing email &amp; SMS? Try the <a href="klaviyo-cost-calculator.html">Klaviyo cost calculator</a>.</p>
+<p class=muted>Assumes every AI touched conversation is billed (resolution based apps may bill less). Taxes, setup and add-ons not included. Dori bills per AI reply, so its row counts 1.6 AI replies per conversation (Dori's published average), not one reply per conversation; open its row to see the math. See <a href="methodology.html">how we calculate</a>. Comparing email &amp; SMS? Try the <a href="klaviyo-cost-calculator.html">Klaviyo cost calculator</a>.</p>
 <script>window.SP_APPS={json.dumps(_capps)};</script><script src="receipt.js" defer></script><script src="calc.js" defer></script>
 """ + NEWS,
  head=ld({"@context": "https://schema.org", "@type": "WebApplication", "name": "Stillprice AI Support Cost Calculator", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": curl("free-calculator.html"), "description": _fcd, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Stillprice", "url": S["base_url"] + "/"}}, crumbs(("Stillprice", "index.html"), ("Free calculator", "free-calculator.html"))))
@@ -1276,7 +1276,7 @@ for _p in sorted(O.glob("*-pricing.html")):
     if _m and _n:
         _vb_apps.append((_m.group(1), _n.group(1)))
 _vb_apps.sort(key=lambda x: html.unescape(x[1]).lower())
-assert len(_vb_apps) == 29, len(_vb_apps)
+assert len(_vb_apps) == 30, len(_vb_apps)
 _vb_dark = S["base_url"] + "/badges/pricing-verified.svg"
 _vb_light = S["base_url"] + "/badges/pricing-verified-light.svg"
 def _vb_snip(slug, src):
@@ -1336,7 +1336,7 @@ _llms = [
     "## Editorial Rules & Disclosures",
     "- Official pricing links go directly to the vendor with no affiliate code added.",
     "- Current affiliates: Gorgias (since 18 Oct 2026), Searchanise (since 24 Oct 2026) and Omnisend (since 22 Dec 2026). Affiliate status never changes prices, math, verdicts, or sort order.",
-    "- Merrows and Aide were listed at their founders' request and are not affiliates.",
+    "- Merrows, Aide and Dori were listed at their founders' request and are not affiliates.",
     "- Unpublished prices are marked 'Not public' rather than estimated.",
     "",
     "## Key Hubs & Calculators",
@@ -1348,7 +1348,7 @@ _llms = [
     f"- [Klaviyo Cost Calculator]({S['base_url']}/klaviyo-cost-calculator): Interactive calculator for Klaviyo vs Omnisend vs Postscript",
     f"- [Essays & The Ledger]({S['base_url']}/essays): Deep-dive pricing analyses and newsletter archive",
     f"- [Price Moves]({S['base_url']}/price-moves): Dated log of verified vendor price changes",
-    f"- [Shopify App Price Index (December 2026)]({S['base_url']}/price-index): Real small, medium and large monthly bills for all 29 tracked Shopify AI apps, free to cite",
+    f"- [Shopify App Price Index (December 2026)]({S['base_url']}/price-index): Real small, medium and large monthly bills for all 30 tracked Shopify AI apps, free to cite",
     f"- [Stillprice MCP Server]({S['base_url']}/mcp): Free, read-only MCP server (endpoint {S['base_url']}/api/mcp, no API key) with verified pricing for {len(A)+len(SA)+3} Shopify apps; connect Claude, Cursor, ChatGPT or any MCP client",
     f"- [Methodology]({S['base_url']}/methodology): Store sizes, assumptions, and formulas",
     f"- [Disclosure]({S['base_url']}/disclosure): Affiliate and editorial independence policy",

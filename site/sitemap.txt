@@ -15,6 +15,7 @@ https://stillprice.com/chatty-pricing
 https://stillprice.com/helpcenter-pricing
 https://stillprice.com/aide-pricing
 https://stillprice.com/merrows-pricing
+https://stillprice.com/dori-pricing
 https://stillprice.com/gorgias-vs-tidio-pricing
 https://stillprice.com/gorgias-vs-intercom-fin-pricing
 https://stillprice.com/zendesk-vs-gorgias-pricing
@@ -28,6 +29,7 @@ https://stillprice.com/gorgias-vs-chatty-pricing
 https://stillprice.com/gorgias-vs-zipchat-pricing
 https://stillprice.com/gorgias-vs-aide-pricing
 https://stillprice.com/gorgias-vs-merrows-pricing
+https://stillprice.com/gorgias-vs-dori-pricing
 https://stillprice.com/tidio-vs-chatty-pricing
 https://stillprice.com/tidio-vs-reamaze-pricing
 https://stillprice.com/zendesk-vs-freshdesk-pricing
