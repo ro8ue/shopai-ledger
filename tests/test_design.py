@@ -253,8 +253,8 @@ class DesignTests(unittest.TestCase):
         self.assertNotIn('$599', page)
         self.assertNotIn('$0.40', page)
         home = self.read('index.html')
-        self.assertIn("href='/essays-how-much-does-postscript-cost'", home)
-        self.assertIn('How much does Postscript cost at 3,000, 18,000 and 90,000 US texts?', home)
+        self.assertIn("href='/essays-how-much-does-rebuy-cost'", home)
+        self.assertIn('How much does Rebuy cost at 200, 1,000 and 4,000 Shopify orders?', home)
         essays = self.read('essays.html')
         self.assertIn("href='/essays-black-friday-ai-app-bill'", essays)
         self.assertIn('The cheapest app in October may not be the cheapest in November', essays)
@@ -425,9 +425,9 @@ class DesignTests(unittest.TestCase):
             self.assertTrue((ROOT / 'site' / f'{slug}.html').exists(), slug)
             self.assertIn(f'https://stillprice.com/{slug}', sitemap)
 
-        # All essays and 10 Ledger issues synced (15 essays + 10 Ledger issues)
+        # All essays and 10 Ledger issues synced (16 essays + 10 Ledger issues)
         essays_data = json.loads((ROOT / 'data/essays.json').read_text())
-        self.assertEqual(len(essays_data['essays']), 15)
+        self.assertEqual(len(essays_data['essays']), 16)
         for slug, substack_url in (
             ('essays-gorgias-pro-is-550-on-the-page-1015', 'https://stillprice.substack.com/p/gorgias-pro-is-550-on-the-page-1015'),
             ('essays-tidio-charges-the-ai-price-for-chats', 'https://stillprice.substack.com/p/tidio-charges-the-ai-price-for-chats'),
