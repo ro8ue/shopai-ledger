@@ -425,9 +425,9 @@ class DesignTests(unittest.TestCase):
             self.assertTrue((ROOT / 'site' / f'{slug}.html').exists(), slug)
             self.assertIn(f'https://stillprice.com/{slug}', sitemap)
 
-        # All essays and 10 Ledger issues synced (15 essays + 10 Ledger issues)
+        # All essays and 10 Ledger issues synced (16 essays + 10 Ledger issues)
         essays_data = json.loads((ROOT / 'data/essays.json').read_text())
-        self.assertEqual(len(essays_data['essays']), 15)
+        self.assertEqual(len(essays_data['essays']), 16)
         for slug, substack_url in (
             ('essays-gorgias-pro-is-550-on-the-page-1015', 'https://stillprice.substack.com/p/gorgias-pro-is-550-on-the-page-1015'),
             ('essays-tidio-charges-the-ai-price-for-chats', 'https://stillprice.substack.com/p/tidio-charges-the-ai-price-for-chats'),
