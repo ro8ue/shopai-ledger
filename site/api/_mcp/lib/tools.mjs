@@ -45,7 +45,7 @@ const PRICE_NOTE = "Monthly list prices in USD, hand-checked against each vendor
 const compare = {
   name: "compare_shopify_apps",
   title: "Compare Shopify app pricing",
-  description: "Compare 2-5 Shopify apps side by side using Stillprice's verified small / medium / large monthly bills. Pass app names (e.g. ['Gorgias','Zipchat']) or a category ('support' = AI customer support, 'email_sms' = email & SMS marketing, 'search_recs' = search & product recommendations). Returns the real monthly bill for three sample stores, how each app bills (pricing mechanics), caveats, affiliate / listing disclosures, the date each price was last checked, and stillprice.com URLs. Covers 29 apps: 15 support, 11 search & recommendations, 3 email & SMS. Read-only.",
+  description: "Compare 2-5 Shopify apps side by side using Stillprice's verified small / medium / large monthly bills. Pass app names (e.g. ['Gorgias','Zipchat']) or a category ('support' = AI customer support, 'email_sms' = email & SMS marketing, 'search_recs' = search & product recommendations). Returns the real monthly bill for three sample stores, how each app bills (pricing mechanics), caveats, affiliate / listing disclosures, the date each price was last checked, and stillprice.com URLs. Covers 30 apps: 16 support, 11 search & recommendations, 3 email & SMS. Read-only.",
   inputSchema: {
     type: "object",
     properties: {
@@ -229,7 +229,7 @@ const LABELS = SEARCH_INPUTS;
 const moves = {
   name: "get_recent_price_moves",
   title: "Recent Shopify app price moves",
-  description: "Return Stillprice's dated /price-moves log, newest first: every real price change, plan change, methodology correction and vendor reply recorded for the 29 tracked Shopify apps since tracking began on 18 Oct 2026. Each entry has the date, app, kind of change, the verbatim change-log text, structured old vs new figures where Stillprice published them (e.g. LimeSpot's 14 Dec 2026 move to Growth Agents: small store $19.99 -> $79), and the source link. Optional filters: app, since (YYYY-MM-DD), limit. Read-only.",
+  description: "Return Stillprice's dated /price-moves log, newest first: every real price change, plan change, methodology correction and vendor reply recorded for the 30 tracked Shopify apps since tracking began on 18 Oct 2026. Each entry has the date, app, kind of change, the verbatim change-log text, structured old vs new figures where Stillprice published them (e.g. LimeSpot's 14 Dec 2026 move to Growth Agents: small store $19.99 -> $79), and the source link. Optional filters: app, since (YYYY-MM-DD), limit. Read-only.",
   inputSchema: {
     type: "object",
     properties: {

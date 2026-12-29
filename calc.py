@@ -151,3 +151,19 @@ def merrows(p, conv, seats, ai):
         o["math"] = list(o["math"]) + [f"Cheapest plan at this size: {o['plan']}, for {m(o['total'])}/mo in total"]
     return o
 MODELS["merrows"] = merrows
+
+def dori(p, conv, seats, ai):
+    # Dori bills per AI reply, not per conversation. Dori's pricing page gives its average as 1.6 AI replies per chat,
+    # so each support conversation counts as 1.6 AI replies. Flat plans, no overage: the cheapest plan whose allowance fits.
+    ratio = p["replies_per_chat"]
+    replies = round(conv * ratio, 6)
+    r_txt = f"{replies:,.1f}".rstrip("0").rstrip(".")
+    for name, price, included in p["plans"]:
+        if replies <= included:
+            return dict(total=price, plan=name, math=[
+                f"{conv:,} conversations × {ratio} AI replies per chat (Dori's published average) = {r_txt} AI replies",
+                f"{r_txt} AI replies fits {name} ({included:,} AI replies/mo included) → {m(price)}/mo (monthly billing, flat plan, no overage, no seat fees)"])
+    top = p["plans"][-1]
+    return dict(total=None, plan="Enterprise (custom)", math=[
+        f"{conv:,} conversations × {ratio} AI replies per chat (Dori's published average) = {r_txt} AI replies, above {top[0]} ({top[2]:,} AI replies/mo). Enterprise is a custom flat price. Not public, check site."])
+MODELS["dori"] = dori

@@ -1,4 +1,4 @@
-# ---- /price-index: December 2026 Shopify App Price Index (generated from the verified 29-app dataset; exec'd by build.py after build_emailsms.py)
+# ---- /price-index: December 2026 Shopify App Price Index (generated from the verified 30-app dataset; exec'd by build.py after build_emailsms.py)
 import statistics as _st
 PI_FN = "price-index.html"
 PI_DATE = "2026-12-21"          # publication / last full re-check date (Richpanel was the only price change on this check)
@@ -7,13 +7,13 @@ PI_CHECKED = "2026-12-21"       # date every price was last checked (data/*.json
 def _pix(x, n=1): return f"{x:.{n}f}x"
 def _mon(o): return o["total"]
 _SUP = [a for a in A]; _SEA = [a for a in SA]
-assert len(_SUP) == 15 and len(_SEA) == 11 and len(_SUP) + len(_SEA) + 3 == 29
+assert len(_SUP) == 16 and len(_SEA) == 11 and len(_SUP) + len(_SEA) + 3 == 30
 _SUPS = sorted(_SUP, key=sortkey); _SEAS = sorted(_SEA, key=ssort)
 # ---- verified headline figures, all computed from the dataset (asserted against the published report)
 _pub3 = [a for a in _SUP if all(o["total"] is not None for o in a["est"])]
-assert len(_pub3) == 13
+assert len(_pub3) == 14
 _med = [_st.median([a["est"][k]["total"] for a in _pub3]) for k in range(3)]
-assert _med == [109.75, 399, 1399], _med
+assert _med == [104.375, 388.5, 1322.0], _med
 _paid_med = [a for a in _SUP if a["est"][1]["total"] not in (None, 0)]
 _lo = min(_paid_med, key=lambda a: a["est"][1]["total"]); _hi = max(_paid_med, key=lambda a: a["est"][1]["total"])
 assert (_lo["slug"], _lo["est"][1]["total"], _hi["slug"], _hi["est"][1]["total"]) == ("aide", 39, "zendesk", 1118)
@@ -35,9 +35,9 @@ _PS3 = [PBEST[k]["total"] for k in range(3)]; assert _PS3 == [49, 240.3, 1201.5]
 _ngor_aide = BY["gorgias"]["est"][2]["total"] / BY["aide"]["est"][2]["total"]; assert _pix(_ngor_aide) == "24.4x"
 def _mm(a, k): return money(a["est"][k])
 # ---- affiliate / founder-request labelling (same wording as the rest of the site)
-PI_AFF = {"gorgias", "searchanise", "omnisend"}; PI_FOUNDER = {"merrows", "aide"}
+PI_AFF = {"gorgias", "searchanise", "omnisend"}; PI_FOUNDER = {"merrows", "aide", "dori"}
 def _mark(slug): return "**" if slug in PI_AFF else ("*" if slug in PI_FOUNDER else "")
-_DISC = ("<p class=muted>* Listed at the founder's request (Merrows, Aide). ** Affiliate partner (Gorgias, Searchanise, Omnisend): Stillprice may earn a commission if a reader signs up through a link labelled &quot;affiliate link&quot;, at no extra cost. "
+_DISC = ("<p class=muted>* Listed at the founder's request (Merrows, Aide, Dori). ** Affiliate partner (Gorgias, Searchanise, Omnisend): Stillprice may earn a commission if a reader signs up through a link labelled &quot;affiliate link&quot;, at no extra cost. "
          "Neither status changes a price, the math or the sort order. See the <a href='disclosure.html'>affiliate disclosure</a>.</p>")
 def _td(o, mx, k, lab):
     t = o["total"]
@@ -75,16 +75,16 @@ def _sizes_block():
     eml = " &middot; ".join(f"<b>{s['label']}</b>: {s['contacts']:,} contacts, {s['emails']:,} emails/mo, {s['sms_subs']:,} SMS subscribers, {s['sms']:,} US texts/mo" for s in ES_)
     return ("<h2 id=store-sizes>Store sizes used</h2><p>Every bill below is for the same three hypothetical stores. All assumptions are Stillprice's own, not the vendors'.</p>"
             f"<div class=box><p><b>Support:</b> {sup}. AI resolves {int(RATE*100)}% of conversations.</p><p><b>Search &amp; recommendations:</b> {sea}.</p><p><b>Email &amp; SMS:</b> {eml}.</p></div>")
-_QA = ("<div class='box quick-answer' role='region' aria-label='Quick answer'><b>Quick answer:</b> What 29 Shopify AI apps really cost a small, medium and large store in December 2026, from official pricing pages (checked by hand " + hd(PI_FIRST) + "; re-checked " + hd(PI_DATE) + ", when Richpanel was the only price that changed). All figures are monthly list prices in USD."
+_QA = ("<div class='box quick-answer' role='region' aria-label='Quick answer'><b>Quick answer:</b> What 30 Shopify AI apps really cost a small, medium and large store in December 2026, from official pricing pages (checked by hand " + hd(PI_FIRST) + "; re-checked " + hd(PI_DATE) + ", when Richpanel was the only price that changed). All figures are monthly list prices in USD."
  "<ul>"
  f"<li><b>Support bills span {_pix(PI_SPREAD)} at medium size.</b> The lowest paid medium-store support bill is {_mm(_lo,1)} (Aide<sup>*</sup>); the highest published is {_mm(_hi,1)} (Zendesk). The median across the {len(_pub3)} support apps that publish a bill at all three sizes (including free Shopify Inbox) is {m(_med[0])} small, {m(_med[1])} medium and {m(_med[2])} large (Stillprice arithmetic).</li>"
  f"<li><b>The headline price is not the bill.</b> Gorgias<sup>**</sup> lists Starter at {m(_gor_head['monthly'])} a month, but its medium-store bill is {_mm(_gor,1)}, which is {_pix(PI_GOR)} the Starter price (Stillprice arithmetic). Its small and large bills are {_mm(_gor,0)} and {_mm(_gor,2)}.</li>"
  "<li><b>AI is billed by the unit, and the unit price runs from $0.20 to $2.00</b>: about $0.20 per AI-handled conversation at Richpanel (with a $200 a month AI minimum) up to $2.00 per automated resolution pay-as-you-go at Zendesk.</li>"
- f"<li><b>{len(_OPAQUE)} of the 29 apps do not publish a large-store bill</b> (Siena AI, Tidio, Klevu, Nosto, Boost AI Search, Fast Simon, Wiser). Three of them (Siena AI, Klevu, Nosto) publish no bill at any size. Stillprice says &quot;Not public&quot; and does not estimate.</li>"
+ f"<li><b>{len(_OPAQUE)} of the 30 apps do not publish a large-store bill</b> (Siena AI, Tidio, Klevu, Nosto, Boost AI Search, Fast Simon, Wiser). Three of them (Siena AI, Klevu, Nosto) publish no bill at any size. Stillprice says &quot;Not public&quot; and does not estimate.</li>"
  f"<li><b>Richpanel lowered its sample-store bills on 21 Dec 2026</b> after its pricing page showed a cheaper Pro seat ({m(89)}) again: small {m(319)} to {m(_rp['est'][0]['total'])}, medium {m(438)} to {m(_rp['est'][1]['total'])}, large {m(1395)} to {m(_rp['est'][2]['total'])}.</li>"
  f"<li><b>LimeSpot raised its sample-store bills on 14 Dec 2026</b> after moving to a single revenue-based plan: small {m(19.99)} to {m(_ls['est'][0]['total'])}, medium {m(149.99)} to {m(_ls['est'][1]['total'])}, large {m(525)} to {m(_ls['est'][2]['total'])}.</li>"
  f"<li><b>In email and SMS, Omnisend is cheaper than Klaviyo at every size we track</b>: {em(OL[0]['total'])} vs {em(KL[0]['total'])} (small), {em(OL[1]['total'])} vs {em(KL[1]['total'])} (medium), {em(OL[2]['total'])} vs {em(KL[2]['total'])} (large).</li>"
- "</ul><p class=muted style='margin:10px 0 0'><b>Disclosure:</b> Gorgias, Searchanise and Omnisend are affiliate partners; Merrows and Aide are listed at their founders' request. None of this changes a price or a sort order. <a href='#methodology'>Methodology and disclosures</a>.</p></div>")
+ "</ul><p class=muted style='margin:10px 0 0'><b>Disclosure:</b> Gorgias, Searchanise and Omnisend are affiliate partners; Merrows, Aide and Dori are listed at their founders' request. None of this changes a price or a sort order. <a href='#methodology'>Methodology and disclosures</a>.</p></div>")
 _METERS = [
  ("Zendesk", "zendesk-pricing.html", "$2.00", "per automated resolution, pay-as-you-go ($1.50 committed), plus seats", ""),
  ("Gorgias", "gorgias-pricing.html", "$1.50", "per automated interaction past the plan's included AI Agent block (the block itself is $1.00 each monthly, $0.90 annual; each interaction also counts as a ticket)", "**"),
@@ -108,7 +108,7 @@ _WHY = {
  "wiser": "Large store is above Wiser's published plans.",
 }
 _op_rows = "".join(f"<tr><th scope=row><a href='{a['slug']}-pricing.html'><b>{e(a["name"])}</b></a><br><span class=muted>{e(a['type'])}</span></th><td>{_WHY[a['slug']]}</td></tr>" for a in sorted(_OPAQUE, key=lambda a: a["name"]))
-_opaque = (f"<h2 id=opaque-large-store-pricing>Opaque large-store pricing</h2><p>{len(_OPAQUE)} of the 29 tracked apps do not publish a large-store bill. Stillprice shows &quot;Not public&quot; rather than guess. Three of them (Siena AI, Klevu, Nosto) have no published bill at any size.</p>"
+_opaque = (f"<h2 id=opaque-large-store-pricing>Opaque large-store pricing</h2><p>{len(_OPAQUE)} of the 30 tracked apps do not publish a large-store bill. Stillprice shows &quot;Not public&quot; rather than guess. Three of them (Siena AI, Klevu, Nosto) have no published bill at any size.</p>"
  f"<div class=tw><table class=plans><caption class=muted style='text-align:left;padding:10px 12px 0'>Apps with no published large-store bill</caption><thead><tr><th scope=col>App</th><th scope=col>Why it is not public</th></tr></thead><tbody>{_op_rows}</tbody></table></div>")
 _moves = (
  "<h2 id=notable-recent-price-moves>Notable recent price moves</h2><p>Stillprice started tracking on 18 Oct 2026 and re-reads every pricing page weekly. Five moves matter most for the numbers above; the dated, sourced list of all " + str(len(MOVES)) + " entries is on <a href='price-moves.html'>Price moves</a>.</p>"
@@ -126,7 +126,7 @@ _meth = (
  "<p><b>How the bills are built.</b> Stillprice picks the cheapest published plan that covers the store, at monthly-billing prices where published (annual where only annual is public). Included allowances are subtracted first. Excluded: taxes, one-time fees, optional add-ons, SMS, voice and WhatsApp fees on support apps, and negotiated discounts. Support assumes the AI resolves 50% of conversations. Ratios and medians marked &quot;Stillprice arithmetic&quot; are calculated from the published figures and nothing else. Full detail: <a href='methodology.html'>how we calculate</a>.</p>"
  "<div class=callout><b>Disclosures (required).</b><ul>"
  "<li><b>Gorgias</b> (since 18 Oct 2026), <b>Searchanise</b> (since 24 Oct 2026) and <b>Omnisend</b> (since 22 Dec 2026) are affiliate partners: Stillprice may earn a commission if a reader signs up through a link labelled &quot;affiliate link&quot;, at no extra cost. Links on this page go to Stillprice's own pricing pages, official-pricing links elsewhere go straight to the vendor with no affiliate code, and affiliate status never changes prices, the math or the sort order (always by estimated cost).</li>"
- "<li><b>Merrows</b> and <b>Aide</b> are listed at their founders' request. They are not affiliates.</li>"
+ "<li><b>Merrows</b>, <b>Aide</b> and <b>Dori</b> are listed at their founders' request. They are not affiliates.</li>"
  "<li>Stillprice is independent and not owned by Shopify or any app listed. Stillprice may offer clearly labelled sponsored placements (see <a href='advertise.html'>Advertise</a>); sponsored content never changes an app's price data.</li>"
  "<li>Prices were checked by hand on 14 Dec 2026 (support, search, email and SMS) and re-checked on 21 Dec 2026 (Richpanel was the only change); Postscript email rates were last checked 24 Nov 2026. Prices can change at any time, so confirm on the vendor's site.</li>"
  "<li>Spotted an error? Stillprice welcomes corrections from readers and app makers and verifies them against public pricing pages: <a href='mailto:" + S['contact'] + "?subject=Stillprice%20correction'>report a wrong price</a>.</li></ul></div>")
@@ -142,20 +142,20 @@ _SORT_JS = ("<script>(function(){document.querySelectorAll('table.pi-table').for
  "var b=t.tBodies[0],rs=Array.prototype.slice.call(b.rows);function v(r){var c=r.cells[i]||r.cells[0];var s=c.getAttribute('data-sort');return s===''||s===null?null:(i===0?s:parseFloat(s))}"
  "rs.sort(function(a,c){var x=v(a),y=v(c);if(x===null&&y===null)return 0;if(x===null)return 1;if(y===null)return -1;var r=x<y?-1:x>y?1:0;return d==='ascending'?r:-r});rs.forEach(function(r){b.appendChild(r)})}"
  "th.addEventListener('click',go);th.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go()}})})})})();</script>")
-_pit = "Shopify App Price Index (December 2026): What 29 Shopify AI Apps Really Cost | Stillprice"
-_pid = ("What 29 Shopify AI apps really cost a small, medium and large store in December 2026: a 28.7x medium-store support spread, "
+_pit = "Shopify App Price Index (December 2026): What 30 Shopify AI Apps Really Cost | Stillprice"
+_pid = ("What 30 Shopify AI apps really cost a small, medium and large store in December 2026: a 28.7x medium-store support spread, "
         "AI meters from $0.20 to $2.00, 7 apps with opaque large-store pricing and LimeSpot's 14 Dec price jump. Official prices, checked by hand.")
 _ARTICLE = {"@context": "https://schema.org", "@type": "Article", "headline": "Shopify App Price Index (December 2026)", "description": _pid, "url": curl(PI_FN), "mainEntityOfPage": curl(PI_FN),
             "datePublished": PI_DATE, "dateModified": PI_DATE, "inLanguage": "en", "isAccessibleForFree": True,
             "author": {"@type": "Organization", "name": "Stillprice", "url": S["base_url"] + "/"}, "publisher": {"@type": "Organization", "name": "Stillprice", "url": S["base_url"] + "/"}}
 _DATASET = {"@context": "https://schema.org", "@type": "Dataset", "name": "Shopify App Price Index (December 2026)",
-            "description": "Estimated monthly bills, in USD, for 29 Shopify AI apps (15 AI customer support, 3 email and SMS, 11 search and recommendations) at three standardized store sizes, computed from official vendor pricing pages checked by hand on 14 Dec 2026 and re-checked on 21 Dec 2026.",
+            "description": "Estimated monthly bills, in USD, for 30 Shopify AI apps (16 AI customer support, 3 email and SMS, 11 search and recommendations) at three standardized store sizes, computed from official vendor pricing pages checked by hand on 14 Dec 2026 and re-checked on 21 Dec 2026.",
             "url": curl(PI_FN), "creator": {"@type": "Organization", "name": "Stillprice", "url": S["base_url"] + "/"}, "isAccessibleForFree": True, "inLanguage": "en",
             "datePublished": PI_DATE, "dateModified": PI_DATE, "temporalCoverage": "2026-12", "keywords": ["Shopify", "AI apps", "pricing", "customer support", "search", "email", "SMS"],
             "variableMeasured": [{"@type": "PropertyValue", "name": f"Estimated monthly bill, {lab} store", "unitText": "USD per month"} for lab in ("small", "medium", "large")]}
 page(PI_FN, _pit, _pid,
  "<p class=eyebrow>( Price Index &middot; December 2026 )</p><h1>Shopify App Price Index: December 2026</h1>"
- "<p class=lead>What 29 Shopify AI apps really cost a small, medium and large store, from official pricing pages. Prices checked by hand on " + hd(PI_FIRST) + ", re-checked " + hd(PI_DATE) + " with Richpanel the only price change. All figures are monthly list prices in USD.</p>" + HERO_END
+ "<p class=lead>What 30 Shopify AI apps really cost a small, medium and large store, from official pricing pages. Prices checked by hand on " + hd(PI_FIRST) + ", re-checked " + hd(PI_DATE) + " with Richpanel the only price change. All figures are monthly list prices in USD.</p>" + HERO_END
  + _QA + _sizes_block()
  + f"<h2 id=support-apps>AI customer support ({len(_SUP)} apps)</h2><p>Estimated monthly bill, sorted by medium store. Click Small, Medium or Large to re-sort. &quot;Not public&quot; means the vendor does not publish a price for that size, so Stillprice does not guess.</p>"
  + _pi_table("support-table", "AI customer support: estimated monthly bill at three store sizes", _sup_rows, "App", "How AI is billed") + _DISC
