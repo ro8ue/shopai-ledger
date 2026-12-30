@@ -93,8 +93,9 @@ class DesignTests(unittest.TestCase):
             text = path.read_text()
             if '<meta property="og:type"' not in text:  # Static 404 has no page() metadata.
                 continue
-            self.assertIn('Instrument+Sans', text)
-            self.assertIn('Instrument+Serif:ital@0;1', text)
+            self.assertIn('Plus+Jakarta+Sans', text)
+            self.assertIn('Space+Mono', text)
+            self.assertIn('Playfair+Display', text)
             og = re.search(r'<meta property="og:image" content="([^"]+)"', text)
             self.assertIsNotNone(og, path.name)
             self.assertTrue(
