@@ -50,36 +50,36 @@
     canvas.height = H;
     var ctx = canvas.getContext("2d");
 
-    // Background: deep Stillprice ink
-    ctx.fillStyle = "#0A0A0A";
+    // Background: warm FORMWORK linen
+    ctx.fillStyle = "#E6E3DC";
     ctx.fillRect(0, 0, W, H);
 
     // Subtle outer editorial frame
-    ctx.strokeStyle = "#262522";
+    ctx.strokeStyle = "#C8C3B7";
     ctx.lineWidth = 2;
-    roundRect(ctx, 24, 24, W - 48, H - 48, 12);
+    roundRect(ctx, 24, 24, W - 48, H - 48, 4);
     ctx.stroke();
 
     // Subtle top accent rule
-    ctx.fillStyle = "#D4A359";
+    ctx.fillStyle = "#141310";
     ctx.fillRect(56, 52, 56, 3);
 
     // Eyebrow & title
-    ctx.fillStyle = "#A39E93";
-    ctx.font = '600 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    ctx.fillStyle = "#4F4A42";
+    ctx.font = '400 13px "Space Mono", ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText("( REAL BILL RECEIPT )", 56, 82);
 
-    ctx.fillStyle = "#F6F2EA";
-    ctx.font = '600 32px Georgia, "Times New Roman", serif';
+    ctx.fillStyle = "#141310";
+    ctx.font = '800 32px "Plus Jakarta Sans", "Segoe UI", sans-serif';
     ctx.fillText(spec.title || "Monthly Shopify App Bill", 56, 122);
 
     // Store tier / inputs pill line
-    ctx.fillStyle = "#C9C3B8";
-    ctx.font = '400 17px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    ctx.fillStyle = "#4F4A42";
+    ctx.font = '400 17px "Plus Jakarta Sans", "Segoe UI", sans-serif';
     ctx.fillText(spec.inputsLine || "", 56, 152);
 
     // Divider
-    ctx.strokeStyle = "#242320";
+    ctx.strokeStyle = "#C8C3B7";
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(56, 174);
@@ -88,41 +88,41 @@
 
     // Left panel: Spotlight App (Headline vs Real Bill)
     var lx = 56, ly = 196, lw = 610, lh = 318;
-    ctx.fillStyle = "#141412";
-    roundRect(ctx, lx, ly, lw, lh, 10);
+    ctx.fillStyle = "#EEEBE4";
+    roundRect(ctx, lx, ly, lw, lh, 4);
     ctx.fill();
-    ctx.strokeStyle = "#2B2925";
+    ctx.strokeStyle = "#C8C3B7";
     ctx.lineWidth = 1.5;
     ctx.stroke();
 
-    ctx.fillStyle = "#A39E93";
-    ctx.font = '600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    ctx.fillStyle = "#4F4A42";
+    ctx.font = '400 12px "Space Mono", ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText((spec.primaryLabel || "SPOTLIGHT APP").toUpperCase(), lx + 28, ly + 36);
 
-    ctx.fillStyle = "#F6F2EA";
-    ctx.font = '600 28px Georgia, "Times New Roman", serif';
+    ctx.fillStyle = "#141310";
+    ctx.font = '800 28px "Plus Jakarta Sans", "Segoe UI", sans-serif';
     ctx.fillText(spec.primaryApp || "", lx + 28, ly + 72);
 
     // Row 1: Headline / Base plan
-    ctx.fillStyle = "#B8B2A6";
-    ctx.font = '400 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    ctx.fillStyle = "#4F4A42";
+    ctx.font = '400 16px "Plus Jakarta Sans", "Segoe UI", sans-serif';
     ctx.fillText(spec.baseLabel || "List / base plan", lx + 28, ly + 118);
-    ctx.fillStyle = "#F6F2EA";
-    ctx.font = '600 20px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+    ctx.fillStyle = "#141310";
+    ctx.font = '400 20px "Space Mono", ui-monospace, Menlo, Consolas, monospace';
     var baseVal = spec.baseAmount || "";
     ctx.fillText(baseVal, lx + lw - 28 - ctx.measureText(baseVal).width, ly + 118);
 
     // Row 2: Overage / extra usage line (highlighted)
-    ctx.fillStyle = "#E89B6C";
-    ctx.font = '600 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    ctx.fillStyle = "#141310";
+    ctx.font = '600 16px "Plus Jakarta Sans", "Segoe UI", sans-serif';
     ctx.fillText(spec.overageLabel || "Usage / overage line", lx + 28, ly + 158);
-    ctx.font = '700 20px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+    ctx.font = '700 20px "Space Mono", ui-monospace, Menlo, Consolas, monospace';
     var ovVal = spec.overageAmount || "";
     ctx.fillText(ovVal, lx + lw - 28 - ctx.measureText(ovVal).width, ly + 158);
 
     // Dashed receipt divider
     ctx.save();
-    ctx.strokeStyle = "#3A3731";
+    ctx.strokeStyle = "#C8C3B7";
     ctx.setLineDash([6, 6]);
     ctx.beginPath();
     ctx.moveTo(lx + 28, ly + 186);
@@ -131,46 +131,46 @@
     ctx.restore();
 
     // Real Monthly Bill total
-    ctx.fillStyle = "#A39E93";
-    ctx.font = '600 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    ctx.fillStyle = "#4F4A42";
+    ctx.font = '400 13px "Space Mono", ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText("REAL MONTHLY BILL", lx + 28, ly + 220);
 
-    ctx.fillStyle = "#F6F2EA";
-    ctx.font = '600 54px Georgia, "Times New Roman", serif';
+    ctx.fillStyle = "#141310";
+    ctx.font = '800 54px "Plus Jakarta Sans", "Segoe UI", sans-serif';
     ctx.fillText(spec.realTotal || "", lx + 28, ly + 278);
 
     if (spec.primaryNote) {
-      ctx.fillStyle = "#9B968B";
-      ctx.font = '400 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillStyle = "#4F4A42";
+      ctx.font = '400 13px "Plus Jakarta Sans", "Segoe UI", sans-serif';
       var noteLines = wrapLines(ctx, spec.primaryNote, lw - 56, 1);
       ctx.fillText(noteLines[0] || "", lx + 28, ly + 302);
     }
 
     // Right panel: Side-by-Side Comparison
     var rx = lx + lw + 24, ry = ly, rw = W - 56 - rx, rh = lh;
-    ctx.fillStyle = "#111613";
-    roundRect(ctx, rx, ry, rw, rh, 10);
+    ctx.fillStyle = "#EEEBE4";
+    roundRect(ctx, rx, ry, rw, rh, 4);
     ctx.fill();
-    ctx.strokeStyle = "#253A2E";
+    ctx.strokeStyle = "#141310";
     ctx.lineWidth = 1.5;
     ctx.stroke();
 
-    ctx.fillStyle = "#79C99E";
-    ctx.font = '600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    ctx.fillStyle = "#4F4A42";
+    ctx.font = '400 12px "Space Mono", ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText((spec.compareLabel || "SIDE-BY-SIDE COMPARISON").toUpperCase(), rx + 26, ry + 36);
 
-    ctx.fillStyle = "#F6F2EA";
-    ctx.font = '600 26px Georgia, "Times New Roman", serif';
+    ctx.fillStyle = "#141310";
+    ctx.font = '800 26px "Plus Jakarta Sans", "Segoe UI", sans-serif';
     var cmpAppLines = wrapLines(ctx, spec.compareApp || "", rw - 52, 2);
     ctx.fillText(cmpAppLines[0] || "", rx + 26, ry + 72);
 
-    ctx.fillStyle = "#79C99E";
-    ctx.font = '600 44px Georgia, "Times New Roman", serif';
+    ctx.fillStyle = "#141310";
+    ctx.font = '800 44px "Plus Jakarta Sans", "Segoe UI", sans-serif';
     ctx.fillText(spec.compareTotal || "", rx + 26, ry + 130);
 
     if (spec.comparePlan) {
-      ctx.fillStyle = "#B8B2A6";
-      ctx.font = '400 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillStyle = "#4F4A42";
+      ctx.font = '400 15px "Plus Jakarta Sans", "Segoe UI", sans-serif';
       var planLines = wrapLines(ctx, spec.comparePlan, rw - 52, 2);
       for (var p = 0; p < planLines.length; p++) {
         ctx.fillText(planLines[p], rx + 26, ry + 162 + p * 20);
@@ -178,20 +178,20 @@
     }
 
     if (spec.savingsBadge) {
-      ctx.fillStyle = "#1B3326";
-      roundRect(ctx, rx + 26, ry + 206, rw - 52, 42, 6);
+      ctx.fillStyle = "#141310";
+      roundRect(ctx, rx + 26, ry + 206, rw - 52, 42, 2);
       ctx.fill();
-      ctx.strokeStyle = "#2E5B43";
+      ctx.strokeStyle = "#141310";
       ctx.lineWidth = 1;
       ctx.stroke();
-      ctx.fillStyle = "#8EE0B3";
-      ctx.font = '600 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillStyle = "#E6E3DC";
+      ctx.font = '400 14px "Space Mono", ui-monospace, Menlo, Consolas, monospace';
       ctx.fillText(spec.savingsBadge, rx + 40, ry + 232);
     }
 
     if (spec.secondaryLine) {
-      ctx.fillStyle = "#9B968B";
-      ctx.font = '400 13.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillStyle = "#4F4A42";
+      ctx.font = '400 13.5px "Plus Jakarta Sans", "Segoe UI", sans-serif';
       var secLines = wrapLines(ctx, spec.secondaryLine, rw - 52, 2);
       for (var s = 0; s < secLines.length; s++) {
         ctx.fillText(secLines[s], rx + 26, ry + 276 + s * 18);
@@ -199,27 +199,27 @@
     }
 
     // Bottom footer bar
-    ctx.strokeStyle = "#242320";
+    ctx.strokeStyle = "#C8C3B7";
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(56, 536);
     ctx.lineTo(W - 56, 536);
     ctx.stroke();
 
-    ctx.fillStyle = "#9B968B";
-    ctx.font = '400 14px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    ctx.fillStyle = "#4F4A42";
+    ctx.font = '400 13px "Space Mono", ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(spec.verifiedLine || "Verified vendor prices · USD · monthly billing", 56, 572);
 
     // Stillprice wordmark + URL stamp on bottom right
     var stampUrl = spec.urlStamp || "stillprice.com";
-    ctx.fillStyle = "#A39E93";
-    ctx.font = '400 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+    ctx.fillStyle = "#4F4A42";
+    ctx.font = '400 14px "Space Mono", ui-monospace, Menlo, Consolas, monospace';
     var uw = ctx.measureText(stampUrl).width;
     ctx.fillText(stampUrl, W - 56 - uw, 586);
 
-    ctx.fillStyle = "#F6F2EA";
-    ctx.font = '600 20px Georgia, "Times New Roman", serif';
-    var brand = "STILLPRICE";
+    ctx.fillStyle = "#141310";
+    ctx.font = '800 20px "Plus Jakarta Sans", "Segoe UI", sans-serif';
+    var brand = "stillprice";
     var bw = ctx.measureText(brand).width;
     ctx.fillText(brand, W - 56 - bw, 564);
 
