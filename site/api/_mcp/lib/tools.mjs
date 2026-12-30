@@ -1,6 +1,6 @@
 // The three read-only MCP tools. Every number comes from the bundled Stillprice data via lib/models.mjs.
 import { DATA, APPS, BY_SLUG, CATEGORIES, CATEGORY_LABEL, SIZE_KEYS, resolveApp, sampleBills, sizeDefinitions, disclosureFor, mechanicsFor, caveatsFor, DISCLOSURE_TEXT } from "./data.mjs";
-import { supportBill, searchBill, searchNeeds, aiInteractions, klaviyoBill, omnisendBill, postscriptBill, fmtMoney, EMAIL_PROFILE_TIERS } from "./models.mjs";
+import { supportBill, searchBill, searchNeeds, aiInteractions, klaviyoBill, omnisendBill, postscriptBill, emailwishBill, fmtMoney, EMAIL_PROFILE_TIERS } from "./models.mjs";
 
 const BASE = DATA.meta.base_url;
 const usd = (x) => (x === null || x === undefined ? "not public" : fmtMoney(x));
@@ -28,7 +28,7 @@ function links(a) { return { stillprice_page: a.stillprice_url, official_pricing
 function disclosuresFor(apps) {
   const out = [];
   const types = new Set(apps.map((a) => a.disclosure).filter(Boolean));
-  for (const t of ["affiliate", "founder_requested"]) if (types.has(t)) {
+  for (const t of ["affiliate", "founder_requested", "team_requested"]) if (types.has(t)) {
     const who = apps.filter((a) => a.disclosure === t).map((a) => a.name);
     out.push(who.join(", ") + ": " + DISCLOSURE_TEXT[t]);
   }
@@ -45,7 +45,7 @@ const PRICE_NOTE = "Monthly list prices in USD, hand-checked against each vendor
 const compare = {
   name: "compare_shopify_apps",
   title: "Compare Shopify app pricing",
-  description: "Compare 2-5 Shopify apps side by side using Stillprice's verified small / medium / large monthly bills. Pass app names (e.g. ['Gorgias','Zipchat']) or a category ('support' = AI customer support, 'email_sms' = email & SMS marketing, 'search_recs' = search & product recommendations). Returns the real monthly bill for three sample stores, how each app bills (pricing mechanics), caveats, affiliate / listing disclosures, the date each price was last checked, and stillprice.com URLs. Covers 30 apps: 16 support, 11 search & recommendations, 3 email & SMS. Read-only.",
+  description: "Compare 2-5 Shopify apps side by side using Stillprice's verified small / medium / large monthly bills. Pass app names (e.g. ['Gorgias','Zipchat']) or a category ('support' = AI customer support, 'email_sms' = email & SMS marketing, 'search_recs' = search & product recommendations). Returns the real monthly bill for three sample stores, how each app bills (pricing mechanics), caveats, affiliate / listing disclosures, the date each price was last checked, and stillprice.com URLs. Covers 31 apps: 16 support, 11 search & recommendations, 4 email & SMS. Read-only.",
   inputSchema: {
     type: "object",
     properties: {
@@ -130,7 +130,7 @@ const SEARCH_INPUTS = { products: "products", sessions: "monthly_sessions", orde
 const estimate = {
   name: "estimate_app_cost",
   title: "Estimate real monthly cost of a Shopify app",
-  description: "Estimate the REAL monthly bill (not the headline plan price) of a Shopify app, or rank a whole category, for a specific store, using the same verified math as Stillprice's calculators. Support apps (e.g. Gorgias, Zendesk, Tidio, Intercom Fin, Zipchat): give monthly_conversations, optionally seats and ai_resolution_pct. Email & SMS (Klaviyo, Omnisend, Postscript): give active_profiles (2500, 15000 or 75000) and monthly_us_sms. Search & recommendations (Searchanise, Fast Simon, Algolia, LimeSpot, Rebuy, Wiser, Doofinder...): give the metric the app bills on (products, monthly_sessions, monthly_orders, monthly_revenue_usd or monthly_search_requests). Returns the bill, the plan chosen, line-by-line math, assumptions and disclosures. Read-only.",
+  description: "Estimate the REAL monthly bill (not the headline plan price) of a Shopify app, or rank a whole category, for a specific store, using the same verified math as Stillprice's calculators. Support apps (e.g. Gorgias, Zendesk, Tidio, Intercom Fin, Zipchat): give monthly_conversations, optionally seats and ai_resolution_pct. Email & SMS (Klaviyo, Omnisend, Postscript, Emailwish): give active_profiles (2500, 15000 or 75000) and monthly_us_sms. Search & recommendations (Searchanise, Fast Simon, Algolia, LimeSpot, Rebuy, Wiser, Doofinder...): give the metric the app bills on (products, monthly_sessions, monthly_orders, monthly_revenue_usd or monthly_search_requests). Returns the bill, the plan chosen, line-by-line math, assumptions and disclosures. Read-only.",
   inputSchema: {
     type: "object",
     properties: {
@@ -181,9 +181,11 @@ const estimate = {
       if (!["email", "marketing"].includes(kPlan)) fail("klaviyo_plan must be 'email' or 'marketing'.");
       if (!["tollfree", "shortcode"].includes(sender)) fail("sms_sender must be 'tollfree' or 'shortcode'.");
       inputsEcho = { active_profiles: profiles, monthly_us_sms: texts, klaviyo_plan: kPlan, sms_sender: sender };
-      assumptions = ["Monthly list prices in USD, no tax, no promos, no optional AI add-ons.", "US SMS only, no MMS.", "Postscript is SMS only (no email), so it is not like-for-like with Klaviyo / Omnisend."];
+      assumptions = ["Monthly list prices in USD, no tax, no promos, no optional AI add-ons.", "US SMS only, no MMS.", "Postscript is SMS only (no email), so it is not like-for-like with Klaviyo / Omnisend.",
+        ...(targets.some((a) => a.slug === "emailwish") ? ["Emailwish is email only, priced on its Shopify App Store email allowances at 10 emails per contact a month (Stillprice's assumption)."] : [])];
       for (const a of targets) {
-        const b = a.slug === "klaviyo" ? klaviyoBill(BY_SLUG.klaviyo.params, profiles, texts, kPlan, sender) : a.slug === "omnisend" ? omnisendBill(BY_SLUG.omnisend.params, profiles, texts) : postscriptBill(BY_SLUG.postscript.params, texts);
+        const size = DATA.sizes.email_sms.find((s) => s.contacts === profiles);
+        const b = a.slug === "klaviyo" ? klaviyoBill(BY_SLUG.klaviyo.params, profiles, texts, kPlan, sender) : a.slug === "omnisend" ? omnisendBill(BY_SLUG.omnisend.params, profiles, texts) : a.slug === "emailwish" ? emailwishBill(a.params, profiles, size.emails) : postscriptBill(BY_SLUG.postscript.params, texts);
         results.push({ a, total: b.total, plan: b.plan, math: b.math });
       }
     } else {
@@ -229,7 +231,7 @@ const LABELS = SEARCH_INPUTS;
 const moves = {
   name: "get_recent_price_moves",
   title: "Recent Shopify app price moves",
-  description: "Return Stillprice's dated /price-moves log, newest first: every real price change, plan change, methodology correction and vendor reply recorded for the 30 tracked Shopify apps since tracking began on 18 Oct 2026. Each entry has the date, app, kind of change, the verbatim change-log text, structured old vs new figures where Stillprice published them (e.g. LimeSpot's 14 Dec 2026 move to Growth Agents: small store $19.99 -> $79), and the source link. Optional filters: app, since (YYYY-MM-DD), limit. Read-only.",
+  description: "Return Stillprice's dated /price-moves log, newest first: every real price change, plan change, methodology correction and vendor reply recorded for the 31 tracked Shopify apps since tracking began on 18 Oct 2026. Each entry has the date, app, kind of change, the verbatim change-log text, structured old vs new figures where Stillprice published them (e.g. LimeSpot's 14 Dec 2026 move to Growth Agents: small store $19.99 -> $79), and the source link. Optional filters: app, since (YYYY-MM-DD), limit. Read-only.",
   inputSchema: {
     type: "object",
     properties: {

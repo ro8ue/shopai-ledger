@@ -8,20 +8,21 @@ Last updated: 2026-12-21
 - Official pricing links go directly to the vendor with no affiliate code added.
 - Current affiliates: Gorgias (since 18 Oct 2026), Searchanise (since 24 Oct 2026) and Omnisend (since 22 Dec 2026). Affiliate status never changes prices, math, verdicts, or sort order.
 - Merrows, Aide and Dori were listed at their founders' request and are not affiliates.
+- Emailwish listing requested by Emailwish's team. Emailwish is not an affiliate.
 - Unpublished prices are marked 'Not public' rather than estimated.
 
 ## Key Hubs & Calculators
 - [Home](https://stillprice.com/): Overview and cheapest seven support apps for a medium store
 - [Shopify AI Support Apps](https://stillprice.com/shopify-ai-support-apps): All 16 support apps compared
 - [Shopify AI Search & Recommendation Apps](https://stillprice.com/shopify-ai-search-apps): All 11 search and recommendation apps compared
-- [Shopify AI Email & SMS Apps](https://stillprice.com/shopify-ai-email-sms-apps): Klaviyo, Omnisend, and Postscript compared
+- [Shopify AI Email & SMS Apps](https://stillprice.com/shopify-ai-email-sms-apps): Klaviyo, Omnisend, Postscript, and Emailwish compared
 - [Free AI Support Cost Calculator](https://stillprice.com/free-calculator): Interactive calculator for 16 support apps
 - [Klaviyo Cost Calculator](https://stillprice.com/klaviyo-cost-calculator): Interactive calculator for Klaviyo vs Omnisend vs Postscript
 - [Shopify SMS Marketing Cost per Text](https://stillprice.com/shopify-sms-marketing-cost-per-text): Klaviyo vs Omnisend vs Postscript SMS line and cost per 1,000 texts at 3,000 / 18,000 / 90,000 US texts a month
 - [Essays & The Ledger](https://stillprice.com/essays): Deep-dive pricing analyses and newsletter archive
 - [Price Moves](https://stillprice.com/price-moves): Dated log of verified vendor price changes
-- [Shopify App Price Index (December 2026)](https://stillprice.com/price-index): Real small, medium and large monthly bills for all 30 tracked Shopify AI apps, free to cite
-- [Stillprice MCP Server](https://stillprice.com/mcp): Free, read-only MCP server (endpoint https://stillprice.com/api/mcp, no API key) with verified pricing for 30 Shopify apps; connect Claude, Cursor, ChatGPT or any MCP client
+- [Shopify App Price Index (December 2026)](https://stillprice.com/price-index): Real small, medium and large monthly bills for all 31 tracked Shopify AI apps, free to cite
+- [Stillprice MCP Server](https://stillprice.com/mcp): Free, read-only MCP server (endpoint https://stillprice.com/api/mcp, no API key) with verified pricing for 31 Shopify apps; connect Claude, Cursor, ChatGPT or any MCP client
 - [Methodology](https://stillprice.com/methodology): Store sizes, assumptions, and formulas
 - [Disclosure](https://stillprice.com/disclosure): Affiliate and editorial independence policy
 
@@ -86,6 +87,7 @@ Last updated: 2026-12-21
 - [Klaviyo vs Omnisend pricing](https://stillprice.com/klaviyo-vs-omnisend-pricing)
 - [Klaviyo vs Postscript pricing](https://stillprice.com/klaviyo-vs-postscript-pricing)
 - [Omnisend vs Postscript pricing](https://stillprice.com/omnisend-vs-postscript-pricing)
+- [Klaviyo vs Emailwish pricing](https://stillprice.com/klaviyo-vs-emailwish-pricing)
 
 ## AI Support Apps (Small 200 / Medium 1,000 / Large 4,000 conv/mo, 50% AI)
 - [Shopify Inbox](https://stillprice.com/shopify-inbox-pricing): Small $0, Medium $0, Large $0 (checked 2026-12-21)
@@ -122,6 +124,7 @@ Last updated: 2026-12-21
 - [Klaviyo](https://stillprice.com/klaviyo-pricing): Small $105, Medium $570, Large $2,080 (Email + US SMS, checked 2026-12-21)
 - [Omnisend](https://stillprice.com/omnisend-pricing): Small $86, Medium $501, Large $1,809 (Pro + US SMS, checked 2026-12-21)
 - [Postscript](https://stillprice.com/postscript-pricing): Small $49, Medium $240.30, Large $1,201.50 (SMS only, checked 2026-12-21)
+- [Emailwish](https://stillprice.com/emailwish-pricing): Small $65, Medium $187, Large $709 (Email only, checked 2026-12-30). Large store is $1,229.50 if the contact limits on Emailwish's own pricing page apply. Listing requested by Emailwish's team.
 
 ## Latest Essays
 - [Gemini 4 will charge 1.25x to cache prompts from 12 Jan](https://stillprice.com/essays-gemini-4-will-charge-125x-to-cache) (30 Dec 2026)

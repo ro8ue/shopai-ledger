@@ -1156,6 +1156,15 @@
   ],
   "changelog": [
     {
+      "date": "2026-12-30",
+      "title": "New email and SMS category app: Emailwish",
+      "items": [
+        "Added Emailwish, an email automation app for Shopify with live chat, popups, reviews and wishlists. Shopify App Store plans: Free $0, Beginner $35 (10,000 emails, then $2 per 1,000 emails), Advanced $100 (50,000 emails, then $0.87 per 1,000) and Enterprise $1,000 (480,000 emails, then $0.85 per 1,000) a month.",
+        "Email-only estimates on the Shopify App Store email allowances: small store (25,000 emails) Beginner $65; medium store (150,000 emails) Advanced $187; large store (750,000 emails) Advanced $709. Listing requested by Emailwish's team. Sources: https://apps.shopify.com/emailmarketing_emailwish_abandonedcart_popup_chat_reviews and https://emailwish.com/pricing/, checked 30 Dec 2026.",
+        "The homepage now counts 31 apps we track."
+      ]
+    },
+    {
       "date": "2026-12-29",
       "title": "New support app: Dori",
       "items": [

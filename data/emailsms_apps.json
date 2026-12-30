@@ -170,5 +170,42 @@
   "carrier_sms": 0.00435,
   "ai_plan": 699,
   "short_code": 750
+ },
+ "emailwish": {
+  "checked": "2026-12-30",
+  "plans": [
+   {
+    "name": "Free",
+    "website_name": "Seed",
+    "monthly": 0,
+    "emails": 1000,
+    "overage_per_1000": null,
+    "website_contacts": 100
+   },
+   {
+    "name": "Beginner",
+    "website_name": "Launch",
+    "monthly": 35,
+    "emails": 10000,
+    "overage_per_1000": 2,
+    "website_contacts": 5000
+   },
+   {
+    "name": "Advanced",
+    "website_name": "Growth",
+    "monthly": 100,
+    "emails": 50000,
+    "overage_per_1000": 0.87,
+    "website_contacts": 50000
+   },
+   {
+    "name": "Enterprise",
+    "website_name": "Enterprise",
+    "monthly": 1000,
+    "emails": 480000,
+    "overage_per_1000": 0.85,
+    "website_contacts": 480000
+   }
+  ]
  }
 }

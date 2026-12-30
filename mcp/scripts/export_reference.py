@@ -29,7 +29,8 @@ head = src.split("def ap(v):")[0]
 ns = {"R": R, "hd": lambda x: x}
 exec(compile(head, "build_emailsms.py", "exec"), ns)
 out["email"] = {"klaviyo": ns["KL"], "omnisend": ns["OL"],
-                "postscript": [{k: v for k, v in x.items()} for x in ns["PL"]]}
+                "postscript": [{k: v for k, v in x.items()} for x in ns["PL"]],
+                "emailwish": [slim(x) for x in ns["EWL"]]}
 
 # MOVES list from build.py (parsed with ast, build.py itself is never executed)
 tree = ast.parse((R / "build.py").read_text())

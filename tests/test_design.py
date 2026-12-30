@@ -604,7 +604,7 @@ class DesignTests(unittest.TestCase):
             self.assertIn('Stillprice', svg)
 
         app_pages = [p for p in sorted((ROOT / 'site').glob('*-pricing.html')) if '-vs-' not in p.name]
-        self.assertEqual(len(app_pages), 30)
+        self.assertEqual(len(app_pages), 31)
         for p in app_pages:
             slug = p.name[:-len('-pricing.html')]
             text = p.read_text()
@@ -699,8 +699,8 @@ class DesignTests(unittest.TestCase):
         app_pages = [p for p in htmls if p.name.endswith('-pricing.html') and '-vs-' not in p.name]
         vs_pages = [p for p in htmls if '-vs-' in p.name and p.name.endswith('-pricing.html')]
         alt_pages = [p for p in htmls if p.name.endswith('-alternatives.html')]
-        self.assertEqual(len(app_pages), 30)
-        self.assertEqual(len(vs_pages), 42)
+        self.assertEqual(len(app_pages), 31)
+        self.assertEqual(len(vs_pages), 43)
         self.assertEqual(len(alt_pages), 13)
 
         for p in app_pages + vs_pages + alt_pages:
@@ -796,11 +796,11 @@ class DesignTests(unittest.TestCase):
         text = self.read('price-index.html')
         # Quick Answer is plain HTML and carries the key December 2026 findings
         qa = re.search(r"<div class='box quick-answer'.*?</div>", text, re.S).group(0)
-        for needle in ('28.7x', '25.4x', '$0.20 to $2.00', '7 of the 30', '$19.99 to $79', '$149.99 to $299', '$525 to $899',
+        for needle in ('28.7x', '25.4x', '$0.20 to $2.00', '7 of the 31', '$19.99 to $79', '$149.99 to $299', '$525 to $899',
                        'Gorgias<sup>**</sup>', 'Merrows, Aide and Dori are listed at their founders'):
             self.assertIn(needle, qa)
         # three category tables: 15 support, 3 email and SMS, 11 search and recommendations
-        for tid, rows in (('support-table', 16), ('email-sms-table', 3), ('search-table', 11)):
+        for tid, rows in (('support-table', 16), ('email-sms-table', 4), ('search-table', 11)):
             body = re.search(r"<table class='cmp pi-table' id='%s'>.*?</table>" % tid, text, re.S).group(0)
             self.assertEqual(len(re.findall(r'<tr><td data-sort=', body)), rows, tid)
             self.assertGreaterEqual(len(re.findall(r"href='/[a-z0-9-]+-pricing'", body)), rows, tid)
@@ -861,7 +861,7 @@ class DesignTests(unittest.TestCase):
         # verified numbers, computed from the MCP server itself
         self.assertIn('$195 / $1,015 / $3,635', text); self.assertIn('$80 / $300 / $960', text)
         self.assertIn('$1,015/mo on the Pro plan', text); self.assertIn('$319 to $289', text)
-        self.assertIn('30 apps (16 AI support, 11 search &amp; recommendations, 3 email &amp; SMS)', text)
+        self.assertIn('31 apps (16 AI support, 11 search &amp; recommendations, 4 email &amp; SMS)', text)
         self.assertIn('<b>16</b><span>Dated price moves', text)
         # trust links
         for href in ('/methodology', '/price-index', '/price-moves', '/free-calculator'):
@@ -945,7 +945,7 @@ class VerifiedBadgePageTests(unittest.TestCase):
         for phrase in ('official public pricing page', 'weekly', 'same sample-store method', 'Free for any listed app', 'No pay-for-placement'):
             self.assertIn(phrase, vb)
         self.assertIn("<select id=vb-app", vb)
-        self.assertEqual(vb.count('<option value='), 30)
+        self.assertEqual(vb.count('<option value='), 31)
         self.assertIn('data-url="https://stillprice.com/zipchat-pricing"', vb)
         self.assertIn("<code class='badge-code'>", vb)
         self.assertIn('https://stillprice.com/zipchat-pricing', vb)
@@ -986,3 +986,54 @@ class VerifiedBadgePageTests(unittest.TestCase):
         self.assertIn('mailto:ali@stillprice.com?subject=Stillprice%20Founding%20Verified%20Sponsor%20(%24199%2Fmo)', adv)
         self.assertNotRegex(adv, r'\d[\d,.]*\s*(monthly visitors|visitors|subscribers|pageviews)')
         self.assertIn('Any sponsor will be named on this page', self.read('disclosure.html'))
+
+
+class EmailwishTests(unittest.TestCase):
+    def read(self, name):
+        return html.unescape((ROOT / 'site' / name).read_text())
+
+    def test_emailwish_listing_comparison_and_disclosures(self):
+        data = json.loads((ROOT / 'data/emailsms_apps.json').read_text())['emailwish']
+        self.assertEqual([(p['name'], p['monthly'], p['emails'], p['overage_per_1000']) for p in data['plans']],
+                         [('Free', 0, 1000, None), ('Beginner', 35, 10000, 2), ('Advanced', 100, 50000, 0.87), ('Enterprise', 1000, 480000, 0.85)])
+        page = self.read('emailwish-pricing.html')
+        for text in ('$35', '$100', '$1,000', '$65', '$187', '$709', '$1,229.50', '$0.87 per 1,000 emails', '$0.85 per 1,000 emails'):
+            self.assertIn(text, page)
+        self.assertIn("<details class='badge-embed' data-badge-app='emailwish'>", page)
+        self.assertIn('https://stillprice.com/emailwish-pricing', page)
+        for name in ('emailwish-pricing.html', 'klaviyo-vs-emailwish-pricing.html', 'shopify-ai-email-sms-apps.html',
+                     'klaviyo-alternatives.html', 'omnisend-alternatives.html', 'price-index.html', 'llms.txt'):
+            text = self.read(name)
+            self.assertNotRegex(text.lower(), r'ankit')
+            self.assertIn("Emailwish's team", text, name)
+        for name in ('shopify-ai-email-sms-apps.html', 'price-index.html', 'klaviyo-pricing.html'):
+            self.assertRegex(self.read(name), r'emailwish-pricing')
+        for name in ('sitemap.xml', 'sitemap.txt', 'llms.txt'):
+            text = self.read(name)
+            self.assertIn('https://stillprice.com/emailwish-pricing', text)
+            self.assertIn('https://stillprice.com/klaviyo-vs-emailwish-pricing', text)
+
+    def test_emailwish_browser_calculator(self):
+        script = r'''
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const h=fs.readFileSync('site/klaviyo-cost-calculator.html','utf8');
+const m=h.match(/window\.SP_EMAILSMS=(.*?);<\/script>/s);
+const D=JSON.parse(m[1]);
+const els={};
+const doc={addEventListener(){},getElementById(id){return els[id]||(els[id]={value:'',innerHTML:'',addEventListener(){}});}};
+doc.getElementById('kc-plan').value='email';doc.getElementById('kc-sender').value='tollfree';doc.getElementById('kc-sms').value='3000';
+const window={SP_EMAILSMS:D};
+let init;doc.addEventListener=(ev,fn)=>{init=fn;};
+vm.runInNewContext(fs.readFileSync('assets/klaviyo-calc.js','utf8'),{window,document:doc});
+doc.getElementById('kc-profiles').value='2500';
+doc.getElementById('kc-profiles').value='2500';
+init();
+for(const [p,want] of [[2500,'$65'],[15000,'$187'],[75000,'$709']]){
+ doc.getElementById('kc-profiles').value=String(p);init();
+ const row=els['kc-rows'].innerHTML.split('<details').find(x=>x.includes('Emailwish (email only)'));
+ assert.ok(row);assert.ok(row.includes('<b class=ct>'+want+'</b>'),row);
+ assert.ok(row.includes("Listing requested by Emailwish's team"));
+}
+'''
+        res = subprocess.run(['node', '-e', script], cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(res.returncode, 0, res.stderr or res.stdout)

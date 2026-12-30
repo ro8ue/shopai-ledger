@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.stillprice/shopify-app-pricing",
   "title": "Stillprice: Shopify app pricing",
-  "description": "Verified real monthly costs of 30 Shopify apps, with every dated price change.",
+  "description": "Verified real monthly costs of 31 Shopify apps, with every dated price change.",
   "version": "1.0.1",
   "websiteUrl": "https://stillprice.com/methodology",
   "icons": [

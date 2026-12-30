@@ -51,6 +51,36 @@ PL = [{n: p_plan(n, s["sms"]) for n in PS["plans"]} for s in ES_]
 assert [x["Starter"]["total"] for x in PL] == [49, 240.3, 1201.5] and [x["Growth"]["total"] for x in PL] == [137.05, 322.3, 1211.5]
 PBEST = [min(x.values(), key=lambda o: o["total"]) for x in PL]
 
+# ---- Emailwish (email only; modelled on the Shopify App Store email allowances)
+EW = ED["emailwish"]
+EW_SHOPIFY = "https://apps.shopify.com/emailmarketing_emailwish_abandonedcart_popup_chat_reviews"
+EW_WEB = "https://emailwish.com/pricing/"
+def ew_options(contacts, emails, contact_limits=False):
+    opts = []
+    for q in EW["plans"]:
+        extra = max(0, emails - q["emails"])
+        if extra and q["overage_per_1000"] is None: continue
+        if (contact_limits or q["monthly"] == 0) and contacts > q["website_contacts"]: continue
+        rate = q["overage_per_1000"] or 0
+        ec = round(extra * rate / 1000, 2)
+        total = round(q["monthly"] + ec, 2)
+        label = q["name"] if q["name"] == q["website_name"] else f"{q['name']} ({q['website_name']})"
+        if extra:
+            math = [f"{label}: {em(q['monthly'])}/mo includes {q['emails']:,} emails",
+                    f"{emails:,} emails - {q['emails']:,} included = {extra:,} extra emails × $" + f"{rate:g} per 1,000 = {em(ec)}",
+                    f"Total: {em(q['monthly'])} + {em(ec)} = {em(total)}/mo (email only)"]
+        else:
+            math = [f"{emails:,} emails fits {label} ({q['emails']:,} emails/mo included): {em(total)}/mo (email only)"]
+        opts.append(dict(name=q["name"], plan=f"Emailwish {label} (email only)", total=total, base=q["monthly"], extra=extra, extra_cost=ec, math=math))
+    return opts
+def ew_bill(contacts, emails, contact_limits=False):
+    opts = ew_options(contacts, emails, contact_limits)
+    return min(opts, key=lambda o: o["total"]) if opts else None
+EWL = [ew_bill(s["contacts"], s["emails"]) for s in ES_]
+EWC = [ew_bill(s["contacts"], s["emails"], True) for s in ES_]
+assert [x["total"] for x in EWL] == [65, 187, 709], EWL
+assert [x["total"] for x in EWC] == [65, 187, 1229.5], EWC
+
 def ap(v): return ("about " + em(v)) if abs(v - round(v)) > 1e-9 else em(v)
 def esizes():
     return '<div class="sizes">' + "".join(f"<span><b>{s['label']} store</b>: {s['contacts']:,} contacts, {s['emails']:,} emails/mo, {s['sms_subs']:,} SMS subscribers, {s['sms']:,} US texts/mo</span>" for s in ES_) + "</div>"
@@ -58,8 +88,8 @@ ESZ = esizes()
 ASSUME = ("<p class=muted>Our assumptions, not vendor figures: about 10 emails per contact a month, SMS subscribers are 20% of the list, 6 single-segment US texts per subscriber a month, toll-free sending, no MMS. "
           f"Monthly list prices in USD, no tax, no promos, no optional AI add-ons. Official prices checked {ECK}. <a href='methodology.html#emailsms'>How we calculate</a>.</p>")
 HUBLINK = f"<a href='{ELAND}'>All email and SMS apps by real cost</a>"
-ECOMPS = [("klaviyo", "omnisend"), ("klaviyo", "postscript"), ("omnisend", "postscript")]
-ENAME = {"klaviyo": "Klaviyo", "omnisend": "Omnisend", "postscript": "Postscript"}
+ECOMPS = [("klaviyo", "omnisend"), ("klaviyo", "postscript"), ("omnisend", "postscript"), ("klaviyo", "emailwish")]
+ENAME = {"klaviyo": "Klaviyo", "omnisend": "Omnisend", "postscript": "Postscript", "emailwish": "Emailwish"}
 def ecs(x, y): return f"{x}-vs-{y}-pricing.html"
 def compare_links(slug=None):
     bits = [f"<a href='{ecs(x, y)}'>{ENAME[x]} vs {ENAME[y]} pricing</a>" for x, y in ECOMPS if slug is None or slug in (x, y)]
@@ -122,7 +152,7 @@ page("klaviyo-pricing.html", "Klaviyo Pricing 2026: Real Monthly Cost, Plans & I
  + faqh(kfaq)
  + srcs([("Klaviyo pricing page and calculator", "https://www.klaviyo.com/pricing", ECK), ("How Klaviyo pricing works", "https://www.klaviyo.com/platform/how-klaviyo-pricing-works", ECK), ("Klaviyo billing help", "https://help.klaviyo.com/hc/en-us/articles/115000976672", ECK), ("Klaviyo mobile messaging FAQ", "https://help.klaviyo.com/hc/en-us/articles/52952739755931", ECK), ("Shopify App Store listing", "https://apps.shopify.com/klaviyo-email-marketing", ECK)])
  + vendor_badge_box("klaviyo", "Klaviyo", "klaviyo-pricing.html")
- + f"<p>Compare: {compare_links('klaviyo')} · <a href='klaviyo-alternatives.html'>Klaviyo alternatives</a> · <a href='klaviyo-cost-calculator.html'>Klaviyo cost calculator</a></p><p class=muted>Other email and SMS apps: <a href='omnisend-pricing.html'>Omnisend</a> · <a href='postscript-pricing.html'>Postscript SMS</a> · {HUBLINK}. Klaviyo also sells Customer Agent and a helpdesk. For AI support apps, see <a href='{SUPPORT}'>support apps</a>.</p>{NEWS}",
+ + f"<p>Compare: {compare_links('klaviyo')} · <a href='klaviyo-alternatives.html'>Klaviyo alternatives</a> · <a href='klaviyo-cost-calculator.html'>Klaviyo cost calculator</a></p><p class=muted>Other email and SMS apps: <a href='omnisend-pricing.html'>Omnisend</a> · <a href='postscript-pricing.html'>Postscript SMS</a> · <a href='emailwish-pricing.html'>Emailwish</a> · {HUBLINK}. Klaviyo also sells Customer Agent and a helpdesk. For AI support apps, see <a href='{SUPPORT}'>support apps</a>.</p>{NEWS}",
  head=faqp(kfaq) + ld(crumbsld("klaviyo-pricing.html", "Klaviyo pricing")), footer_checked=EC["checked"])
 
 # =================== Omnisend pricing
@@ -165,7 +195,7 @@ page("omnisend-pricing.html", "Omnisend Pricing 2026: Real Monthly Cost, Plans &
  + faqh(ofaq)
  + srcs([("Omnisend pricing page", "https://www.omnisend.com/pricing/", ECK), ("Omnisend pricing plans 2026 (help center)", "https://support.omnisend.com/en/articles/3533018-omnisend-pricing-plans-2026", ECK), ("Manage your Omnisend SMS credits (help center)", "https://support.omnisend.com/en/articles/1832295-manage-your-omnisend-sms-credits-subscription", ECK), ("Shopify App Store listing", "https://apps.shopify.com/omnisend", ECK)])
  + vendor_badge_box("omnisend", "Omnisend", "omnisend-pricing.html")
- + f"<p>Compare: {compare_links('omnisend')} · <a href='omnisend-alternatives.html'>Omnisend alternatives</a> · <a href='klaviyo-cost-calculator.html'>Email &amp; SMS cost calculator</a></p><p class=muted>Other email and SMS apps: <a href='klaviyo-pricing.html'>Klaviyo</a> · <a href='postscript-pricing.html'>Postscript SMS</a> · {HUBLINK}</p>{NEWS}",
+ + f"<p>Compare: {compare_links('omnisend')} · <a href='omnisend-alternatives.html'>Omnisend alternatives</a> · <a href='klaviyo-cost-calculator.html'>Email &amp; SMS cost calculator</a></p><p class=muted>Other email and SMS apps: <a href='klaviyo-pricing.html'>Klaviyo</a> · <a href='postscript-pricing.html'>Postscript SMS</a> · <a href='emailwish-pricing.html'>Emailwish</a> · {HUBLINK}</p>{NEWS}",
  head=faqp(ofaq) + ld(crumbsld("omnisend-pricing.html", "Omnisend pricing")), footer_checked=EC["checked"])
 
 # =================== Postscript pricing (SMS only)
@@ -209,8 +239,24 @@ page("postscript-pricing.html", "Postscript SMS Pricing 2026: Real Monthly Cost,
  + faqh(pfaq)
  + srcs([("Postscript pricing page", "https://postscript.io/pricing", ECK), ("Postscript plans overview (help center)", "https://help.postscript.io/en/articles/13563897-postscript-plans-overview", ECK), ("Understanding carrier fees (help center)", "https://help.postscript.io/en/articles/13563901-understanding-carrier-fees", ECK), ("Shopify App Store listing", "https://apps.shopify.com/postscript-sms-marketing", ECK)])
  + vendor_badge_box("postscript", "Postscript", "postscript-pricing.html")
- + f"<p>Compare: {compare_links('postscript')} · <a href='postscript-alternatives.html'>Postscript alternatives</a> · <a href='klaviyo-cost-calculator.html'>Email &amp; SMS cost calculator</a></p><p class=muted>Other email and SMS apps: <a href='klaviyo-pricing.html'>Klaviyo</a> · <a href='omnisend-pricing.html'>Omnisend</a> · {HUBLINK}</p>{NEWS}",
+ + f"<p>Compare: {compare_links('postscript')} · <a href='postscript-alternatives.html'>Postscript alternatives</a> · <a href='klaviyo-cost-calculator.html'>Email &amp; SMS cost calculator</a></p><p class=muted>Other email and SMS apps: <a href='klaviyo-pricing.html'>Klaviyo</a> · <a href='omnisend-pricing.html'>Omnisend</a> · <a href='emailwish-pricing.html'>Emailwish</a> · {HUBLINK}</p>{NEWS}",
  head=faqp(pfaq) + ld(crumbsld("postscript-pricing.html", "Postscript SMS pricing")), footer_checked=EC["checked"])
+
+# =================== Emailwish
+EWCK = hd(EW["checked"])
+EW_DISC = "<p class=muted><b>Disclosure:</b> Listing requested by Emailwish's team. Emailwish is not an affiliate.</p>"
+EW_NOTE = ("Listing requested by Emailwish's team. We read every price on Emailwish's Shopify App Store listing ourselves and cross-checked emailwish.com/pricing. "
+           "Both list the same monthly prices, paid-plan email allowances and rates for extra emails. Emailwish is not an affiliate app for us.")
+EW_CONTACTS = (f"The Shopify App Store listing gives email allowances only. Emailwish's own pricing page also lists contact limits: 100 on Seed (Free), 5,000 on Launch (Beginner), 50,000 on Growth (Advanced) and 480,000 on Enterprise. "
+               f"Neither page explains what happens above a contact limit, and Emailwish's {ext('https://emailwish.com/klaviyo-vs-emailwish/', 'own comparison with Klaviyo')} says it bills by the emails you send. "
+               f"Our estimates use the Shopify App Store email allowances. Our small and medium stores fit within the website's contact limits too. "
+               f"Our large store has {ES_[2]['contacts']:,} contacts, more than the 50,000 listed for Growth (Advanced). If that contact limit applies, the cheapest plan within the website's limits is Enterprise at {em(EWC[2]['total'])}/mo instead of {em(EWL[2]['total'])}/mo. "
+               f"That point is unconfirmed: check with Emailwish before you rely on the large-store figure.")
+EW_ASSUME = (f"<p class=muted>Our assumptions, not vendor figures: 10 emails per contact a month, the same as for Klaviyo, Omnisend and Postscript: small store {ES_[0]['contacts']:,} contacts and {ES_[0]['emails']:,} emails/mo, "
+             f"medium store {ES_[1]['contacts']:,} contacts and {ES_[1]['emails']:,} emails/mo, large store {ES_[2]['contacts']:,} contacts and {ES_[2]['emails']:,} emails/mo. "
+             f"We pick the cheapest plan for each email volume, including charges for extra emails, and calculate extra emails at the published rate per 1,000. Monthly list prices in USD, no tax, no promos, email only. "
+             f"Emailwish prices checked {EWCK}. <a href='methodology.html#emailsms'>How we calculate</a>.</p>")
+EW_LARGE = f"<p class=muted>Large-store note: if the 50,000-contact limit on Emailwish's own pricing page applies to Growth (Advanced), Emailwish for a large store is {em(EWC[2]['total'])}/mo on Enterprise, not {em(EWL[2]['total'])}/mo. Unconfirmed. <a href='emailwish-pricing.html#contact-limits'>Details</a>.</p>"
 
 # =================== vs pages
 def lower_line(lab, na, va, nb, vb, note=""):
@@ -275,12 +321,26 @@ VS[("omnisend", "postscript")] = dict(
  extra=f"<p>The SMS line is not the whole bill. To send SMS on Omnisend as a new paid subscriber, you need Pro, which is {em(OL[0]['pro'])}, {em(OL[1]['pro'])} and {em(OL[2]['pro'])} a month at our sizes and also covers your email. Postscript Starter has no platform fee. If you only want SMS and keep email elsewhere, add your current email bill to the Omnisend side before you compare. The Omnisend pages we checked do not say whether US carrier fees are included.</p>",
  faq=[("Postscript vs Omnisend: which costs less for SMS?", f"On the SMS line alone, Omnisend's credits cost {em(OL[0]['sms'])}, {em(OL[1]['sms'])} and {em(OL[2]['sms'])} a month on our sample stores, and Postscript Starter costs $49, {ap(PL[1]['Starter']['total'])} and {ap(PL[2]['Starter']['total'])} with average carrier fees. Omnisend also needs its Pro plan for SMS. Prices checked {ECK}.")],
  off=OFF(OU, PU))
+# Klaviyo vs Emailwish
+VS[("klaviyo", "emailwish")] = dict(
+ lead=f"Klaviyo bills email by active profiles. Emailwish plans include a monthly number of emails and charge for extra emails. Here is the email-only cost for the same Shopify store. Klaviyo prices checked {ECK}; Emailwish prices checked {EWCK}.",
+ desc=f"Klaviyo vs Emailwish: how each bills email, and the estimated email-only monthly cost for small, medium and large Shopify stores side by side. Emailwish checked {EWCK}; Klaviyo checked {ECK}.",
+ table=vs_tbl("Klaviyo", "Emailwish", [
+  ("Priced here as", "Email plan", "Email only, based on the Shopify App Store plans"),
+  ("Email billed on", "Active profiles (anyone emailable), with 10 email sends per profile", "Monthly emails included, plus a charge per 1,000 extra emails"),
+  *[(f"{s['label']}: email only", "<b>" + em(k["email"]) + "</b> <span class=muted>(Email plan)</span>",
+     "<b>" + em(x["total"]) + f"</b><br><span class=muted>{e(x['plan'])}</span>") for s, k, x in zip(ES_, KL, EWL)],
+  ("Checked", ECK, EWCK), ("Details", "<a href='klaviyo-pricing.html'>Klaviyo pricing & math</a>", "<a href='emailwish-pricing.html'>Emailwish pricing & math</a>")]),
+ bottom="".join(lower_line(s["label"] + " store, email only", "Emailwish", x["total"], "Klaviyo", k["email"]) for s, k, x in zip(ES_, KL, EWL)),
+ extra=f"<h2>Emailwish contact limits</h2><p>{EW_CONTACTS}</p><p>Need SMS as well? Klaviyo sells it as a separate monthly spend. The Emailwish pricing pages we checked do not list SMS pricing, so this comparison is email only.</p>",
+ faq=[("Klaviyo vs Emailwish: which costs less for email?", f"For email only on our assumptions, Emailwish is {em(EWL[0]['total'])}, {em(EWL[1]['total'])} and {em(EWL[2]['total'])} a month and Klaviyo's Email plan is {em(KL[0]['email'])}, {em(KL[1]['email'])} and {em(KL[2]['email'])}, for small, medium and large stores. If Emailwish's website contact limits apply, the large-store Emailwish bill is {em(EWC[2]['total'])}.")],
+ assume=ASSUME.replace(f"Official prices checked {ECK}.", f"Klaviyo prices checked {ECK}; Emailwish prices checked {EWCK}."), off=EW_DISC + OFF(KU, ("Emailwish", EW_SHOPIFY)))
 for (x, y), v in VS.items():
     na, nb = ENAME[x], ENAME[y]
     _t = f"{na} vs {nb} Pricing 2026: Which Costs Less for a Shopify Store? | Stillprice"
-    _d = f"{na} vs {nb}: how each bills email and SMS, and the estimated monthly cost for small, medium and large Shopify stores side by side. Prices checked {ECK}."
+    _d = v.get("desc") or f"{na} vs {nb}: how each bills email and SMS, and the estimated monthly cost for small, medium and large Shopify stores side by side. Prices checked {ECK}."
     page(ecs(x, y), _t, _d,
-     f"{CRUMB}Comparison</p><h1>{na} vs {nb} pricing</h1><p class=lead>{v['lead']}</p>{HERO_END}<div class='box quick-answer' role='region' aria-label='Quick answer'><b>Quick answer:</b><ul>{v['bottom']}</ul></div>{ESZ}{v['table']}<h2>Bottom line on cost</h2><ul>{v['bottom']}</ul>{v['extra']}{v['off']}{ASSUME}{faqh(v['faq'])}"
+     f"{CRUMB}Comparison</p><h1>{na} vs {nb} pricing</h1><p class=lead>{v['lead']}</p>{HERO_END}<div class='box quick-answer' role='region' aria-label='Quick answer'><b>Quick answer:</b><ul>{v['bottom']}</ul></div>{ESZ}{v['table']}<h2>Bottom line on cost</h2><ul>{v['bottom']}</ul>{v['extra']}{v['off']}{v.get('assume', ASSUME)}{faqh(v['faq'])}"
      f"<p class=muted>More: {compare_links()} · {HUBLINK}</p>{NEWS}",
      head=ld(webpage(ecs(x, y), _t, _d, EC["checked"]), crumbsld(ecs(x, y), f"{na} vs {nb} pricing")) + faqp(v["faq"]), footer_checked=EC["checked"])
 
@@ -359,12 +419,58 @@ _em_scale = (
     "</tbody></table></div>"
 )
 
+# =================== Emailwish pricing
+EW_EMAIL_ONLY = ("<div class=tw><table class=cmp>" + hub_head("How it bills") + "<tbody>"
+ + hub_row("Emailwish", "emailwish-pricing.html", "Email only. Listing requested by Emailwish's team", "Monthly plan + extra emails", [f"<b>{em(x['total'])}</b><br><span class=muted>{e(x['name'])}</span>" for x in EWL], EWCK)
+ + hub_row("Omnisend", "omnisend-pricing.html", "Standard, email only", "Billable contacts", [em(o["standard"]) for o in OL], ECK)
+ + hub_row("Klaviyo", "klaviyo-pricing.html", "Email plan, email only", "Active profiles", [em(k["email"]) for k in KL], ECK)
+ + "</tbody></table></div>")
+ewc = "".join(
+ f"<div class=card><b>{s['label']} store</b> <span class=muted>({s['contacts']:,} contacts, {s['emails']:,} emails a month)</span>"
+ f"<div class=num>{em(x['total'])}<span class=muted>/mo</span></div><span class=plan>{e(x['plan'])}</span><ul class=math>"
+ + "".join(f"<li>{e(line)}</li>" for line in x["math"]) + "</ul></div>"
+ for s, x in zip(ES_, EWL))
+ewfaq = [
+ ("How much does Emailwish cost per month for a Shopify store?", f"Emailwish's Shopify App Store listing shows Free at $0, Beginner at $35, Advanced at $100 and Enterprise at $1,000 a month, plus charges for extra emails on paid plans. On our assumptions, email only, that is {em(EWL[0]['total'])}, {em(EWL[1]['total'])} and {em(EWL[2]['total'])} a month for small, medium and large stores. If the contact limits on Emailwish's own pricing page apply, the large store is {em(EWC[2]['total'])} a month. Prices checked {EWCK}."),
+ ("Does Emailwish have a free plan?", "Yes. Emailwish's own pricing page lists Seed (Free) with 1,000 email credits a month and 100 contacts. The Shopify App Store listing shows a Free plan but does not state its limits."),
+ ("Does Emailwish pricing include SMS?", "Neither the Shopify App Store pricing section nor Emailwish's pricing page lists SMS pricing, so our estimates are for email only.")]
+page("emailwish-pricing.html", "Emailwish Pricing 2026: Plans, Email Limits & Real Monthly Cost | Stillprice",
+ f"Emailwish pricing explained: Shopify App Store plans, charges for extra emails, and the estimated monthly cost for small, medium and large Shopify stores, with the math. Checked {EWCK}.",
+ f"{CRUMB}Emailwish</p><h1>Emailwish pricing: what it really costs a Shopify store</h1><p class=lead>Emailwish combines email automations, live chat, popups, reviews and wishlists. Its paid plans include a monthly number of emails and charge for extra emails.</p><p class=metaline><span class=tag>Prices confirmed</span><span class=muted>Price checked {EWCK} from the official source.</span></p>{HERO_END}"
+ + f"<div class='box quick-answer' role='region' aria-label='Quick answer'><b>Short answer:</b> on our assumptions, Emailwish for email only costs {em(EWL[0]['total'])} a month for a small store, {em(EWL[1]['total'])} for a medium store and {em(EWL[2]['total'])} for a large store. The large-store figure depends on whether Emailwish's <a href='#contact-limits'>contact limits</a> apply. {HUBLINK}.</div>"
+ + f"<p class=muted>Note: {e(EW_NOTE)}</p>"
+ + vbox("Emailwish",
+   "Stores that want email automations, popups, reviews and live chat in one app. Every paid plan on the Shopify App Store listing includes automations and segments, campaigns and prebuilt email series.",
+   f"Stores that send far more emails than their plan includes. Our small store sends {ES_[0]['emails']:,} emails, so Beginner is {em(EWL[0]['base'])} plus {em(EWL[0]['extra_cost'])} for extra emails. Count campaigns and automations together.",
+   ["Contact limits appear only on Emailwish's own pricing page. What happens above them is unconfirmed.",
+    "The Free plan's limits are published only on Emailwish's own pricing page.",
+    "The Shopify App Store listing bills recurring and usage-based charges in USD every 30 days.",
+    "On Emailwish's own pricing page, A/B testing is marked coming soon."],
+   f"For email only, compare Emailwish with Klaviyo's Email plan: {em(EWL[1]['total'])} against {em(KL[1]['email'])} a month for our medium store. If you also send SMS, add the cost of an SMS tool.")
+ + "<h2>Plans</h2>" + plans_tbl(["Shopify App Store plan", "Name on emailwish.com", "Monthly price", "Emails included", "Extra emails", "Contact limit (emailwish.com only)"], [
+   [f"<b>{q['name']}</b>", q["website_name"], em(q["monthly"]),
+    f"{q['emails']:,}/mo" + (" (emailwish.com only)" if q["monthly"] == 0 else ""),
+    "Not published" if q["overage_per_1000"] is None else "$" + f"{q['overage_per_1000']:g} per 1,000 emails",
+    f"{q['website_contacts']:,}"] for q in EW["plans"]])
+ + f"<h2 id='contact-limits'>Where the Shopify App Store and Emailwish's website differ</h2><p>The monthly prices, paid-plan email allowances and extra-email rates match. The Shopify App Store calls the first three plans Free, Beginner and Advanced; Emailwish's website calls them Seed (Free), Launch and Growth. Enterprise has the same name in both.</p><p>{EW_CONTACTS}</p>"
+ + "<p>Under the contact limits for Growth and Enterprise, Emailwish's website repeats the extra-email rates. It does not publish a separate price for extra contacts, so we do not estimate one.</p>"
+ + "<h2>How email is billed</h2><p>Each paid plan includes a number of emails. After that, Emailwish publishes a rate per 1,000 emails. Neither pricing page says how a partial 1,000 emails is billed; our three sample stores go over by whole thousands.</p>"
+ + "<h2>SMS, annual pricing and promotions</h2><p>Neither pricing page lists SMS pricing. Neither shows an annual price or a promotional discount for Emailwish (checked " + EWCK + "). Emailwish's terms mention monthly or annual billing depending on the plan, but do not give prices.</p>"
+ + f"<h2>Estimated monthly cost by store size</h2><div class='grid est'>{ewc}</div>{EW_ASSUME}"
+ + f"<p><a class=btn href='{EW_SHOPIFY}' rel='nofollow noopener' target='_blank'>Emailwish on the Shopify App Store</a><a class='btn alt' href='{EW_WEB}' rel='nofollow noopener' target='_blank'>Emailwish pricing page</a></p>"
+ + faqh(ewfaq)
+ + srcs([("Emailwish on the Shopify App Store", EW_SHOPIFY, EWCK), ("Emailwish pricing page", EW_WEB, EWCK), ("Emailwish comparison with Klaviyo", "https://emailwish.com/klaviyo-vs-emailwish/", EWCK), ("Emailwish terms", "https://emailwish.com/toc/", EWCK)])
+ + vendor_badge_box("emailwish", "Emailwish", "emailwish-pricing.html")
+ + f"<p>Compare: {compare_links('emailwish')} · <a href='klaviyo-cost-calculator.html'>Email &amp; SMS cost calculator</a></p><p class=muted>Other email and SMS apps: <a href='klaviyo-pricing.html'>Klaviyo</a> · <a href='omnisend-pricing.html'>Omnisend</a> · <a href='postscript-pricing.html'>Postscript SMS</a> · <a href='emailwish-pricing.html'>Emailwish</a> · {HUBLINK}</p>{NEWS}",
+ head=faqp(ewfaq) + ld(crumbsld("emailwish-pricing.html", "Emailwish pricing")), footer_checked=EW["checked"])
+
 page(ELAND, "What Shopify AI Email and SMS Apps Really Cost | Stillprice",
- f"Compare Klaviyo, Omnisend and Postscript at three Shopify store sizes, with estimated monthly email and SMS costs, dated sources and the math. Checked {ECK}.",
+ f"Compare Klaviyo, Omnisend, Postscript and Emailwish at three Shopify store sizes, with estimated monthly email and SMS costs, dated sources and the math. Checked {ECK}.",
  f"<p class=eyebrow>( Email & SMS apps · checked {ECK} )</p><h1>What Shopify AI email and SMS apps really cost</h1><p class=lead>The AI is the headline. Two quieter things drive the bill: who counts as a billable contact, and how many texts you send. We read every official pricing page by hand and show the monthly bill at three store sizes, with the math.</p>{HERO_END}"
  + f"<p>Prices checked {ECK}. Monthly billing, list prices in USD.</p>{ESZ}"
  + "<h2>Email and SMS together</h2><p>Sorted by the medium store. Postscript is not in this table, because it does not publish email prices.</p>" + t1
  + "<h2>The SMS line, like for like</h2><p>The texting part of the bill only. This is the only place Postscript can be compared fairly.</p>" + t2 + ASSUME
+ + "<h2 id='email-only'>Email only</h2><p>Email only, with no SMS, at the same store sizes above. Emailwish is priced on its Shopify App Store email allowances.</p>" + EW_EMAIL_ONLY + EW_LARGE + EW_DISC
  + "<div class=box><b>The free option first.</b> Klaviyo's free plan covers up to 250 active profiles and 500 emails a month. Omnisend's covers 250 contacts and 500 emails. Both are well below our small store. <a href='klaviyo-pricing.html'>Klaviyo pricing</a> · <a href='omnisend-pricing.html'>Omnisend pricing</a></div>"
  + _em_scale
  + f"<h2>Email and SMS pricing comparisons</h2><ul>" + "".join(f"<li><a href='{ecs(x, y)}'>{ENAME[x]} vs {ENAME[y]} pricing</a></li>" for x, y in ECOMPS) + "<li><a href='shopify-sms-marketing-cost-per-text.html'>Shopify SMS marketing cost per text: Klaviyo vs Omnisend vs Postscript</a></li><li><a href='klaviyo-alternatives.html'>Klaviyo alternatives by real cost</a></li><li><a href='omnisend-alternatives.html'>Omnisend alternatives by real cost</a></li><li><a href='postscript-alternatives.html'>Postscript alternatives by real cost</a></li><li><a href='klaviyo-cost-calculator.html'>Interactive Klaviyo vs Omnisend vs Postscript cost calculator</a></li></ul>"
@@ -376,7 +482,7 @@ page(ELAND, "What Shopify AI Email and SMS Apps Really Cost | Stillprice",
  + "<h3>The AI is mostly extra</h3><p>Postscript's AI Plan is $699 a month on top. Klaviyo's Composer and Customer Agent come with small allowances ($10 of Composer usage a month, up from $5 in early November), then cost more. Omnisend's fuller Agent set needs Pro. None of the totals above include AI add-ons.</p>"
  + "<h2>What about Attentive?</h2><p>Attentive does not publish prices. Its " + ext("https://www.attentive.com/pricing", "pricing page") + " says pricing depends on message volume, list size, channels and AI products. It points to a demo. We track it as not public and do not guess.</p>"
  + faqh(hfaq) + NEWS,
- head=faqp(hfaq) + ld(itemlist("Shopify AI email and SMS apps", [{"name": "Klaviyo", "slug": "klaviyo"}, {"name": "Omnisend", "slug": "omnisend"}, {"name": "Postscript", "slug": "postscript"}], lambda a: f"{a['slug']}-pricing.html"), crumbs(("Stillprice", "index.html"), ("Email & SMS apps", ELAND))),
+ head=faqp(hfaq) + ld(itemlist("Shopify AI email and SMS apps", [{"name": "Klaviyo", "slug": "klaviyo"}, {"name": "Omnisend", "slug": "omnisend"}, {"name": "Postscript", "slug": "postscript"}, {"name": "Emailwish", "slug": "emailwish"}], lambda a: f"{a['slug']}-pricing.html"), crumbs(("Stillprice", "index.html"), ("Email & SMS apps", ELAND))),
  footer_checked=EC["checked"])
 
 
@@ -385,6 +491,7 @@ _kat = "Klaviyo Alternatives 2026: Real Monthly Cost for Shopify Stores | Stillp
 _kad = f"Klaviyo alternatives for Shopify compared on real monthly cost at three store sizes: Omnisend (email + US SMS), Postscript (SMS only), and Attentive (quote only). Checked {ECK}."
 _ka_rows = "".join([
     hub_row("Omnisend", "omnisend-pricing.html", "Email + SMS", "Contacts + SMS credits (Pro)", [em(o["total"]) for o in OL], "Email + US SMS"),
+    hub_row("Emailwish", "emailwish-pricing.html", "Email only", "Monthly plan + extra emails", [em(x["total"]) for x in EWL], "Email only"),
     hub_row("Postscript", "postscript-pricing.html", "SMS (email not public)", "Platform + per text + carrier", [ap(p["Starter"]["total"]) for p in PL], "SMS only"),
     hub_row("Attentive", "shopify-ai-email-sms-apps.html", "Email + SMS", "Quote only", ["Not public", "Not public", "Not public"], "No public prices"),
 ])
@@ -423,8 +530,8 @@ page("klaviyo-cost-calculator.html", _kct, _kcd,
 <h2>Side-by-side breakdown</h2><p class=muted>Tap any app to inspect the exact math. List prices checked by hand {ECK}. Profile tiers are locked to the three official sizes we check weekly because Stillprice never guesses unpublished intermediate tiers.</p>
 <div id=kc-rows class=crows></div>
 <p class=muted>Assumes 1-segment US SMS (under 160 characters, no emoji). Taxes, MMS, international SMS, and AI add-ons excluded. See <a href="klaviyo-pricing.html">Klaviyo pricing</a>, <a href="klaviyo-alternatives.html">Klaviyo alternatives</a>, and <a href="methodology.html#emailsms">how we calculate email &amp; SMS</a>.</p>
-""" + (("<p class=muted>Omnisend is an affiliate app for us: we may earn a commission if you sign up through a link labelled &quot;affiliate link&quot;, at no extra cost to you. Official pricing links go straight to the vendor, and affiliate status never changes a price, a verdict or a sort order. We have no affiliate deal with Klaviyo or Postscript. <a href='disclosure.html'>Affiliate disclosure</a>.</p>") if OM_AFF else "") + """
-<script>window.SP_EMAILSMS={json.dumps({"klaviyo": K, "omnisend": OM, "postscript": PS})};</script><script src="receipt.js" defer></script><script src="klaviyo-calc.js" defer></script>"""
+""" + (("<p class=muted>Omnisend is an affiliate app for us: we may earn a commission if you sign up through a link labelled &quot;affiliate link&quot;, at no extra cost to you. Official pricing links go straight to the vendor, and affiliate status never changes a price, a verdict or a sort order. We have no affiliate deal with Klaviyo or Postscript. <a href='disclosure.html'>Affiliate disclosure</a>.</p>") if OM_AFF else "") + f"""
+<script>window.SP_EMAILSMS={json.dumps({"klaviyo": K, "omnisend": OM, "postscript": PS, "emailwish": dict(EW, sizes={str(s["contacts"]): s for s in ES_})})};</script><script src="receipt.js" defer></script><script src="klaviyo-calc.js" defer></script>"""
  + NEWS,
  head=ld({"@context": "https://schema.org", "@type": "WebApplication", "name": "Stillprice Klaviyo Cost Calculator", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": curl("klaviyo-cost-calculator.html"), "description": _kcd, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Stillprice", "url": S["base_url"] + "/"}}, crumbsld("klaviyo-cost-calculator.html", "Klaviyo cost calculator")),
  footer_checked=EC["checked"])
@@ -435,6 +542,7 @@ _oat = "Omnisend Alternatives 2026: Real Monthly Cost for Shopify Stores | Still
 _oad = f"Omnisend alternatives for Shopify compared on real monthly cost at three store sizes: Klaviyo (email + US SMS), Postscript (SMS only), and Attentive (quote only). Checked {ECK}."
 _oa_rows = "".join([
     hub_row("Klaviyo", "klaviyo-pricing.html", "Email + SMS", "Active profiles + mobile spend", [em(k["total"]) for k in KL], "Email + US SMS"),
+    hub_row("Emailwish", "emailwish-pricing.html", "Email only", "Monthly plan + extra emails", [em(x["total"]) for x in EWL], "Email only"),
     hub_row("Postscript", "postscript-pricing.html", "SMS (email not public)", "Platform + per text + carrier", [ap(p["Starter"]["total"]) for p in PL], "SMS only"),
     hub_row("Attentive", "shopify-ai-email-sms-apps.html", "Email + SMS", "Quote only", ["Not public", "Not public", "Not public"], "No public prices"),
 ])

@@ -63,6 +63,28 @@ function pBest(P, texts){
   return {plan:b.plan, total:b.total, note:note, all:out};
 }
 
+function ewBest(E, profiles){
+  var size=E.sizes[String(profiles)], opts=[];
+  E.plans.forEach(function(p){
+    var extra=Math.max(0,size.emails-p.emails);
+    if(extra&&p.overage_per_1000===null)return;
+    if(p.monthly===0&&profiles>p.website_contacts)return;
+    var ec=Math.round(extra*(p.overage_per_1000||0)/1000*100)/100;
+    var label=p.name===p.website_name?p.name:p.name+' ('+p.website_name+')';
+    var math=[label+': '+em(p.monthly)+'/mo includes '+n(p.emails)+' emails'];
+    if(extra)math.push(n(size.emails)+' emails - '+n(p.emails)+' included = '+n(extra)+' extra emails × $'+p.overage_per_1000+' per 1,000 = '+em(ec));
+    var total=Math.round((p.monthly+ec)*100)/100;
+    math.push('Total '+em(total)+'/mo for email only.');
+    opts.push({total:total,plan:label,math:math,p:p,size:size});
+  });
+  opts.sort(function(a,b){return a.total-b.total;});
+  var b=opts[0];
+  b.math.push('Assumes '+n(size.emails)+' emails a month (our assumption: 10 emails per contact). SMS is not included.');
+  if(profiles>b.p.website_contacts)b.math.push('Emailwish\'s own pricing page lists a limit of '+n(b.p.website_contacts)+' contacts for this plan. What happens above it is unconfirmed. Enterprise, which covers this list, would cost more; see the Emailwish pricing page.');
+  b.math.push('Listing requested by Emailwish\'s team. Emailwish is not an affiliate.');
+  return b;
+}
+
 function render(){
   var D=window.SP_EMAILSMS; if(!D)return;
   var profiles=parseInt($('kc-profiles').value,10);
@@ -139,6 +161,21 @@ function render(){
       detail:'/postscript-pricing'
     }
   ];
+
+  var ew=ewBest(D.emailwish,profiles);
+  var ewStrict=D.emailwish.plans.filter(function(p){return profiles<=p.website_contacts;}).map(function(p){
+    return p.monthly+Math.max(0,ew.size.emails-p.emails)*(p.overage_per_1000||0)/1000;
+  }).sort(function(a,b){return a-b;})[0];
+  ew.math=ew.math.map(function(l){return l.replace('Enterprise, which covers this list, would cost more; see the Emailwish pricing page.', 'The cheapest plan within those contact limits is '+em(ewStrict)+'/mo.');});
+  rows.push({
+    name:'Emailwish (email only)',
+    plan:ew.plan,
+    total:em(ew.total),
+    math:ew.math,
+    url:'https://apps.shopify.com/emailmarketing_emailwish_abandonedcart_popup_chat_reviews',
+    checked:D.emailwish.checked,
+    detail:'/emailwish-pricing'
+  });
 
   window.__spKlaviyoReceiptSpec = function () {
     var senderLabel = sender === 'shortcode' ? 'Short Code' : 'Toll-Free';
