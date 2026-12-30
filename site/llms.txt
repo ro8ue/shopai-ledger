@@ -124,6 +124,7 @@ Last updated: 2026-12-21
 - [Postscript](https://stillprice.com/postscript-pricing): Small $49, Medium $240.30, Large $1,201.50 (SMS only, checked 2026-12-21)
 
 ## Latest Essays
+- [Gemini 4 will charge 1.25x to cache prompts from 12 Jan](https://stillprice.com/essays-gemini-4-will-charge-125x-to-cache) (30 Dec 2026)
 - [Intercom Fin pricing 2026: Shopify costs at 200, 1,000 and 4,000 conversations](https://stillprice.com/essays-intercom-fin-pricing-2026) (30 Dec 2026)
 - [How much does Rebuy cost at 200, 1,000 and 4,000 Shopify orders?](https://stillprice.com/essays-how-much-does-rebuy-cost) (29 Dec 2026)
 - [How much does Postscript cost at 3,000, 18,000 and 90,000 US texts?](https://stillprice.com/essays-how-much-does-postscript-cost) (28 Dec 2026)
