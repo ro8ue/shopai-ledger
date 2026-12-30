@@ -39,7 +39,7 @@ await t("GET discovery/health describes the server and its 3 tools", async () =>
   const res = await fetch(URL_); const j = await res.json();
   assert.equal(res.status, 200); assert.equal(j.status, "ok"); assert.equal(j.name, "stillprice");
   assert.deepEqual(j.tools.map((x) => x.name).sort(), ["compare_shopify_apps", "estimate_app_cost", "get_recent_price_moves"]);
-  assert.equal(j.data.apps, 30); assert.equal(j.authentication, "none");
+  assert.equal(j.data.apps, 31); assert.equal(j.authentication, "none");
   const root = await fetch(URL_.replace("/api/mcp", "/")); assert.equal(root.status, 200);
   const hz = await fetch(URL_.replace("/api/mcp", "/healthz")); assert.equal(await hz.text(), "ok\n");
 });
@@ -55,7 +55,7 @@ await t("GET /api/mcp with Accept */* (curl), application/json, no Accept or ?fo
   ]) {
     const res = await fetch(url, { headers, redirect: "manual" }); assert.equal(res.status, 200, label);
     assert.match(res.headers.get("content-type"), /application\/json/, label); assert.match(res.headers.get("vary"), /accept/i, label);
-    const j = await res.json(); assert.equal(j.status, "ok", label); assert.equal(j.tools.length, 3, label); assert.equal(j.data.apps, 30, label);
+    const j = await res.json(); assert.equal(j.status, "ok", label); assert.equal(j.tools.length, 3, label); assert.equal(j.data.apps, 31, label);
   }
 });
 await t("GET /api/mcp with Accept text/html,application/xhtml+xml (a browser) gets 302 to /mcp; POST is untouched", async () => {
@@ -260,16 +260,32 @@ await t("Log is newest-first, limit/since/app filters work, other moves keep exa
   assert.equal((await call("get_recent_price_moves", { since: "12/01/2026" })).isError, true); assert.equal((await call("get_recent_price_moves", { limit: 0 })).isError, true);
 });
 
+await t("Emailwish email-only estimates = $65 / $187 / $709, with listing disclosure and retained Email & SMS sources", async () => {
+  for (const [p, want] of [[2500, 65], [15000, 187], [75000, 709]]) {
+    const r = await call("estimate_app_cost", { app: "Emailwish", active_profiles: p });
+    const e = est(r, "emailwish");
+    assert.equal(e.estimated_monthly_usd, want);
+    assert.ok(e.disclosure.includes("Emailwish's team"));
+  }
+  const c = await call("estimate_app_cost", { category: "email_sms", active_profiles: 15000, monthly_us_sms: 18000 });
+  assert.equal(est(c, "emailwish").estimated_monthly_usd, 187);
+  assert.deepEqual(DATA.apps.emailwish.sources.map((s) => s[1]), ["https://apps.shopify.com/emailmarketing_emailwish_abandonedcart_popup_chat_reviews", "https://emailwish.com/pricing/"]);
+  for (const [slug, url] of [["klaviyo", "https://www.klaviyo.com/pricing"], ["omnisend", "https://www.omnisend.com/pricing/"], ["postscript", "https://postscript.io/pricing"]]) {
+    assert.ok(DATA.apps[slug].sources.some((s) => s[1] === url), slug + " source retained");
+    assert.ok(Array.isArray(DATA.apps[slug].unconfirmed), slug + " unconfirmed field retained");
+  }
+});
 console.log("Data integrity and parity with Stillprice's Python models");
-await t("bundle: 29 apps (15 support / 11 search / 3 email), every app has a Stillprice page, no affiliate URLs", async () => {
-  assert.equal(APPS.length, 30);
-  const c = {}; for (const a of APPS) c[a.category] = (c[a.category] || 0) + 1; assert.deepEqual(c, { support: 16, search_recs: 11, email_sms: 3 });
+await t("bundle: 31 apps (16 support / 11 search / 4 email), every app has a Stillprice page, no affiliate URLs", async () => {
+  assert.equal(APPS.length, 31);
+  const c = {}; for (const a of APPS) c[a.category] = (c[a.category] || 0) + 1; assert.deepEqual(c, { support: 16, search_recs: 11, email_sms: 4 });
   for (const a of APPS) { assert.match(a.stillprice_url, /^https:\/\/stillprice\.com\/[a-z0-9-]+-pricing$/, a.slug); assert.ok(a.checked, a.slug + " checked date"); }
   assert.equal(JSON.stringify(DATA).includes("affiliate_url"), false); assert.equal(JSON.stringify(DATA).includes("partner."), false); assert.equal(JSON.stringify(DATA).includes("your.omnisend.com"), false, "affiliate URL must never be served");
   assert.deepEqual(APPS.filter((a) => a.disclosure === "affiliate").map((a) => a.slug).sort(), ["gorgias", "omnisend", "searchanise"]);
   assert.deepEqual(APPS.filter((a) => a.disclosure === "founder_requested").map((a) => a.slug).sort(), ["aide", "dori", "merrows"]);
+  assert.deepEqual(APPS.filter((a) => a.disclosure === "team_requested").map((a) => a.slug), ["emailwish"]);
 });
-await t("all 29 apps x 3 sample stores: JS engine == Stillprice's Python models (exact totals and plans)", async () => {
+await t("all 31 apps x 3 sample stores: JS engine == Stillprice's Python models (exact totals and plans)", async () => {
   let n = 0;
   for (const a of APPS) {
     const mine = sampleBills(a);
@@ -284,7 +300,7 @@ await t("all 29 apps x 3 sample stores: JS engine == Stillprice's Python models 
       mine.forEach((b, i) => { assert.equal(b.total, ref[i].total, a.slug + " " + i); assert.equal(b.plan, ref[i].plan); assert.deepEqual(b.math, ref[i].math, a.slug + " " + i + " math text"); n++; });
     }
   }
-  assert.equal(n, 90);
+  assert.equal(n, 93);
 });
 await t("support grid: " + REF.grid.support.length + " (conversations, seats, AI%) points match the Python models", async () => {
   for (const g of REF.grid.support) {

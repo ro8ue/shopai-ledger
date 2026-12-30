@@ -1,6 +1,6 @@
 // Loads the bundled Stillprice data and offers lookups + verified sample bills. Read-only.
 import bundle from "../data/stillprice-data.json" with { type: "json" };
-import { supportBill, searchBill, klaviyoBill, omnisendBill, postscriptBill, fmtMoney } from "./models.mjs";
+import { supportBill, searchBill, klaviyoBill, omnisendBill, postscriptBill, emailwishBill, fmtMoney } from "./models.mjs";
 
 export const DATA = bundle;
 export const APPS = Object.values(bundle.apps);
@@ -48,7 +48,7 @@ export function sampleBills(app) {
   } else {
     const K = BY_SLUG.klaviyo.params, O = BY_SLUG.omnisend.params, P = BY_SLUG.postscript.params;
     bills = DATA.sizes.email_sms.map((s) => app.slug === "klaviyo" ? klaviyoBill(K, s.contacts, s.sms, "email", "tollfree")
-      : app.slug === "omnisend" ? omnisendBill(O, s.contacts, s.sms) : postscriptBill(P, s.sms));
+      : app.slug === "omnisend" ? omnisendBill(O, s.contacts, s.sms) : app.slug === "emailwish" ? emailwishBill(app.params, s.contacts, s.emails) : postscriptBill(P, s.sms));
   }
   const out = bills.map((b, i) => ({ size: SIZE_KEYS[i], total: b.total, plan: b.plan, math: b.math }));
   cache.set(app.slug, out);
@@ -66,6 +66,7 @@ export function sizeDefinitions(category) {
 export const DISCLOSURE_TEXT = {
   affiliate: "Affiliate disclosure: Stillprice earns a commission if you sign up to this app through a Stillprice affiliate link. That never changes the prices shown, the math, or the sort order (always by estimated cost), and Stillprice's official-pricing links carry no affiliate code. https://stillprice.com/disclosure",
   founder_requested: "Listing disclosure: this app is listed on Stillprice at the request of its founder. Stillprice checked every number on the vendor's official pricing page itself.",
+  team_requested: "Listing disclosure: listing requested by Emailwish's team. It is not an affiliate. Stillprice checked every number on the vendor's official pricing pages itself.",
 };
 export function disclosureFor(app) { return app.disclosure ? DISCLOSURE_TEXT[app.disclosure] : null; }
 
@@ -74,6 +75,7 @@ export function mechanicsFor(app) {
     const p = app.params;
     if (app.slug === "klaviyo") return "Email is priced by active profiles (Stillprice sample sizes: " + Object.entries(p.email_plan).map(([k, v]) => fmtMoney(v) + " at " + Number(k).toLocaleString("en-US")).join(", ") + " profiles on the Email plan). US SMS is a separate monthly spend tier, with credits at " + p.us_tollfree_ratio + " per US toll-free text. Email-only and Email + SMS bills are both modelled.";
     if (app.slug === "omnisend") return "Standard (email only) or Pro (required for SMS) plans priced by contacts, plus SMS at per-text rates that fall as monthly spend rises (" + p.sms_rates.map((r) => "$" + r[1]).join(" → ") + " per text). Prices are list prices, excluding the 30% first-3-months intro promo.";
+    if (app.slug === "emailwish") return "Email only. Each plan includes a monthly number of emails; paid plans charge per 1,000 extra emails: " + p.plans.map((x) => x.name + " " + fmtMoney(x.monthly) + "/mo (" + Number(x.emails).toLocaleString("en-US") + " emails" + (x.overage_per_1000 === null ? "" : ", then $" + x.overage_per_1000 + " per 1,000 extra") + ")").join(", ") + ".";
     return "SMS only (no email). Starter, Growth and Professional plans combine a base fee, a per-message rate ($" + Object.values(p.plans).map((x) => x[1]).join(" / $") + ") and an average US carrier fee of $" + p.carrier_sms + " per text, with a plan minimum where one applies. The optional AI plan is +$" + p.ai_plan + "/mo.";
   }
   return app.ai_short || app.ai_billing || app.summary || null;
@@ -85,5 +87,6 @@ export function caveatsFor(app) {
   if (app.free_alt) c.push("Free alternative: " + app.free_alt);
   if (app.category === "email_sms") c.push("Prices are monthly list prices in USD, with no tax, promos or optional AI add-ons.");
   if (app.slug === "postscript") c.push("Postscript is SMS only. Its bill is not like-for-like with Klaviyo or Omnisend email + SMS.");
+  if (app.slug === "emailwish") c.push("Emailwish is priced as email only. Its bill is not like-for-like with Klaviyo or Omnisend email + SMS.");
   return c;
 }

@@ -262,3 +262,26 @@ export function postscriptBill(P, texts) {
   const note = b.plan + ": " + em(b.base) + " base + " + n(texts) + " × $" + b.rate + " (" + em(b.msg) + ") + " + n(texts) + " × $" + P.carrier_sms + " avg US carrier (" + em(b.carrier) + ")" + (b.floor > 0 && b.total === b.floor ? " → " + em(b.floor) + " minimum" : "") + ".";
   return { total: b.total, plan: "Postscript " + b.plan + " (SMS only, no email)", math: [note, "Postscript does not publish email pricing, so this is SMS only (not like-for-like with Klaviyo + email).", "Optional AI Plan is +$" + P.ai_plan + "/mo extra."] };
 }
+
+// Emailwish: email only, on the Shopify App Store email allowances. The Free plan's limits come from emailwish.com.
+export function emailwishBill(E, profiles, emails) {
+  const opts = [];
+  for (const p of E.plans) {
+    const extra = Math.max(0, emails - p.emails);
+    if (extra && p.overage_per_1000 === null) continue;
+    if (p.monthly === 0 && profiles > p.website_contacts) continue;
+    const rate = p.overage_per_1000 || 0;
+    const ec = Math.round(extra * rate / 1000 * 100) / 100;
+    const total = Math.round((p.monthly + ec) * 100) / 100;
+    const label = p.name === p.website_name ? p.name : p.name + " (" + p.website_name + ")";
+    const money = (x) => fmtMoney(x);
+    const math = extra
+      ? [label + ": " + money(p.monthly) + "/mo includes " + n(p.emails) + " emails",
+         n(emails) + " emails - " + n(p.emails) + " included = " + n(extra) + " extra emails × $" + rate + " per 1,000 = " + money(ec),
+         "Total: " + money(p.monthly) + " + " + money(ec) + " = " + money(total) + "/mo (email only)"]
+      : [n(emails) + " emails fits " + label + " (" + n(p.emails) + " emails/mo included): " + money(total) + "/mo (email only)"];
+    opts.push({ total, plan: "Emailwish " + label + " (email only)", math });
+  }
+  opts.sort((a, b) => a.total - b.total);
+  return opts[0];
+}

@@ -55,6 +55,8 @@ const EM = {
   klaviyo: { name: "Klaviyo", type: "Email + SMS marketing platform", official: "https://www.klaviyo.com/pricing" },
   omnisend: { name: "Omnisend", type: "Email + SMS marketing platform", official: "https://www.omnisend.com/pricing/" },
   postscript: { name: "Postscript", type: "SMS marketing platform (no email)", official: "https://postscript.io/pricing" },
+  emailwish: { name: "Emailwish", type: "Email marketing automation platform", official: "https://apps.shopify.com/emailmarketing_emailwish_abandonedcart_popup_chat_reviews" },
+  emailwish: { name: "Emailwish", type: "Email marketing automation platform", official: "https://apps.shopify.com/emailmarketing_emailwish_abandonedcart_popup_chat_reviews" },
 };
 for (const [slug, e] of Object.entries(EM)) {
   out.apps[slug] = {
@@ -64,12 +66,80 @@ for (const [slug, e] of Object.entries(EM)) {
   };
   if (email[slug].affiliate_url) { affiliate.push(slug); out.apps[slug].disclosure = "affiliate"; } // affiliate_url is deliberately NOT bundled
 }
+Object.assign(out.apps.emailwish, {
+  "summary": "Email marketing automation for Shopify and WooCommerce, with live chat, popups, reviews and wishlists.",
+  "ai_short": "Monthly plan with included emails, plus a charge per 1,000 extra emails (email only)",
+  "notes": "Listing requested by Emailwish's team. We read the plans from Emailwish's Shopify App Store listing and cross-checked emailwish.com/pricing. Both show the same monthly prices, paid-plan email allowances and overage rates; some plan names differ. Estimates are email only and use the email allowances and overage rates on the Shopify App Store listing, picking the cheapest plan for 10 emails per contact a month.",
+  "unconfirmed": [
+    "The Free plan's limits are published only on emailwish.com/pricing: 1,000 email credits and 100 contacts. The Shopify App Store listing does not state Free plan limits.",
+    "If the contact limits on emailwish.com/pricing apply, the 75,000-contact large store would need Enterprise at $1,229.50 for 750,000 emails, instead of Advanced at $709 on Shopify App Store email allowances. That pricing page lists contact limits (100, 5,000, 50,000 and 480,000) that the Shopify App Store listing does not show; neither page explains what happens above a contact limit.",
+    "Neither pricing page says how a partial block of 1,000 extra emails is billed. Our three sample stores use whole blocks.",
+    "Neither pricing page lists SMS pricing, annual prices or promotional discounts."
+  ],
+  "sources": [
+    [
+      "Emailwish on Shopify App Store",
+      "https://apps.shopify.com/emailmarketing_emailwish_abandonedcart_popup_chat_reviews"
+    ],
+    [
+      "Emailwish pricing page",
+      "https://emailwish.com/pricing/"
+    ]
+  ],
+  "site_url": "https://emailwish.com/",
+  "shopify_url": "https://apps.shopify.com/emailmarketing_emailwish_abandonedcart_popup_chat_reviews",
+  "disclosure": "team_requested",
+  "free_alt": null
+});
+out.apps.emailwish.plans = email.emailwish.plans.map((p) => ({
+  name: p.name,
+  monthly: p.monthly,
+  annual: null,
+  includes: (p.name !== p.website_name ? "Named " + p.website_name + " on emailwish.com; " : "") +
+    p.emails.toLocaleString("en-US") + " emails/mo" + (p.monthly === 0 ? " (limit published on emailwish.com only)" : "") +
+    (p.overage_per_1000 === null ? "" : "; extra emails $" + p.overage_per_1000 + " per 1,000") +
+    "; contact limit on emailwish.com only: " + p.website_contacts.toLocaleString("en-US"),
+}));
+Object.assign(out.apps.emailwish, {
+  "summary": "Email marketing automation for Shopify and WooCommerce, with live chat, popups, reviews and wishlists.",
+  "ai_short": "Monthly plan with included emails, plus a charge per 1,000 extra emails (email only)",
+  "notes": "Listing requested by Emailwish's team. We read the plans from Emailwish's Shopify App Store listing and cross-checked emailwish.com/pricing. Both show the same monthly prices, paid-plan email allowances and overage rates; some plan names differ. Estimates are email only and use the email allowances and overage rates on the Shopify App Store listing, picking the cheapest plan for 10 emails per contact a month.",
+  "unconfirmed": [
+    "The Free plan's limits are published only on emailwish.com/pricing: 1,000 email credits and 100 contacts. The Shopify App Store listing does not state Free plan limits.",
+    "If the contact limits on emailwish.com/pricing apply, the 75,000-contact large store would need Enterprise at $1,229.50 for 750,000 emails, instead of Advanced at $709 on Shopify App Store email allowances. That pricing page lists contact limits (100, 5,000, 50,000 and 480,000) that the Shopify App Store listing does not show; neither page explains what happens above a contact limit.",
+    "Neither pricing page says how a partial block of 1,000 extra emails is billed. Our three sample stores use whole blocks.",
+    "Neither pricing page lists SMS pricing, annual prices or promotional discounts."
+  ],
+  "sources": [
+    [
+      "Emailwish on Shopify App Store",
+      "https://apps.shopify.com/emailmarketing_emailwish_abandonedcart_popup_chat_reviews"
+    ],
+    [
+      "Emailwish pricing page",
+      "https://emailwish.com/pricing/"
+    ]
+  ],
+  "site_url": "https://emailwish.com/",
+  "shopify_url": "https://apps.shopify.com/emailmarketing_emailwish_abandonedcart_popup_chat_reviews",
+  "disclosure": "team_requested",
+  "free_alt": null
+});
+out.apps.emailwish.plans = email.emailwish.plans.map((p) => ({
+  name: p.name,
+  monthly: p.monthly,
+  annual: null,
+  includes: (p.name !== p.website_name ? "Named " + p.website_name + " on emailwish.com; " : "") +
+    p.emails.toLocaleString("en-US") + " emails/mo" + (p.monthly === 0 ? " (limit published on emailwish.com only)" : "") +
+    (p.overage_per_1000 === null ? "" : "; extra emails $" + p.overage_per_1000 + " per 1,000") +
+    "; contact limit on emailwish.com only: " + p.website_contacts.toLocaleString("en-US"),
+}));
 // Guard rails: the disclosure rules in Ali's brief
 const expectAff = ["gorgias", "searchanise", "omnisend"].sort().join(","), expectFounder = ["aide", "dori", "merrows"].sort().join(",");
 if (affiliate.sort().join(",") !== expectAff) console.warn("WARN: affiliate set in data is " + affiliate + " (expected " + expectAff + "), review disclosure text in lib/format.mjs");
 if (founderRequested.sort().join(",") !== expectFounder) console.warn("WARN: founder-requested set is " + founderRequested + " (expected " + expectFounder + ")");
 const count = Object.keys(out.apps).length;
-if (count !== 30) console.warn("WARN: expected 30 tracked apps, found " + count);
+if (count !== 31) console.warn("WARN: expected 31 tracked apps, found " + count);
 for (const [slug, a] of Object.entries(out.apps)) if (!a.stillprice_url) console.warn("WARN: no Stillprice page in sitemap for " + slug);
 
 out.sizes.support = apps.site.sizes.map((s) => ({ key: s.key, label: s.label, monthly_conversations: s.conv, seats: s.seats, ai_resolved_conversations: Math.floor(s.conv * apps.site.ai_rate) }));
@@ -113,7 +183,7 @@ for (const u of [out.urls.price_moves, out.urls.methodology, out.urls.disclosure
 
 out.meta = {
   name: apps.site.name, base_url: BASE, data_updated: apps.site.updated, tracking_started: "2026-10-18", contact: apps.site.contact,
-  app_count: count, counts: { support: apps.apps.length, search_recs: search.apps.length, email_sms: 3 },
+  app_count: count, counts: { support: apps.apps.length, search_recs: search.apps.length, email_sms: 4 },
   source_repo: "ro8ue/shopai-ledger", source_commit: git(["rev-parse", "HEAD"]), source_commit_date: git(["log", "-1", "--format=%cI"]),
   source_tree_dirty: (git(["status", "--porcelain", "--", "data"]) || "") !== "",
   generated_at: new Date().toISOString(),

@@ -141,8 +141,8 @@ def related_links_box(fn):
                 "<a href='klaviyo-cost-calculator.html'>Klaviyo cost calculator</a> · <a href='price-moves.html'>Dated price moves</a></p></nav>")
     if not (fn.endswith("-pricing.html") or fn.endswith("-alternatives.html")):
         return ""
-    email_slugs = {"klaviyo", "omnisend", "postscript"}
-    email_vs = [("klaviyo", "omnisend"), ("klaviyo", "postscript"), ("omnisend", "postscript")]
+    email_slugs = {"klaviyo", "omnisend", "postscript", "emailwish"}
+    email_vs = [("klaviyo", "omnisend"), ("klaviyo", "postscript"), ("omnisend", "postscript"), ("klaviyo", "emailwish")]
     slug = fn[:-13] if fn.endswith("-pricing.html") else fn[:-18]
     if "-vs-" in slug:
         parts = slug.split("-vs-", 1)
@@ -209,6 +209,8 @@ def disclosure_note(fn, rest):
     fnd = [n for n in ("Merrows", "Aide", "Dori") if re.search(rf"\b{n}\b", txt)]
     if fnd and not re.search(r"founder", txt, re.I):
         out.append(f"{fnd[0] if len(fnd) == 1 else ', '.join(fnd[:-1]) + ' and ' + fnd[-1]} {'is' if len(fnd) == 1 else 'are'} listed at {'its' if len(fnd) == 1 else 'their'} founder{'' if len(fnd) == 1 else 's'}' request, not as {'an affiliate' if len(fnd) == 1 else 'affiliates'}. We check every number on {'its' if len(fnd) == 1 else 'their'} own pricing page ourselves.")
+    if re.search(r"\bEmailwish\b", txt, re.I) and "Listing requested by Emailwish's team" not in txt:
+        out.append("Listing requested by Emailwish's team. Emailwish is not an affiliate. We check every number on its official pricing pages ourselves.")
     return "".join(f"<p class=muted><b>Disclosure:</b> {o}</p>" for o in out)
 
 def page(fn, title, desc, body, head="", footer_checked=None, og_image=None):
@@ -229,6 +231,10 @@ def page(fn, title, desc, body, head="", footer_checked=None, og_image=None):
         rest = insert_after_first_table(rest, extras)
     rel_nav = related_links_box(fn)
     rest += disclosure_note(fn, hero + rest + rel_nav)
+    if fn != "index.html" and not (fn.endswith("-alternatives.html") or (fn.endswith("-pricing.html") and "-vs-" in fn) or fn in (SUPPORT, SLAND, "shopify-ai-email-sms-apps.html", "price-index.html")):
+        _ewtxt = html.unescape(re.sub(r"<[^>]+>", " ", hero + rest + rel_nav))
+        if re.search(r"Emailwish", re.sub(r"<script.*?</script>", " ", hero + rest + rel_nav, flags=re.S), re.I) and "Emailwish's team" not in _ewtxt and "Emailwish's team" not in _ewtxt.replace("&#x27;", "'"):
+            rest += "<p class=muted><b>Disclosure:</b> Listing requested by Emailwish's team. Emailwish is not an affiliate.</p>"
     if rel_nav:
         rest = rest + rel_nav
     if fn != "index.html":
@@ -336,7 +342,9 @@ _OFFICIAL = {}
 for _a in list(A) + list(SA):
     for _k in ("pricing_url", "site_url", "shopify_url"):
         if _a.get(_k): _OFFICIAL.setdefault(_a[_k], _a["slug"])
-_EMAIL_SMS_NAMES = {"klaviyo": "Klaviyo", "omnisend": "Omnisend", "postscript": "Postscript"}
+_OFFICIAL.setdefault("https://apps.shopify.com/emailmarketing_emailwish_abandonedcart_popup_chat_reviews", "emailwish")
+_OFFICIAL.setdefault("https://emailwish.com/pricing/", "emailwish")
+_EMAIL_SMS_NAMES = {"klaviyo": "Klaviyo", "omnisend": "Omnisend", "postscript": "Postscript", "emailwish": "Emailwish"}
 def alert_app_name(slug):
     if slug in SBY: return sshort(SBY[slug])
     if slug in BY: return short(BY[slug])
@@ -654,6 +662,11 @@ def best_value_html(fn):
         packed = _bv_email_apps()
         if packed:
             kl, om, ps, om_sms = packed
+            if {a, b} == {"klaviyo", "emailwish"}:
+                ke = dict(kl, est=[{"total": x["email"]} for x in KL])
+                ew = dict(slug="emailwish", name="Emailwish", pricing_url=EW_SHOPIFY, affiliate_url=None, est=[{"total": x["total"]} for x in EWL])
+                return _bv_vs(ke if a == "klaviyo" else ew, ew if a == "klaviyo" else ke, [{"label": s["label"] + " store"} for s in ES_],
+                              f"Email only. Emailwish is priced on its Shopify App Store email allowances. If the contact limits on Emailwish's own pricing page apply, the large-store Emailwish bill is {em(EWC[2]['total'])}.")
             email = {"klaviyo": kl, "omnisend": om, "postscript": ps}
             if a in email and b in email:
                 if {a, b} == {"omnisend", "postscript"}:
@@ -679,7 +692,7 @@ def best_value_html(fn):
         return _bv_support_category()
     if fn == SLAND or (fn.endswith("-alternatives.html") and fn[:-len("-alternatives.html")] in SBY):
         return _bv_search_split()
-    if fn == "shopify-ai-email-sms-apps.html" or fn in ("klaviyo-pricing.html", "omnisend-pricing.html", "postscript-pricing.html", "klaviyo-alternatives.html", "omnisend-alternatives.html", "postscript-alternatives.html"):
+    if fn == "shopify-ai-email-sms-apps.html" or fn in ("klaviyo-pricing.html", "omnisend-pricing.html", "postscript-pricing.html", "emailwish-pricing.html", "klaviyo-alternatives.html", "omnisend-alternatives.html", "postscript-alternatives.html"):
         return _bv_email_category()
     if fn.endswith("-pricing.html"):
         slug = fn[: -len("-pricing.html")]
@@ -694,7 +707,7 @@ def best_value_html(fn):
     return ""
 scomp_links = "".join(f"<li><a href='{cslug(x,y)}'>{e(sshort(SBY[x]))} vs {e(sshort(SBY[y]))} pricing</a></li>" for x, y in SCOMPS) + "".join(f"<li><a href='{x}-alternatives.html'>{e(sshort(SBY[x]))} alternatives by real cost</a></li>" for x in SALTS)
 cats_html = (f"<div class='grid cats'><a class=card href='{SUPPORT}'><span class=idx>01 · Category</span><span class=go>→</span><b>AI customer support apps</b><p class=muted>{len(A)} helpdesks and AI agents (Gorgias, Tidio, Intercom Fin, Zendesk…) priced by conversations and AI resolutions.</p></a>"
-             f"<a class=card href='{SLAND}'><span class=idx>02 · Category</span><span class=go>→</span><b>AI search & recommendation apps</b><p class=muted>{len(SA)} search, filter and recommendation apps (Searchanise, Boost, Doofinder, Rebuy, LimeSpot…) priced by products, orders, revenue or searches.</p></a><a class=card href='shopify-ai-email-sms-apps.html'><span class=idx>03 · Category</span><span class=go>→</span><b>AI email & SMS apps</b><p class=muted>3 email and SMS apps (Klaviyo, Omnisend, Postscript) priced by contacts, profiles and texts sent.</p></a></div>")
+             f"<a class=card href='{SLAND}'><span class=idx>02 · Category</span><span class=go>→</span><b>AI search & recommendation apps</b><p class=muted>{len(SA)} search, filter and recommendation apps (Searchanise, Boost, Doofinder, Rebuy, LimeSpot…) priced by products, orders, revenue or searches.</p></a><a class=card href='shopify-ai-email-sms-apps.html'><span class=idx>03 · Category</span><span class=go>→</span><b>AI email & SMS apps</b><p class=muted>4 email and SMS apps (Klaviyo, Omnisend, Postscript, Emailwish) priced by contacts, emails and texts sent.</p></a></div>")
 
 # ---- essays (data/essays.json); the homepage features the newest published one
 ESS = json.load(open(R / "data/essays.json")); ES = sorted(ESS["essays"], key=lambda x: x["iso"], reverse=True); FE = ES[0]
@@ -710,12 +723,12 @@ hero_ledger = (f"<aside class=ledger aria-label='Cheapest seven support apps by 
   + f"</ol><footer>AI resolves {int(RATE*100)}% of conversations. <a href='{SUPPORT}'>See all {len(A)} support apps →</a></footer></aside>")
 comp_links = "".join(f"<li><a href='{cslug(x,y)}'>{e(short(BY[x]))} vs {e(short(BY[y]))} pricing</a></li>" for x, y in COMPS)
 page("index.html", "Stillprice: Real Monthly Cost of Shopify AI Apps (2026)",
- f"Real monthly cost of {len(A)} AI support apps (Gorgias, Tidio, Intercom Fin, Zendesk…), {len(SA)} search & recommendation apps (Searchanise, Boost, Doofinder, Rebuy…) and 3 email & SMS apps (Klaviyo, Omnisend, Postscript) for Shopify at three store sizes, with the math and dated sources.",
+ f"Real monthly cost of {len(A)} AI support apps (Gorgias, Tidio, Intercom Fin, Zendesk…), {len(SA)} search & recommendation apps (Searchanise, Boost, Doofinder, Rebuy…) and 4 email & SMS apps (Klaviyo, Omnisend, Postscript, Emailwish) for Shopify at three store sizes, with the math and dated sources.",
  f"<section class='hero home'><div class=wrap><div><p class=eyebrow>( Shopify AI app pricing · checked {S['updated']} )</p><h1>What Shopify AI apps <em>really cost</em></h1><p class=lead>AI apps bill per resolution, per conversation, per search, per order or by your revenue, so the sticker price rarely matches the invoice. We read every official pricing page by hand and show the estimated monthly bill at three store sizes, with the math.</p>"
  f"<p style='margin:0'><a class='btn light' href='{SUPPORT}'>Compare support apps <span class=arr>→</span></a><a class='btn ghost' href='{SLAND}'>Search & recommendation apps</a></p><p class=hero-sub><a href='https://stillprice.substack.com/subscribe'>The Ledger, Mondays and Thursdays. Subscribe on Substack <span class=arr>→</span></a></p></div>{hero_ledger}</div>"
  f"<div class=wrap><div class=stats><div><b>{len(A)+len(SA)+len([k for k in json.load(open(R / 'data/emailsms_apps.json')) if k != 'category'])}</b><span>Apps tracked</span></div><div><b>3</b><span>Categories</span></div><div><b>3</b><span>Store sizes</span></div><div><b>{S['updated']}</b><span>Last checked</span></div></div></div>"
  f"<div class=ticker><div class=wrap><span>Official pricing pages only</span><span>Read by hand</span><span>Every price dated</span><span>Math shown</span><span>Not public = we don't guess</span></div></div></section>{HERO_END}{featured_html}{cats_html}"
- f"<p class=muted>New: the <a href='price-index.html'>December 2026 Shopify App Price Index</a>, what all {len(A)+len(SA)+3} tracked apps really cost at three store sizes.</p>{NEWS}",
+ f"<p class=muted>New: the <a href='price-index.html'>December 2026 Shopify App Price Index</a>, what all {len(A)+len(SA)+4} tracked apps really cost at three store sizes.</p>{NEWS}",
  head=ld({"@context": "https://schema.org", "@type": "WebSite", "name": "Stillprice", "url": S["base_url"] + "/"}))
 
 
@@ -1152,7 +1165,7 @@ page("methodology.html", "How We Calculate Shopify AI App Costs | Stillprice", "
 <ul><li>About <b>10 emails per contact per month</b>, across campaigns and automations. That fits inside Klaviyo's included send capacity (10 emails per profile) and under Omnisend Standard's credit cap (12 emails per contact).</li>
 <li>SMS subscribers are about <b>20% of the contact list</b>. Each one gets about <b>6 US texts per month</b>, single-segment SMS, no MMS.</li>
 <li>We use monthly list prices in USD and pick the cheapest published plan that covers the contact and send assumptions. We leave out taxes, optional short codes, optional AI add-ons and negotiated discounts. Where a vendor publishes average US carrier fees separately, we add them.</li>
-<li><b>Postscript</b> is priced as SMS only. It does not publish email rates (checked 24 Nov 2026), so we show email as "not published" and do not estimate it.</li></ul></div>
+<li><b>Postscript</b> is priced as SMS only. It does not publish email rates (checked 24 Nov 2026), so we show email as "not published" and do not estimate it.</li><li><b>Emailwish</b> is priced as email only, using the email allowances and extra-email rates on its Shopify App Store listing (checked 30 Dec 2026). For each of our three sizes we use 10 emails per contact and pick the cheapest plan, including extra emails at the published rate per 1,000. Emailwish's own pricing page also lists contact limits. If those limits apply, our large store (75,000 contacts) needs Enterprise; see <a href='emailwish-pricing.html#contact-limits'>Emailwish pricing</a>.</li></ul></div>
 <p>Spotted an error? <a href="mailto:{S['contact']}?subject=Stillprice%20correction">Email a correction</a>. App makers are welcome to send corrections too, and we'll verify them against your public pricing page.</p>""")
 
 # ---- disclosure
@@ -1276,7 +1289,7 @@ for _p in sorted(O.glob("*-pricing.html")):
     if _m and _n:
         _vb_apps.append((_m.group(1), _n.group(1)))
 _vb_apps.sort(key=lambda x: html.unescape(x[1]).lower())
-assert len(_vb_apps) == 30, len(_vb_apps)
+assert len(_vb_apps) == 31, len(_vb_apps)
 _vb_dark = S["base_url"] + "/badges/pricing-verified.svg"
 _vb_light = S["base_url"] + "/badges/pricing-verified-light.svg"
 def _vb_snip(slug, src):
@@ -1337,19 +1350,20 @@ _llms = [
     "- Official pricing links go directly to the vendor with no affiliate code added.",
     "- Current affiliates: Gorgias (since 18 Oct 2026), Searchanise (since 24 Oct 2026) and Omnisend (since 22 Dec 2026). Affiliate status never changes prices, math, verdicts, or sort order.",
     "- Merrows, Aide and Dori were listed at their founders' request and are not affiliates.",
+    "- Emailwish listing requested by Emailwish's team. Emailwish is not an affiliate.",
     "- Unpublished prices are marked 'Not public' rather than estimated.",
     "",
     "## Key Hubs & Calculators",
     f"- [Home]({S['base_url']}/): Overview and cheapest seven support apps for a medium store",
     f"- [Shopify AI Support Apps]({S['base_url']}/shopify-ai-support-apps): All {len(A)} support apps compared",
     f"- [Shopify AI Search & Recommendation Apps]({S['base_url']}/shopify-ai-search-apps): All {len(SA)} search and recommendation apps compared",
-    f"- [Shopify AI Email & SMS Apps]({S['base_url']}/shopify-ai-email-sms-apps): Klaviyo, Omnisend, and Postscript compared",
+    f"- [Shopify AI Email & SMS Apps]({S['base_url']}/shopify-ai-email-sms-apps): Klaviyo, Omnisend, Postscript, and Emailwish compared",
     f"- [Free AI Support Cost Calculator]({S['base_url']}/free-calculator): Interactive calculator for {len(A)} support apps",
     f"- [Klaviyo Cost Calculator]({S['base_url']}/klaviyo-cost-calculator): Interactive calculator for Klaviyo vs Omnisend vs Postscript",
     f"- [Essays & The Ledger]({S['base_url']}/essays): Deep-dive pricing analyses and newsletter archive",
     f"- [Price Moves]({S['base_url']}/price-moves): Dated log of verified vendor price changes",
-    f"- [Shopify App Price Index (December 2026)]({S['base_url']}/price-index): Real small, medium and large monthly bills for all 30 tracked Shopify AI apps, free to cite",
-    f"- [Stillprice MCP Server]({S['base_url']}/mcp): Free, read-only MCP server (endpoint {S['base_url']}/api/mcp, no API key) with verified pricing for {len(A)+len(SA)+3} Shopify apps; connect Claude, Cursor, ChatGPT or any MCP client",
+    f"- [Shopify App Price Index (December 2026)]({S['base_url']}/price-index): Real small, medium and large monthly bills for all 31 tracked Shopify AI apps, free to cite",
+    f"- [Stillprice MCP Server]({S['base_url']}/mcp): Free, read-only MCP server (endpoint {S['base_url']}/api/mcp, no API key) with verified pricing for {len(A)+len(SA)+4} Shopify apps; connect Claude, Cursor, ChatGPT or any MCP client",
     f"- [Methodology]({S['base_url']}/methodology): Store sizes, assumptions, and formulas",
     f"- [Disclosure]({S['base_url']}/disclosure): Affiliate and editorial independence policy",
     "",
@@ -1391,6 +1405,7 @@ _llms += [
     f"- [Klaviyo]({S['base_url']}/klaviyo-pricing): Small {em(KL[0]['total'])}, Medium {em(KL[1]['total'])}, Large {em(KL[2]['total'])} (Email + US SMS, checked {K['checked']})",
     f"- [Omnisend]({S['base_url']}/omnisend-pricing): Small {em(OL[0]['total'])}, Medium {em(OL[1]['total'])}, Large {em(OL[2]['total'])} (Pro + US SMS, checked {OM['checked']})",
     f"- [Postscript]({S['base_url']}/postscript-pricing): Small {em(PL[0]['Starter']['total'])}, Medium {em(PL[1]['Starter']['total'])}, Large {em(PL[2]['Starter']['total'])} (SMS only, checked {PS['checked']})",
+    f"- [Emailwish]({S['base_url']}/emailwish-pricing): Small {em(EWL[0]['total'])}, Medium {em(EWL[1]['total'])}, Large {em(EWL[2]['total'])} (Email only, checked {EW['checked']}). Large store is {em(EWC[2]['total'])} if the contact limits on Emailwish's own pricing page apply. Listing requested by Emailwish's team.",
     "",
     "## Latest Essays",
 ]

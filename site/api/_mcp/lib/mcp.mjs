@@ -60,7 +60,7 @@ export function handleMessage(msg) {
 export function discovery(endpoint) {
   return {
     name: SERVER_INFO.name, title: SERVER_INFO.title, version: SERVER_INFO.version,
-    description: "Free, read-only MCP server exposing Stillprice's hand-verified pricing for 30 Shopify apps (AI support, email & SMS, search & recommendations).",
+    description: "Free, read-only MCP server exposing Stillprice's hand-verified pricing for 31 Shopify apps (AI support, email & SMS, search & recommendations).",
     status: "ok",
     transport: "streamable-http (stateless; JSON-RPC 2.0 over HTTP POST, application/json responses)",
     endpoint,
