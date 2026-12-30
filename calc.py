@@ -167,3 +167,38 @@ def dori(p, conv, seats, ai):
     return dict(total=None, plan="Enterprise (custom)", math=[
         f"{conv:,} conversations × {ratio} AI replies per chat (Dori's published average) = {r_txt} AI replies, above {top[0]} ({top[2]:,} AI replies/mo). Enterprise is a custom flat price. Not public, check site."])
 MODELS["dori"] = dori
+def spur(p, conv, seats, ai):
+    # Spur bills 1 credit per AI reply plus credits for AI actions and images; no average is published.
+    # Count one AI reply for every conversation, as for other per-reply apps.
+    opts = []
+    excluded = False
+    for name, price, included, incl_seats in p["plans"]:
+        missing = max(0, conv - included)
+        packs = -(-missing // p["credit_pack"])
+        if packs > p["max_packs"]:
+            excluded = True
+            continue
+        disc = next((rate for minimum, rate in p["bulk_discounts"] if packs >= minimum), 0)
+        credit_cost = round(packs * p["credit_pack_price"] * (1 - disc) + 1e-9, 2) if packs else 0
+        extra_seats = max(0, seats - incl_seats)
+        seat_cost = extra_seats * p["extra_seat"]
+        total = round(price + credit_cost + seat_cost, 2)
+        lines = [f"{name} {m(price)}/mo includes {included:,} AI credits and {incl_seats} user seats",
+                 f"{conv:,} conversations × 1 AI reply = {conv:,} AI credits; AI actions and images not included"]
+        if packs:
+            dtxt = f" less {int(round(disc*100))}% bulk discount" if disc else ""
+            lines.append(f"{missing:,} credits over → {packs:,} pack{'' if packs == 1 else 's'} of {p['credit_pack']:,} × {m(p['credit_pack_price'])}{dtxt} = {m(credit_cost)}")
+        else:
+            lines.append("Fits the included monthly AI credits")
+        if extra_seats:
+            lines.append(f"Extra user seats: {extra_seats} × {m(p['extra_seat'])} = {m(seat_cost)}")
+        else:
+            lines.append(f"{seats} user seat{'' if seats == 1 else 's'}: included")
+        lines.append(f"Total {m(total)}/mo (monthly billing, excludes WhatsApp message charges)")
+        opts.append(dict(total=total, plan=name, math=lines))
+    if not opts:
+        return dict(total=None, plan="Above published credit calculator", math=[f"{conv:,} conversations need more extra AI credits than Spur's published calculator shows (up to {p['max_packs']*p['credit_pack']:,}). Not confirmed, check site."])
+    o = cheapest(opts)
+    o["math"] = list(o["math"]) + [f"Cheapest plan at this size: {o['plan']}, for {m(o['total'])}/mo in total"]
+    return o
+MODELS["spur"] = spur
