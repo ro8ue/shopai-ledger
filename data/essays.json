@@ -1,6 +1,112 @@
 {
   "essays": [
     {
+      "slug": "intercom-fin-pricing-2026",
+      "date": "30 Dec 2026",
+      "iso": "2026-12-30",
+      "kind": "Pricing guide",
+      "title": "Intercom Fin pricing 2026: Shopify costs at 200, 1,000 and 4,000 conversations",
+      "html_title": "Intercom Fin Pricing 2026: Costs for Shopify | Stillprice",
+      "description": "Intercom Fin pricing 2026: $0.99 per outcome plus seats. Shopify stores pay $138, $573 or $2,175 a month on Essential. Compare full bills with Zendesk.",
+      "thesis": "Intercom Fin pricing 2026 starts at $39 per seat a month plus $0.99 per Fin outcome. On Intercom Essential with monthly billing, a small Shopify store with 200 support conversations pays $138 a month, a medium store with 1,000 pays $573 and a large store with 4,000 pays $2,175.",
+      "dek": "Exact monthly Intercom and Fin bills on every plan at three Shopify store sizes, what counts as a billable outcome, and how the cost compares with Zendesk and Re:amaze.",
+      "checked": "30 Dec 2026",
+      "og": "essays-intercom-fin-pricing-2026-og-1200x630.png",
+      "conflict": "We have no affiliate deal with Intercom, Zendesk or Re:amaze. Searchanise is an affiliate app for us: we may earn a commission if you sign up through a link labelled \"affiliate link\", at no extra cost to you. Gorgias and Omnisend are affiliate apps elsewhere on Stillprice, and Merrows, Aide and Dori were listed at their founders' request. Affiliate status never changes prices, verdicts or sort order.",
+      "sections": [
+        [
+          "_intro",
+          [
+            "Intercom Fin pricing 2026 starts at <b>$39 per seat a month</b> plus <b>$0.99 per Fin outcome</b>. On Intercom Essential with monthly billing, a small Shopify store with 200 support conversations pays <b>$138</b> a month, a medium store with 1,000 pays <b>$573</b> and a large store with 4,000 pays <b>$2,175</b>.",
+            "Intercom Fin pricing 2026 without Intercom seats is $0.99 per outcome on your existing helpdesk: <b>$99</b>, <b>$495</b> and <b>$1,980</b> a month for the same three stores, on top of whatever you already pay that helpdesk.",
+            "Intercom's pricing page shows Essential at $19 per seat a month as a promotion for new customers on annual billing, alongside the $29 annual list price. Our calculations use list prices."
+          ]
+        ],
+        [
+          "What is the Intercom Fin price for small, medium and large Shopify stores?",
+          [
+            "We use the same three store sizes as every support app on Stillprice: small (200 conversations a month, 1 seat), medium (1,000 conversations a month, 2 seats) and large (4,000 conversations a month, 5 seats). We assume half of the conversations are AI-handled, so 100, 500 and 2,000 billable AI outcomes or resolutions. That 50% rate is a Stillprice assumption, not a vendor figure. All figures are in US dollars, checked 30 Dec 2026, on monthly billing, excluding taxes and optional add-ons.",
+            "<div class=tw><table class=plans><thead><tr><th>App and plan</th><th>Small store<br><span class=muted>200 conversations, 1 seat</span></th><th>Medium store<br><span class=muted>1,000 conversations, 2 seats</span></th><th>Large store<br><span class=muted>4,000 conversations, 5 seats</span></th></tr></thead><tbody><tr><td><b>Intercom Essential + Fin</b></td><td><b>$138/mo</b><br><span class=muted>1 × $39 + 100 × $0.99</span></td><td><b>$573/mo</b><br><span class=muted>2 × $39 + 500 × $0.99</span></td><td><b>$2,175/mo</b><br><span class=muted>5 × $39 + 2,000 × $0.99</span></td></tr><tr><td><b>Intercom Advanced + Fin</b></td><td><b>$198/mo</b><br><span class=muted>1 × $99 + 100 × $0.99</span></td><td><b>$693/mo</b><br><span class=muted>2 × $99 + 500 × $0.99</span></td><td><b>$2,475/mo</b><br><span class=muted>5 × $99 + 2,000 × $0.99</span></td></tr><tr><td><b>Intercom Expert + Fin</b></td><td><b>$238/mo</b><br><span class=muted>1 × $139 + 100 × $0.99</span></td><td><b>$773/mo</b><br><span class=muted>2 × $139 + 500 × $0.99</span></td><td><b>$2,675/mo</b><br><span class=muted>5 × $139 + 2,000 × $0.99</span></td></tr><tr><td><b>Fin on your existing helpdesk (excludes that helpdesk)</b></td><td><b>$99/mo</b><br><span class=muted>100 × $0.99</span></td><td><b>$495/mo</b><br><span class=muted>500 × $0.99</span></td><td><b>$1,980/mo</b><br><span class=muted>2,000 × $0.99</span></td></tr><tr><td><b>Zendesk Suite Team + pay-as-you-go AI</b></td><td><b>$259/mo</b><br><span class=muted>1 × $69 + (100 − 5) × $2</span></td><td><b>$1,118/mo</b><br><span class=muted>2 × $69 + (500 − 10) × $2</span></td><td><b>$4,295/mo</b><br><span class=muted>5 × $69 + (2,000 − 25) × $2</span></td></tr><tr><td><b>Zendesk Suite Team + committed AI</b></td><td><b>$211.50/mo</b><br><span class=muted>1 × $69 + (100 − 5) × $1.50</span></td><td><b>$873/mo</b><br><span class=muted>2 × $69 + (500 − 10) × $1.50</span></td><td><b>$3,307.50/mo</b><br><span class=muted>5 × $69 + (2,000 − 25) × $1.50</span></td></tr><tr><td><b>Re:amaze Basic + AI Agent</b></td><td><b>$109.75/mo</b><br><span class=muted>1 × $29 + (100 − 5) × $0.85</span></td><td><b>$474.50/mo</b><br><span class=muted>2 × $29 + (500 − 10) × $0.85</span></td><td><b>$1,823.75/mo</b><br><span class=muted>5 × $29 + (2,000 − 25) × $0.85</span></td></tr></tbody></table></div>",
+            "Here is the Essential math, which is also the plan used in our <a href='intercom-fin-pricing.html'>Intercom and Fin pricing breakdown</a>:",
+            "<ul><li><b>Small store:</b> 1 × $39 = $39. 100 × $0.99 = $99. Total <b>$138</b>.</li><li><b>Medium store:</b> 2 × $39 = $78. 500 × $0.99 = $495. Total <b>$573</b>.</li><li><b>Large store:</b> 5 × $39 = $195. 2,000 × $0.99 = $1,980. Total <b>$2,175</b>.</li></ul>",
+            "Fin is the larger part of the bill at every size. For the large store, $1,980 of $2,175 is Fin. If Fin records an outcome for every conversation instead of half, Essential costs $39 + (200 × $0.99) = <b>$237</b>, $78 + (1,000 × $0.99) = <b>$1,068</b> and $195 + (4,000 × $0.99) = <b>$4,155</b>."
+          ]
+        ],
+        [
+          "Intercom pricing 2026: Essential, Advanced and Expert plans",
+          [
+            "Monthly seat prices below are from the <a href='https://apps.shopify.com/fin' rel='nofollow noopener' target='_blank'>Intercom Shopify App Store listing</a>. Annual seat prices are from the <a href='https://www.intercom.com/pricing' rel='nofollow noopener' target='_blank'>Intercom pricing page</a>. Every plan charges the same $0.99 per Fin outcome.",
+            "<div class=tw><table class=plans><thead><tr><th>Plan</th><th>Monthly billing, per seat</th><th>Annual billing, per seat per month</th><th>Yearly cost per seat, billed annually</th><th>Notable inclusions</th></tr></thead><tbody><tr><td><b>Essential</b></td><td>$39</td><td>$29</td><td>$348</td><td>Messenger live chat, shared inbox and ticketing, public help center</td></tr><tr><td><b>Advanced</b></td><td>$99</td><td>$85</td><td>$1,020</td><td>Workflow automation, multiple team inboxes, round robin assignment, 20 free Lite seats</td></tr><tr><td><b>Expert</b></td><td>$139</td><td>$132</td><td>$1,584</td><td>Workload management, HIPAA support, SLAs, multibrand Messenger and help center, 50 free Lite seats</td></tr></tbody></table></div>",
+            "Intercom requires at least 1 Full seat. Full seats are paid and are for teammates who interact with customers. Lite seats are free on Advanced and Expert and only give limited access for internal collaboration.",
+            "<div><h3>How much does annual billing save on Intercom?</h3></div>",
+            "Annual billing only lowers the seat price in our model. On Essential, each seat saves $10 a month: $468 a year at the monthly price against $348 billed annually, a saving of <b>$120 per seat per year</b>. With the same Fin usage, annual Essential costs <b>$128</b>, <b>$553</b> and <b>$2,125</b> a month for our three stores.",
+            "The <a href='https://www.intercom.com/pricing' rel='nofollow noopener' target='_blank'>Intercom pricing page</a> also shows Essential at $19 per seat a month for new customers on annual billing, labelled \"New customers save 35%\". At that promotional price, the three stores would pay <b>$118</b>, <b>$533</b> and <b>$2,075</b> a month. The page does not say how long the promotion lasts, so we do not use it in the main table."
+          ]
+        ],
+        [
+          "What counts as a billable Intercom Fin outcome?",
+          [
+            "According to the <a href='https://www.intercom.com/pricing' rel='nofollow noopener' target='_blank'>Intercom pricing page</a>, Fin costs $0.99 per outcome. An outcome counts when:",
+            "<ul><li>A customer confirms their issue is resolved, or</li><li>The customer doesn't ask for more help after Fin responds, or</li><li>Fin completes a workflow (Procedure), including handoffs.</li></ul>",
+            "Elsewhere the same page says you pay nothing if Fin can't answer or fails to perform an action, or if the customer asks to speak to a human. Both statements are on the pricing page. A handoff is still listed in the definition of an outcome, so check your first invoice against the conversations your team received from Fin.",
+            "Intercom charges at most once per conversation, even if Fin takes multiple actions or answers multiple questions. If the conversation is later reopened, Intercom says the outcome is refunded. There is no separate overage rate: each additional Fin outcome costs $0.99. Intercom offers spending limits and alerts.",
+            "Fin Voice is priced separately at <b>$1.99 per voice outcome</b>. Our table assumes no voice conversations."
+          ]
+        ],
+        [
+          "How much does Intercom Fin cost with an existing helpdesk?",
+          [
+            "You can run Fin on another helpdesk, such as Zendesk, Salesforce or Freshdesk. The <a href='https://www.intercom.com/pricing' rel='nofollow noopener' target='_blank'>Intercom pricing page</a> says this costs $0.99 per outcome, with no seat costs and no setup, integration or platform fees. It adds that a minimum monthly commitment applies, giving 50 outcomes as an example.",
+            "The <a href='https://fin.ai/pricing' rel='nofollow noopener' target='_blank'>Fin pricing page</a> is more specific: a <b>$49/month minimum, which includes 50 outcomes</b>. Fifty outcomes at $0.99 would be $49.50. Neither difference affects our three stores, because each has at least 100 outcomes."
+          ]
+        ],
+        [
+          "How much do Intercom add-ons cost?",
+          [
+            "Add-ons are excluded from the comparison table. From the <a href='https://www.intercom.com/pricing' rel='nofollow noopener' target='_blank'>Intercom pricing page</a>:",
+            "<ul><li><b>Copilot:</b> $35 per agent a month billed monthly, or $29 per agent a month billed annually. Every agent gets 10 Copilot and 10 AI Auto-translation conversations free each month. Adding monthly Copilot for every seat costs $35, $70 and $175 a month for our three stores.</li><li><b>Pro:</b> from $100 per workspace a month, including analysis of 500 conversations a month and 6,000 credits. Additional credits cost $0.01 each.</li><li><b>Proactive Support Plus:</b> from $99 per workspace a month, including 500 messages a month. Additional messages are charged per unit.</li><li><b>Messaging channels:</b> WhatsApp, SMS, bulk email campaigns and phone usage are charged separately. Responding to customer emails is included.</li></ul>",
+            "If you install through Shopify, the <a href='https://apps.shopify.com/fin' rel='nofollow noopener' target='_blank'>Intercom Shopify App Store listing</a> says recurring and usage-based charges are billed every 30 days, and external charges may be billed by Intercom separately from your Shopify invoice."
+          ]
+        ],
+        [
+          "Is Intercom Fin cheaper than Zendesk or Re:amaze for Shopify?",
+          [
+            "<b>Intercom Fin vs Zendesk:</b> On the <a href='https://www.zendesk.com/pricing/' rel='nofollow noopener' target='_blank'>Zendesk pricing page</a>, Suite Team costs $69 per agent a month on monthly billing ($55 annual) and includes 5 automated resolutions per agent per month. Extra resolutions cost $2.00 each pay-as-you-go or $1.50 each if you commit to a volume. Intercom Essential costs $121, $545 and $2,120 less per month than Zendesk Suite Team with pay-as-you-go resolutions for our small, medium and large stores. Against Zendesk's committed rate, Zendesk is still more: $211.50, $873 and $3,307.50. Zendesk's cheaper Support Team plan is $25 per agent a month, but Zendesk describes its Support plans as starting with email-based customer support. See <a href='intercom-fin-vs-zendesk-pricing.html'>Intercom Fin vs Zendesk pricing</a>.",
+            "<b>Intercom Fin vs Re:amaze:</b> On the <a href='https://www.reamaze.com/pricing' rel='nofollow noopener' target='_blank'>Re:amaze pricing page</a>, Basic costs $29 per team member a month and includes 5 AI resolutions per user a month, then $0.85 per additional resolution. Pro is $49 per team member with 10 resolutions and Plus is $69 with 20. Basic is the lowest-cost option in our table: $109.75, $474.50 and $1,823.75 a month, which is $28.25, $98.50 and $351.25 less than Intercom Essential.",
+            "The three vendors define a billable AI resolution differently, so the same number of AI conversations may not produce the same count on each invoice. Compare the rest on <a href='shopify-ai-support-apps.html'>Shopify AI support apps</a> or enter your own volumes in the <a href='free-calculator.html'>free pricing calculator</a>."
+          ]
+        ],
+        [
+          "FAQ",
+          [
+            "<div class=faq><details><summary>How much does Intercom Fin cost per resolution in 2026?</summary><p>Fin costs $0.99 per outcome and $1.99 per Fin Voice outcome. Intercom charges at most once per conversation. On the Intercom helpdesk you also pay for seats, starting at $39 per seat a month on monthly billing or $29 on annual billing at list price. Prices checked 30 Dec 2026.</p></details><details><summary>Is Intercom free for Shopify stores?</summary><p>Intercom's pricing page and Shopify listing show a 14-day free trial. Intercom says no credit card is required and you only pay once you choose a plan and add payment details. The minimum paid setup on Intercom is 1 Full seat.</p></details><details><summary>Can I use Intercom Fin with Zendesk?</summary><p>Yes. Fin can run with an existing helpdesk including Zendesk, at $0.99 per outcome with no Intercom seat costs. The Fin pricing page lists a $49/month minimum that includes 50 outcomes. You still pay for your existing Zendesk subscription.</p></details></div>"
+          ]
+        ]
+      ],
+      "related": [
+        [
+          "intercom-fin-pricing.html",
+          "Intercom and Fin pricing: full plan breakdown and math"
+        ],
+        [
+          "intercom-fin-vs-zendesk-pricing.html",
+          "Intercom Fin vs Zendesk pricing side by side"
+        ],
+        [
+          "intercom-fin-alternatives.html",
+          "Intercom Fin alternatives for Shopify"
+        ],
+        [
+          "shopify-ai-support-apps.html",
+          "All Shopify AI support apps by real monthly cost"
+        ],
+        [
+          "free-calculator.html",
+          "Free Shopify app pricing calculator"
+        ]
+      ]
+    },
+    {
       "slug": "how-much-does-rebuy-cost",
       "date": "29 Dec 2026",
       "iso": "2026-12-29",
