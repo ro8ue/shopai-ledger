@@ -1152,9 +1152,101 @@
       "checked": "2026-12-29",
       "affiliate_url": null,
       "ai_short": "Per AI reply (flat plan allowances, no overage; we count 1.6 AI replies per conversation)"
+    },
+    {
+      "slug": "spur",
+      "name": "Spur",
+      "type": "AI support and sales chat (WhatsApp, Instagram, live chat)",
+      "model": "spur",
+      "summary": "AI agents and automations for WhatsApp, Instagram, Messenger and website live chat, with Shopify integration and handover to human agents. Each plan includes monthly AI credits.",
+      "ai_billing": "One AI credit per AI reply on WhatsApp, Instagram, Messenger or live chat. Each AI action, such as checking an order, uses one more credit, and so does reading an image. Searching the knowledge base and testing the agent are free. When credits run out, the AI stops replying until more are added, and the team answers new chats. Extra AI credits cost $12 per 1,000 credits, bought separately; bought credits never expire. WhatsApp message charges are separate and depend on country and message type.",
+      "plans": [
+        {
+          "name": "AI Start",
+          "monthly": 39,
+          "annual": 31.2,
+          "includes": "700 AI credits/mo, 1 AI agent, 2 user seats, 25 automation flows; 1 WhatsApp number, 1 Instagram, 1 Messenger and 1 live chat; $374.40 billed yearly"
+        },
+        {
+          "name": "AI Accelerate",
+          "monthly": 159,
+          "annual": 127.2,
+          "includes": "4,000 AI credits/mo, 2 AI agents, 5 user seats, 50 automation flows; 2 WhatsApp numbers, 2 Instagram, 2 Messenger and 2 live chat; $1,526.40 billed yearly"
+        },
+        {
+          "name": "AI Max",
+          "monthly": 499,
+          "annual": 399.2,
+          "includes": "15,000 AI credits/mo, 3 AI agents, 10 user seats, unlimited automation flows; 3 WhatsApp numbers, 3 Instagram, 3 Messenger and 3 live chat; dedicated account manager; $4,790.40 billed yearly"
+        }
+      ],
+      "params": {
+        "plans": [
+          [
+            "AI Start",
+            39,
+            700,
+            2
+          ],
+          [
+            "AI Accelerate",
+            159,
+            4000,
+            5
+          ],
+          [
+            "AI Max",
+            499,
+            15000,
+            10
+          ]
+        ],
+        "credit_pack": 1000,
+        "credit_pack_price": 12,
+        "bulk_discounts": [
+          [
+            10,
+            0.05
+          ],
+          [
+            5,
+            0.02
+          ]
+        ],
+        "extra_seat": 15,
+        "max_packs": 20
+      },
+      "free_alt": "Spur offers a 14-day free trial of AI Start with no credit card needed; its pricing page lists no permanent free plan. Shopify Inbox is free for basic chat.",
+      "pricing_url": "https://www.spurnow.com/en/pricing",
+      "site_url": "https://www.spurnow.com/en",
+      "shopify_url": null,
+      "unconfirmed": [
+        "Spur does not publish how many AI replies, AI actions or images a typical conversation uses. Our figures count one AI reply (1 credit) per conversation, with no AI actions or images.",
+        "Whether unused monthly AI credits carry over is not stated on Spur's pricing page; it says only that bought credits never expire.",
+        "WhatsApp message charges depend on the country and message type and are excluded from our estimates."
+      ],
+      "notes": "Listing requested by Spur's team; Spur is not an affiliate. We read every Spur price on https://www.spurnow.com/en/pricing. Our support stores have 200, 1,000 and 4,000 conversations a month and 1, 2 and 5 human seats. Spur bills per AI reply and per AI action, and does not publish an average number per conversation, so we count one AI reply (1 credit) for every conversation, following our rule for per-reply apps, and no AI actions or images. Conversations answered only by people would use no AI credits, while conversations with several AI replies would use more. Extra credits are bought in packs of 1,000 at $12 per pack, as shown in the calculator on Spur's pricing page. That calculator also shows bulk discounts on extra credits: 2% from 5,000 credits and 5% from 10,000 credits. We add these packs to each month's estimate and assume no leftover credits from earlier months. Extra user seats are $15 a month each. Estimates use USD monthly billing and exclude WhatsApp message charges and optional add-ons such as the email inbox ($29/mo). Yearly billing saves 20% on every plan: $31.20, $127.20 and $399.20 a month. AI Start has a 14-day free trial with no credit card.",
+      "sources": [
+        [
+          "Spur pricing page",
+          "https://www.spurnow.com/en/pricing"
+        ]
+      ],
+      "checked": "2026-12-30",
+      "affiliate_url": null,
+      "ai_short": "Per AI reply (1 credit), plus 1 credit per AI action or image; we count 1 AI reply per conversation"
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-30",
+      "title": "New support app: Spur",
+      "items": [
+        "Added Spur, an AI support and sales chat app for WhatsApp, Instagram, Messenger and live chat. Monthly plans: AI Start $39 (700 AI credits), AI Accelerate $159 (4,000) and AI Max $499 (15,000). Yearly billing: $31.20, $127.20 and $399.20 a month. Extra AI credits are $12 per 1,000; extra user seats are $15 a month.",
+        "Counting one AI reply (1 credit) per conversation and adding the seats each store needs: small store AI Start $39; medium store AI Start $51; large store AI Start $132. WhatsApp message charges are excluded. Listing requested by Spur's team. Source: https://www.spurnow.com/en/pricing, checked 30 Dec 2026.",
+        "The homepage now counts 32 apps we track."
+      ]
+    },
     {
       "date": "2026-12-30",
       "title": "New email and SMS category app: Emailwish",

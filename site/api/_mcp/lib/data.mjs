@@ -68,7 +68,10 @@ export const DISCLOSURE_TEXT = {
   founder_requested: "Listing disclosure: this app is listed on Stillprice at the request of its founder. Stillprice checked every number on the vendor's official pricing page itself.",
   team_requested: "Listing disclosure: listing requested by Emailwish's team. It is not an affiliate. Stillprice checked every number on the vendor's official pricing pages itself.",
 };
-export function disclosureFor(app) { return app.disclosure ? DISCLOSURE_TEXT[app.disclosure] : null; }
+export function disclosureFor(app) {
+  if (app.disclosure === "team_requested" && app.slug === "spur") return "Listing disclosure: listing requested by Spur's team. It is not an affiliate. Stillprice checked every number on the vendor's official pricing pages itself.";
+  return app.disclosure ? DISCLOSURE_TEXT[app.disclosure] : null;
+ }
 
 export function mechanicsFor(app) {
   if (app.category === "email_sms") {

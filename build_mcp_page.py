@@ -21,8 +21,8 @@ _mcp = json.loads(_sp.run(["node", "--input-type=module", "-e", _MCP_JS], cwd=R 
 assert not (_mcp["cmpErr"] or _mcp["estErr"] or _mcp["mvErr"])
 MCP_TOOLS = {t["name"]: t for t in _mcp["tools"]}
 assert list(MCP_TOOLS) == ["compare_shopify_apps", "estimate_app_cost", "get_recent_price_moves"]
-assert _mcp["apps"] == 31 and _mcp["counts"] == {"support": 16, "search_recs": 11, "email_sms": 4} and _mcp["moves"] == 16
-assert (len(A), len(SA)) == (16, 11)
+assert _mcp["apps"] == 32 and _mcp["counts"] == {"support": 17, "search_recs": 11, "email_sms": 4} and _mcp["moves"] == 16
+assert (len(A), len(SA)) == (17, 11)
 MCP_UPDATED = _mcp["updated"]
 _cmp = {a["slug"]: a["sample_bills_usd_per_month"] for a in _mcp["cmp"]["apps"]}
 _cmp_line = lambda slug: " / ".join(m(_cmp[slug][z]["monthly_usd"]) for z in ("small", "medium", "large"))
@@ -182,7 +182,7 @@ _BODY = (
  + "<h2 id=tools>Three tools, all read-only</h2><p>Every tool is annotated <code>readOnlyHint: true</code>. Nothing is written, stored or sent anywhere, and tool schemas below are read directly from the server.</p><div class=mcp-tools>" + "".join(_cards) + "</div>"
  + f"<h2 id=coverage-and-trust>Coverage &amp; trust</h2><p>The server answers from the same hand-verified dataset as the rest of Stillprice: {_mcp['apps']} apps ({_mcp['counts']['support']} AI support, {_mcp['counts']['search_recs']} search &amp; recommendations, {_mcp['counts']['email_sms']} email &amp; SMS), last checked {hd(MCP_UPDATED)}. Prices are monthly list prices in USD. If a vendor does not publish a price, the tools return &quot;not public&quot; and never a guess.</p>"
  + f"<div class=stats><div><b>{_mcp['apps']}</b><span>Apps, hand-checked</span></div><div><b>{_mcp['moves']}</b><span>Dated price moves since {hd(_mcp['started'])}</span></div><div><b>0</b><span>Affiliate links in tool responses</span></div><div><b>{hd(MCP_UPDATED)}</b><span>Data last checked</span></div></div>"
- + "<ul class=mcp-trust><li>No affiliate links are served by any tool. Gorgias, Searchanise and Omnisend are affiliate partners and Merrows, Aide and Dori are listed at their founders' request and Emailwish's listing was requested by Emailwish's team; those disclosures travel with every result that mentions them, and never change a price, a calculation or the ranking.</li>"
+ + "<ul class=mcp-trust><li>No affiliate links are served by any tool. Gorgias, Searchanise and Omnisend are affiliate partners and Merrows, Aide and Dori are listed at their founders' request and Emailwish's listing was requested by Emailwish's team;Spur's listing was requested by Spur's team; those disclosures travel with every result that mentions them, and never change a price, a calculation or the ranking.</li>"
  + "<li>Read-only, stateless and free: no sign-in, no session, no database.</li>"
  + f"<li>Listed in the Official MCP Registry as <code>{MCP_REGISTRY_ID}</code>, and on <a href='{MCP_GLAMA_URL}' rel='noopener'>Glama</a>, where you can browse the tools and check the connector's quality score.</li></ul>"
  + "<h2 id=keep-exploring>Keep exploring</h2><ul>"
