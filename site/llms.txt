@@ -130,6 +130,7 @@ Last updated: 2026-12-21
 - [Emailwish](https://stillprice.com/emailwish-pricing): Small $65, Medium $187, Large $709 (Email only, checked 2026-12-30). Large store is $1,229.50 if the contact limits on Emailwish's own pricing page apply. Listing requested by Emailwish's team.
 
 ## Latest Essays
+- [Dori is $29 for a small store and $429 for a large one](https://stillprice.com/essays-dori-is-29-for-a-small-store-and) (31 Dec 2026)
 - [Gemini 4 will charge 1.25x to cache prompts from 12 Jan](https://stillprice.com/essays-gemini-4-will-charge-125x-to-cache) (30 Dec 2026)
 - [Intercom Fin pricing 2026: Shopify costs at 200, 1,000 and 4,000 conversations](https://stillprice.com/essays-intercom-fin-pricing-2026) (30 Dec 2026)
 - [How much does Rebuy cost at 200, 1,000 and 4,000 Shopify orders?](https://stillprice.com/essays-how-much-does-rebuy-cost) (29 Dec 2026)
