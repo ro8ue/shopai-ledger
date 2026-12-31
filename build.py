@@ -786,7 +786,7 @@ for a in A:
     fa = f"<div class=box><b>Free Shopify alternative:</b> {e(a['free_alt'])} {'<a href=\"shopify-inbox-pricing.html\">See Shopify Inbox pricing</a>.' if a['model']!='free' else ''}</div>" if a.get("free_alt") else ""
     faq = [(f"How much does {nm} cost per month?", cost_sentence(nm, a, money, html=False) + (f" Our small store has {SIZES[0]['conv']} conversations a month." if a['est'][0]['total'] is not None else "") + f" Prices checked {hd(a['checked'])}."),
            (f"How does {nm} charge for AI?", a["ai_billing"])]
-    _cheap = [o for o in ordered if o is not a and o["model"] != "free" and o["est"][1]["total"] is not None][:1]
+    _cheap = [o for o in ordered if o["model"] != "free" and o["est"][1]["total"] is not None][:1]
     _alts = ("<a href='gorgias-alternatives.html'>compare Gorgias alternatives by real cost</a>" if a["slug"] == "gorgias"
              else "<a href='tidio-alternatives.html'>compare Tidio alternatives by real cost</a>" if a["slug"] == "tidio"
              else "see <a href='gorgias-alternatives.html'>all support apps by real cost</a>")
