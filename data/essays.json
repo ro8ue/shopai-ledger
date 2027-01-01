@@ -1,6 +1,98 @@
 {
   "essays": [
     {
+      "slug": "zipchat-vs-chatty-pricing-for-shopify",
+      "date": "1 Jan 2027",
+      "iso": "2027-01-01",
+      "kind": "Pricing guide",
+      "title": "Zipchat vs Chatty pricing for Shopify: costs at 200, 1,000 and 4,000 conversations",
+      "html_title": "Zipchat vs Chatty Pricing for Shopify | Stillprice",
+      "description": "Zipchat vs Chatty pricing for Shopify: at 200 monthly AI chats, Zipchat costs $80 and Chatty $59.99. See full bills for 1,000 and 4,000 conversations.",
+      "thesis": "Zipchat vs Chatty pricing for Shopify: at 200 AI conversations a month, Chatty costs $59.99 and Zipchat $80. At 1,000, the bills are $199 and $300. At 4,000, Zipchat is lower at $992 against Chatty's $1,399, assuming two Zipchat AI replies per conversation.",
+      "dek": "Two Shopify AI chat apps priced for three store sizes, counting extra conversations, extra replies and team seats.",
+      "checked": "1 Jan 2027",
+      "og": "essays-zipchat-vs-chatty-pricing-for-shopify-og-1200x630.png",
+      "conflict": "We have no affiliate deal with Zipchat or Chatty. Affiliate status never changes a verdict.",
+      "related": [
+        [
+          "shopify-ai-support-apps.html",
+          "All Shopify AI support apps by real monthly cost"
+        ],
+        [
+          "zipchat-pricing.html",
+          "Zipchat pricing: full plan breakdown and math"
+        ],
+        [
+          "tidio-vs-zipchat-pricing.html",
+          "Tidio vs Zipchat pricing"
+        ],
+        [
+          "free-calculator.html",
+          "Free Shopify app pricing calculator"
+        ]
+      ],
+      "sections": [
+        [
+          "_intro",
+          [
+            "<b>Zipchat vs Chatty pricing for Shopify</b>, checked 1 Jan 2027: at 200 AI conversations a month, Chatty costs <b>$59.99</b> and Zipchat costs <b>$80</b>. At 1,000 conversations, Chatty costs <b>$199</b> and Zipchat <b>$300</b>. At 4,000, Zipchat is lower: <b>$992</b> against Chatty's <b>$1,399</b>.",
+            "The Zipchat vs Chatty pricing for Shopify comparison below uses monthly billing and includes extra usage. Zipchat bills each AI reply, and these totals assume two replies per conversation.",
+            "Prices are in US dollars, excluding taxes. Sources: <a href='https://www.zipchat.ai/pricing' rel='nofollow noopener' target='_blank'>Zipchat pricing page</a>, <a href='https://apps.shopify.com/zipchat' rel='nofollow noopener' target='_blank'>Zipchat on the Shopify App Store</a>, <a href='https://chatty.net/pricing/' rel='nofollow noopener' target='_blank'>Chatty pricing page</a> and <a href='https://apps.shopify.com/chatty' rel='nofollow noopener' target='_blank'>Chatty on the Shopify App Store</a>."
+          ]
+        ],
+        [
+          "How much do Zipchat and Chatty cost for small, medium and large Shopify stores?",
+          [
+            "Our three store sizes are small (200 conversations a month, 1 seat), medium (1,000 conversations, 2 seats) and large (4,000 conversations, 5 seats). Every conversation here is handled by AI. For Zipchat, we assume each conversation gets <b>two AI replies</b>: 400, 2,000 and 8,000 replies a month. That is a Stillprice assumption. Zipchat's own plan cards give approximate conversation counts instead; Pro, for example, lists 3,000 replies as around 1,250 conversations.",
+            "Each cell shows the lowest monthly bill across the paid plans, including extra usage. We assume you buy extra Zipchat reply packs for that month and carry no unused usage over.",
+            "<div class=tw><table class=plans><thead><tr><th>Cheapest option</th><th>Small store<br><span class=muted>200 conversations, 1 seat</span></th><th>Medium store<br><span class=muted>1,000 conversations, 2 seats</span></th><th>Large store<br><span class=muted>4,000 conversations, 5 seats</span></th></tr></thead><tbody><tr><td><b>Chatty</b></td><td><b>$59.99/mo</b><br><span class=muted>Basic: $19.99 + 100 × $0.40</span></td><td><b>$199/mo</b><br><span class=muted>Plus: 1,000 used, all included</span></td><td><b>$1,399/mo</b><br><span class=muted>Plus: $199 + 3,000 × $0.40</span></td></tr><tr><td><b>Zipchat</b></td><td><b>$80/mo</b><br><span class=muted>Starter: 400 used, all included</span></td><td><b>$300/mo</b><br><span class=muted>Pro: 2,000 used, all included</span></td><td><b>$992/mo</b><br><span class=muted>Scale: $600 + 8 × $49</span></td></tr><tr><td><b>Lower bill</b></td><td>Chatty by $20.01</td><td>Chatty by $101</td><td>Zipchat by $407</td></tr></tbody></table></div>",
+            "<ul><li><b>Small store:</b> Chatty Basic covers 100 conversations. The other 100 cost 100 × $0.40 = $40, so $19.99 + $40 = <b>$59.99</b>. Zipchat Starter covers all 400 replies for <b>$80</b>.</li><li><b>Medium store:</b> Chatty Plus includes exactly 1,000 conversations for <b>$199</b>. Zipchat Pro includes 3,000 replies and covers 2,000 for <b>$300</b>.</li><li><b>Large store:</b> Chatty Plus charges for 4,000 − 1,000 = 3,000 extra conversations. $199 + 3,000 × $0.40 = $199 + $1,200 = <b>$1,399</b>. Zipchat Scale includes 6,000 replies. The other 2,000 need 8 packs of 250: $600 + 8 × $49 = $600 + $392 = <b>$992</b>.</li></ul>",
+            "Our separate <a href='zipchat-pricing.html'>Zipchat pricing</a> page uses the approximate conversation counts on Zipchat's plan cards. On that method the large store takes Scale Plus, at $1,200 a month on monthly billing or $960 a month billed annually. At two replies per conversation, Scale plus extra packs is $1,200 − $992 = <b>$208</b> less than Scale Plus on monthly billing. For another comparison, see <a href='tidio-vs-zipchat-pricing.html'>Tidio vs Zipchat pricing</a>. You can also compare <a href='shopify-ai-support-apps.html'>all Shopify AI support apps</a> or use the <a href='free-calculator.html'>free calculator</a>."
+          ]
+        ],
+        [
+          "What are the Zipchat and Chatty plans in 2027?",
+          [
+            "Zipchat displays annual prices first on its pricing page. The monthly column below is what its Monthly switch shows. Sources: <a href='https://www.zipchat.ai/pricing' rel='nofollow noopener' target='_blank'>Zipchat pricing page</a>, <a href='https://apps.shopify.com/zipchat' rel='nofollow noopener' target='_blank'>Zipchat on the Shopify App Store</a>, <a href='https://chatty.net/pricing/' rel='nofollow noopener' target='_blank'>Chatty pricing page</a>, <a href='https://apps.shopify.com/chatty' rel='nofollow noopener' target='_blank'>Chatty on the Shopify App Store</a>.",
+            "<div class=tw><table class=plans><thead><tr><th>Plan</th><th>Monthly billing</th><th>Annual billing, per month</th><th>Included each month</th><th>Extra usage</th></tr></thead><tbody><tr><td><b>Zipchat Free</b></td><td>$0</td><td>No annual plan listed</td><td>120 AI replies (around 50 conversations)</td><td>Not listed</td></tr><tr><td><b>Zipchat Starter</b></td><td>$80</td><td>$64 ($768/year)</td><td>750 AI replies (around 300 conversations)</td><td>$49 per 250 replies</td></tr><tr><td><b>Zipchat Pro</b></td><td>$300</td><td>$240 ($2,880/year)</td><td>3,000 AI replies (around 1,250 conversations)</td><td>$49 per 250 replies</td></tr><tr><td><b>Zipchat Scale</b></td><td>$600</td><td>$480 ($5,760/year)</td><td>6,000 AI replies (around 2,500 conversations)</td><td>$49 per 250 replies</td></tr><tr><td><b>Zipchat Scale Plus</b></td><td>$1,200</td><td>$960 ($11,520/year)</td><td>14,000 AI replies (around 6,000 conversations)</td><td>$49 per 500 replies</td></tr><tr><td><b>Zipchat Unlimited</b></td><td>Quoted from $2,100</td><td>Not listed</td><td>Unlimited AI replies</td><td>Unlimited included</td></tr><tr><td><b>Chatty Free</b></td><td>$0</td><td>No annual plan listed</td><td>50 AI conversations</td><td>No paid extras; free AI stops at 50</td></tr><tr><td><b>Chatty Basic</b></td><td>$19.99</td><td>$16.99 ($203.88/year)</td><td>100 AI conversations</td><td>$0.40 per extra AI conversation</td></tr><tr><td><b>Chatty Pro</b></td><td>$68.99</td><td>$58.99 ($707.88/year)</td><td>500 AI conversations</td><td>$0.40 per extra AI conversation</td></tr><tr><td><b>Chatty Plus</b></td><td>$199</td><td>$169.99 ($2,039.88/year)</td><td>1,000 AI conversations</td><td>$0.40 per extra AI conversation</td></tr></tbody></table></div>",
+            "<div><h3>Do Zipchat or Chatty charge per team member?</h3></div>",
+            "Zipchat includes unlimited team members on every paid plan. Chatty is priced per store: Free includes 1 team member, Basic 5, Pro 10 and Plus unlimited. Chatty Basic's 5 team members cover our small store's 1 seat, and Plus covers the medium and large stores. Neither app adds a seat fee in the comparison above."
+          ]
+        ],
+        [
+          "How do Zipchat and Chatty count AI usage?",
+          [
+            "According to the <a href='https://www.zipchat.ai/pricing' rel='nofollow noopener' target='_blank'>Zipchat pricing page</a>, a Zipchat reply is any response the AI sends, in the chat widget, email or a connected channel such as WhatsApp or Instagram. Each outbound AI message counts as one reply.",
+            "According to the <a href='https://chatty.net/pricing/' rel='nofollow noopener' target='_blank'>Chatty pricing page</a>, Chatty counts one AI conversation for one customer issue that its AI handles, however many messages the customer sends. Conversations answered only by your team do not use the AI allowance; human conversations are unlimited on every Chatty plan.",
+            "<div><h3>Does the number of AI replies change which app is cheaper?</h3></div>",
+            "<div class=tw><table class=plans><thead><tr><th>Usage assumption</th><th>Small store<br><span class=muted>200 conversations</span></th><th>Medium store<br><span class=muted>1,000 conversations</span></th><th>Large store<br><span class=muted>4,000 conversations</span></th></tr></thead><tbody><tr><td><b>Zipchat, 1 AI reply per conversation</b></td><td>$80/mo<br><span class=muted>Starter: 200 used, all included</span></td><td>$129/mo<br><span class=muted>Starter: $80 + 1 × $49</span></td><td>$496/mo<br><span class=muted>Pro: $300 + 4 × $49</span></td></tr><tr><td><b>Zipchat, 2 AI replies per conversation</b></td><td>$80/mo<br><span class=muted>Starter: 400 used, all included</span></td><td>$300/mo<br><span class=muted>Pro: 2,000 used, all included</span></td><td>$992/mo<br><span class=muted>Scale: $600 + 8 × $49</span></td></tr><tr><td><b>Zipchat, 3 AI replies per conversation</b></td><td>$80/mo<br><span class=muted>Starter: 600 used, all included</span></td><td>$300/mo<br><span class=muted>Pro: 3,000 used, all included</span></td><td>$1,200/mo<br><span class=muted>Scale Plus: 12,000 used, all included</span></td></tr><tr><td><b>Chatty</b></td><td>$59.99/mo</td><td>$199/mo</td><td>$1,399/mo</td></tr></tbody></table></div>",
+            "Chatty is the cheaper app for the small store in all three cases. For the medium store, it is cheaper at two or three replies. At one reply per conversation, Zipchat Starter with one extra pack costs the medium store $80 + $49 = <b>$129</b>, against Chatty's $199. The large store's Chatty bill stays at $1,399 because Chatty bills per conversation. Count the AI replies in your recent chats before choosing."
+          ]
+        ],
+        [
+          "What extra fees do Zipchat and Chatty have?",
+          [
+            "The <a href='https://www.zipchat.ai/pricing' rel='nofollow noopener' target='_blank'>Zipchat pricing page</a> says Zipchat currently charges only for its standard AI plans, and it lists extra reply packs separately. It also notes that Meta charges for sending the first message to a number in WhatsApp marketing campaigns. Zipchat gives the US rate as $0.02 per chat initiated. A campaign reaching 1,000 people costs 1,000 × $0.02 = <b>$20</b>.",
+            "Chatty Plus includes 700 translated conversations a month; Basic includes 50 and Pro 300. Each additional translated conversation costs $0.04. If our large store needs all 4,000 conversations translated, that is (4,000 − 700) × $0.04 = <b>$132</b>, bringing Chatty from $1,399 to <b>$1,531</b>. Chatty lets you set a spending limit for extra AI conversations. Both apps bill through Shopify when installed from the Shopify App Store, in USD every 30 days on monthly billing. Sources: <a href='https://chatty.net/pricing/' rel='nofollow noopener' target='_blank'>Chatty pricing page</a>, <a href='https://apps.shopify.com/chatty' rel='nofollow noopener' target='_blank'>Chatty on the Shopify App Store</a>, <a href='https://www.zipchat.ai/pricing' rel='nofollow noopener' target='_blank'>Zipchat pricing page</a>."
+          ]
+        ],
+        [
+          "How much does annual billing save on Zipchat and Chatty?",
+          [
+            "The yearly totals below add 12 months of extra usage to the annual plan price. We assume the published extra-usage rates are the same on annual billing, and we pick the annual plan with the lowest yearly total.",
+            "<div class=tw><table class=plans><thead><tr><th>Billing</th><th>Small store<br><span class=muted>200 conversations</span></th><th>Medium store<br><span class=muted>1,000 conversations</span></th><th>Large store<br><span class=muted>4,000 conversations</span></th></tr></thead><tbody><tr><td><b>Chatty, annual plan</b></td><td><b>$683.88/year</b><br><span class=muted>Basic: $203.88 + 12 × $40</span></td><td><b>$2,039.88/year</b><br><span class=muted>Plus: $2,039.88</span></td><td><b>$16,439.88/year</b><br><span class=muted>Plus: $2,039.88 + 12 × $1,200</span></td></tr><tr><td><b>Zipchat, annual plan</b></td><td><b>$768/year</b><br><span class=muted>Starter: $768</span></td><td><b>$2,880/year</b><br><span class=muted>Pro: $2,880</span></td><td><b>$10,464/year</b><br><span class=muted>Scale: $5,760 + 12 × $392</span></td></tr><tr><td><b>Chatty, 12 months of monthly billing</b></td><td>$719.88/year<br><span class=muted>12 × $59.99</span></td><td>$2,388/year<br><span class=muted>12 × $199</span></td><td>$16,788/year<br><span class=muted>12 × $1,399</span></td></tr><tr><td><b>Zipchat, 12 months of monthly billing</b></td><td>$960/year<br><span class=muted>12 × $80</span></td><td>$3,600/year<br><span class=muted>12 × $300</span></td><td>$11,904/year<br><span class=muted>12 × $992</span></td></tr></tbody></table></div>",
+            "Zipchat offers a 30-day money-back guarantee on the first payment. After that, unused months on an annual Zipchat plan are not refunded, according to the <a href='https://www.zipchat.ai/pricing' rel='nofollow noopener' target='_blank'>Zipchat pricing page</a>. Both apps offer a 7-day free trial on paid plans."
+          ]
+        ],
+        [
+          "FAQ",
+          [
+            "<div class=faq><details><summary>Do Zipchat and Chatty have free plans?</summary><p>Yes. <a href='https://apps.shopify.com/zipchat' rel='nofollow noopener' target='_blank'>Zipchat on the Shopify App Store</a> lists a free plan with 120 AI replies a month, around 50 conversations. <a href='https://apps.shopify.com/chatty' rel='nofollow noopener' target='_blank'>Chatty on the Shopify App Store</a> lists Chatty Free with 50 AI conversations a month and unlimited human conversations. Chatty Free does not bill for extra AI conversations; Chatty says it stops at 50.</p></details><details><summary>Which is cheaper for a large Shopify store, Zipchat or Chatty?</summary><p>At 4,000 AI conversations and two AI replies each, Zipchat Scale with 8 extra reply packs costs $992 a month. Chatty Plus with extra conversations costs $1,399 a month. At three AI replies per conversation, the lowest Zipchat bill is Scale Plus at $1,200, still below Chatty.</p></details><details><summary>Can I cancel Zipchat?</summary><p>Yes. The <a href='https://www.zipchat.ai/pricing' rel='nofollow noopener' target='_blank'>Zipchat pricing page</a> says there are no cancellation fees and access continues until the end of the current billing period. After the 30-day money-back period, unused months on an annual plan are not refunded.</p></details></div>"
+          ]
+        ]
+      ]
+    },
+    {
       "slug": "dori-is-29-for-a-small-store-and",
       "date": "31 Dec 2026",
       "iso": "2026-12-31",
