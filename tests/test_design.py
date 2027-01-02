@@ -606,7 +606,7 @@ class DesignTests(unittest.TestCase):
             self.assertIn('Stillprice', svg)
 
         app_pages = [p for p in sorted((ROOT / 'site').glob('*-pricing.html')) if '-vs-' not in p.name]
-        self.assertEqual(len(app_pages), 32)
+        self.assertEqual(len(app_pages), 33)
         for p in app_pages:
             slug = p.name[:-len('-pricing.html')]
             text = p.read_text()
@@ -701,8 +701,8 @@ class DesignTests(unittest.TestCase):
         app_pages = [p for p in htmls if p.name.endswith('-pricing.html') and '-vs-' not in p.name]
         vs_pages = [p for p in htmls if '-vs-' in p.name and p.name.endswith('-pricing.html')]
         alt_pages = [p for p in htmls if p.name.endswith('-alternatives.html')]
-        self.assertEqual(len(app_pages), 32)
-        self.assertEqual(len(vs_pages), 44)
+        self.assertEqual(len(app_pages), 33)
+        self.assertEqual(len(vs_pages), 45)
         self.assertEqual(len(alt_pages), 13)
 
         for p in app_pages + vs_pages + alt_pages:
@@ -798,11 +798,11 @@ class DesignTests(unittest.TestCase):
         text = self.read('price-index.html')
         # Quick Answer is plain HTML and carries the key December 2026 findings
         qa = re.search(r"<div class='box quick-answer'.*?</div>", text, re.S).group(0)
-        for needle in ('28.7x', '25.4x', '$0.20 to $2.00', '7 of the 32', '$19.99 to $79', '$149.99 to $299', '$525 to $899',
+        for needle in ('28.7x', '25.4x', '$0.20 to $2.00', '7 of the 33', '$19.99 to $79', '$149.99 to $299', '$525 to $899',
                        'Gorgias<sup>**</sup>', 'Merrows, Aide and Dori are listed at their founders'):
             self.assertIn(needle, qa)
         # three category tables: 15 support, 3 email and SMS, 11 search and recommendations
-        for tid, rows in (('support-table', 17), ('email-sms-table', 4), ('search-table', 11)):
+        for tid, rows in (('support-table', 18), ('email-sms-table', 4), ('search-table', 11)):
             body = re.search(r"<table class='cmp pi-table' id='%s'>.*?</table>" % tid, text, re.S).group(0)
             self.assertEqual(len(re.findall(r'<tr><td data-sort=', body)), rows, tid)
             self.assertGreaterEqual(len(re.findall(r"href='/[a-z0-9-]+-pricing'", body)), rows, tid)
@@ -863,7 +863,7 @@ class DesignTests(unittest.TestCase):
         # verified numbers, computed from the MCP server itself
         self.assertIn('$195 / $1,015 / $3,635', text); self.assertIn('$80 / $300 / $960', text)
         self.assertIn('$1,015/mo on the Pro plan', text); self.assertIn('$319 to $289', text)
-        self.assertIn('32 apps (17 AI support, 11 search &amp; recommendations, 4 email &amp; SMS)', text)
+        self.assertIn('33 apps (18 AI support, 11 search &amp; recommendations, 4 email &amp; SMS)', text)
         self.assertIn('<b>16</b><span>Dated price moves', text)
         # trust links
         for href in ('/methodology', '/price-index', '/price-moves', '/free-calculator'):
@@ -947,7 +947,7 @@ class VerifiedBadgePageTests(unittest.TestCase):
         for phrase in ('official public pricing page', 'weekly', 'same sample-store method', 'Free for any listed app', 'No pay-for-placement'):
             self.assertIn(phrase, vb)
         self.assertIn("<select id=vb-app", vb)
-        self.assertEqual(vb.count('<option value='), 32)
+        self.assertEqual(vb.count('<option value='), 33)
         self.assertIn('data-url="https://stillprice.com/zipchat-pricing"', vb)
         self.assertIn("<code class='badge-code'>", vb)
         self.assertIn('https://stillprice.com/zipchat-pricing', vb)

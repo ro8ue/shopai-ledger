@@ -19,6 +19,7 @@
           "_intro",
           [
             "Dori costs $29 a month for our small store, $89 for our medium store and $429 for our large store. For the small store, $29 is the lowest paid support bill we track. For the medium and large stores, it is not.",
+            "<b>Update, 2 Jan 2027:</b> We added <a href=\"/vosaire-pricing\">Vosaire</a> to the ledger. Assuming 2 AI replies for every conversation, Vosaire costs $15 a month for our small store (200 conversations), which is now the lowest paid support bill we track. Dori remains $29 for that store. Listing requested by Vosaire's team. Vosaire is not an affiliate.",
             "We added <a href=\"/dori-pricing\">Dori</a>, an AI shopping assistant and AI search app, to the ledger on 29 Dec. It has no seat fees and charges no fee on sales. What it counts is AI replies."
           ]
         ],
@@ -80,7 +81,7 @@
           "My verdict",
           [
             "Opinion, written by a person. The numbers come from the estimates on this site.",
-            "If your store is small and you want an AI shopping assistant with AI search in the same plan, Dori is the lowest paid bill on our ledger at $29. Price it again for the volume you expect in 2027. At our medium store, Aide is $50 a month less than Dori and Chatty is $110 more.",
+            "If your store is small and you want an AI shopping assistant with AI search in the same plan, Dori was the lowest paid bill on our ledger at $29 when this essay was published on 31 Dec 2026. Price it again for the volume you expect in 2027. At our medium store, Aide is $50 a month less than Dori and Chatty is $110 more.",
             "If you are reviewing your apps before January, export a month of chats and count the AI replies, then add the searches you expect an AI to answer. Divide the chat replies by the number of chats. That average, not your conversation count, decides which Dori plan you need.",
             "Dori’s paid plans start with a 14-day free trial, which is a chance to measure your own replies before paying. Stores that installed Dori before the AI reply plans keep their earlier conversation-based plan, so check which plan you are on.",
             "On Dori, one reply over the limit does not cost cents. It costs a pause or the next plan.",

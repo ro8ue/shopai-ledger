@@ -202,3 +202,19 @@ def spur(p, conv, seats, ai):
     o["math"] = list(o["math"]) + [f"Cheapest plan at this size: {o['plan']}, for {m(o['total'])}/mo in total"]
     return o
 MODELS["spur"] = spur
+def vosaire(p, conv, seats, ai):
+    # Shopify App Store plans are measured in AI replies. Vosaire publishes no average there;
+    # Stillprice assumes the AI answers every conversation with 2 replies.
+    ratio = p["replies_per_chat"]
+    replies = round(conv * ratio, 6)
+    c_txt = f"{conv:,}".removesuffix(".0") if isinstance(conv, float) and conv.is_integer() else f"{conv:,}"
+    r_txt = f"{replies:,}".removesuffix(".0") if isinstance(replies, float) and replies.is_integer() else f"{replies:,}"
+    lead = f"{c_txt} conversations × {ratio} AI replies per conversation (Stillprice assumption for every conversation) = {r_txt} AI replies"
+    for name, price, included in p["plans"]:
+        if replies <= included:
+            return dict(total=price, plan=name, math=[lead,
+                f"{r_txt} AI replies fits {name} ({included:,} AI replies/mo included) → {m(price)}/mo (monthly billing, plan price only)"])
+    top = p["plans"][-1]
+    return dict(total=None, plan="Above published plans", math=[
+        f"{lead}, above {top[0]} ({top[2]:,} AI replies/mo). Price not confirmed, check site."])
+MODELS["vosaire"] = vosaire

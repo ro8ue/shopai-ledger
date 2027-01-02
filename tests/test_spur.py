@@ -53,7 +53,7 @@ class SpurTests(unittest.TestCase):
             for slug in ('spur-pricing', 'gorgias-vs-spur-pricing'):
                 self.assertIn('https://stillprice.com/' + slug, self.read(name))
         self.assertRegex(self.read('shopify-ai-support-apps.html'), r'spur-pricing')
-        self.assertIn('<b>32</b><span>Apps tracked</span>', self.read('index.html'))
+        self.assertIn('<b>33</b><span>Apps tracked</span>', self.read('index.html'))
 
     def test_browser_calculator(self):
         script = r'''

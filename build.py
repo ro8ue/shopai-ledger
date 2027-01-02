@@ -213,6 +213,8 @@ def disclosure_note(fn, rest):
         out.append("Listing requested by Emailwish's team. Emailwish is not an affiliate. We check every number on its official pricing pages ourselves.")
     if re.search(r"\bSpur\b", txt, re.I) and "Listing requested by Spur's team" not in txt:
         out.append("Listing requested by Spur's team. Spur is not an affiliate. We check every number on its official pricing pages ourselves.")
+    if re.search(r"\bVosaire\b", txt, re.I) and "Listing requested by Vosaire's team" not in txt:
+        out.append("Listing requested by Vosaire's team. Vosaire is not an affiliate. We check every number on its official pricing pages ourselves.")
     return "".join(f"<p class=muted><b>Disclosure:</b> {o}</p>" for o in out)
 
 def page(fn, title, desc, body, head="", footer_checked=None, og_image=None):
@@ -239,6 +241,22 @@ def page(fn, title, desc, body, head="", footer_checked=None, og_image=None):
             rest += "<p class=muted><b>Disclosure:</b> Listing requested by Emailwish's team. Emailwish is not an affiliate.</p>"
         if re.search(r"\bSpur\b", re.sub(r"<script.*?<\/script>", " ", hero + rest + rel_nav, flags=re.S), re.I) and "Spur's team" not in _ewtxt:
             rest += "<p class=muted><b>Disclosure:</b> Listing requested by Spur's team. Spur is not an affiliate.</p>"
+        if re.search(r"\bVosaire\b", re.sub(r"<script.*?<\/script>", " ", hero + rest + rel_nav, flags=re.S), re.I) and "Vosaire's team" not in _ewtxt:
+            rest += "<p class=muted><b>Disclosure:</b> Listing requested by Vosaire's team. Vosaire is not an affiliate.</p>"
+    if fn == "vosaire-pricing.html":
+        _vt = html.unescape(re.sub(r"<[^>]+>", " ", hero + rest + rel_nav))
+        _vd = []
+        if re.search(r"\bGorgias\b", _vt):
+            _vd.append("Gorgias is an affiliate partner of Stillprice.")
+        if re.search(r"\bSearchanise\b", _vt):
+            _vd.append("Searchanise is an affiliate partner of Stillprice.")
+        if re.search(r"\bOmnisend\b", _vt):
+            _vd.append("Omnisend is an affiliate partner of Stillprice.")
+        _vf = [n for n in ("Merrows", "Aide", "Dori") if re.search(rf"\b{n}\b", _vt)]
+        if _vf:
+            _vd.append((", ".join(_vf[:-1]) + " and " + _vf[-1] if len(_vf) > 1 else _vf[0]) + " " + ("are listed at their founders' request." if len(_vf) > 1 else "is listed at its founder's request."))
+        if _vd:
+            rest += "<p class=muted><b>Disclosure:</b> " + " ".join(_vd) + "</p>"
     if rel_nav:
         rest = rest + rel_nav
     if fn != "index.html":
@@ -311,7 +329,7 @@ def cost_sentence(nm, a, fmt, html=True, billing=True):  # shared "costs X a mon
     if billing and a.get("ai_short"): out += f" How it bills: {E_(a['ai_short'])}."
     return out
 def _lc(t): return t[0].lower() + t[1:] if t.startswith(("On our", "We do not")) else t
-COMPS = [("gorgias", "tidio"), ("gorgias", "intercom-fin"), ("zendesk", "gorgias"), ("intercom-fin", "zendesk"), ("tidio", "shopify-inbox"), ("gorgias", "richpanel"), ("gorgias", "reamaze"), ("gorgias", "freshdesk"), ("richpanel", "reamaze"), ("gorgias", "chatty"), ("gorgias", "zipchat"), ("gorgias", "aide"), ("gorgias", "merrows"), ("gorgias", "dori"), ("gorgias", "spur"), ("tidio", "chatty"), ("tidio", "reamaze"), ("zendesk", "freshdesk"),
+COMPS = [("gorgias", "tidio"), ("gorgias", "intercom-fin"), ("zendesk", "gorgias"), ("intercom-fin", "zendesk"), ("tidio", "shopify-inbox"), ("gorgias", "richpanel"), ("gorgias", "reamaze"), ("gorgias", "freshdesk"), ("richpanel", "reamaze"), ("gorgias", "chatty"), ("gorgias", "zipchat"), ("gorgias", "aide"), ("gorgias", "merrows"), ("gorgias", "dori"), ("gorgias", "spur"), ("gorgias", "vosaire"), ("tidio", "chatty"), ("tidio", "reamaze"), ("zendesk", "freshdesk"),
          ("gorgias", "shopify-inbox"), ("gorgias", "hubspot-service-hub"), ("tidio", "intercom-fin"), ("tidio", "zipchat"), ("zendesk", "hubspot-service-hub"), ("zendesk", "richpanel")]
 ALTS = ["gorgias", "tidio", "zendesk", "intercom-fin"]
 def vs_btns(*apps):  # official pricing links stay clean; affiliate is a separate labelled rel=sponsored button
@@ -724,7 +742,7 @@ HL = sorted([a for a in A if a["est"][1]["total"] is not None], key=sortkey)[:7]
 _hmx = max(x["est"][1]["total"] for x in HL) or 1
 hero_ledger = (f"<aside class=ledger aria-label='Cheapest seven support apps by medium-store cost'><header><span>{SIZES[1]['label']} · {SIZES[1]['conv']:,} conversations/mo</span><span>Est. / mo</span></header><ol>"
   + "".join(f"<li><span>{i+1:02d}</span>{e(short(x))}<b>{money(x['est'][1])}</b><i style='--w:{max(2, round(x['est'][1]['total'] / _hmx * 100))}%'></i></li>" for i, x in enumerate(HL))
-  + f"</ol><footer>AI resolves {int(RATE*100)}% of conversations. <a href='{SUPPORT}'>See all {len(A)} support apps →</a><br>Listing requested by Spur's team. Spur is not an affiliate.</footer></aside>")
+  + f"</ol><footer>AI resolves {int(RATE*100)}% of conversations. <a href='{SUPPORT}'>See all {len(A)} support apps →</a><br>Listing requested by Spur's team. Spur is not an affiliate.<br>Listing requested by Vosaire's team. Vosaire is not an affiliate.</footer></aside>")
 comp_links = "".join(f"<li><a href='{cslug(x,y)}'>{e(short(BY[x]))} vs {e(short(BY[y]))} pricing</a></li>" for x, y in COMPS)
 page("index.html", "Stillprice: Real Monthly Cost of Shopify AI Apps (2026)",
  f"Real monthly cost of {len(A)} AI support apps (Gorgias, Tidio, Intercom Fin, Zendesk…), {len(SA)} search & recommendation apps (Searchanise, Boost, Doofinder, Rebuy…) and 4 email & SMS apps (Klaviyo, Omnisend, Postscript, Emailwish) for Shopify at three store sizes, with the math and dated sources.",
@@ -791,6 +809,7 @@ for a in A:
              else "<a href='tidio-alternatives.html'>compare Tidio alternatives by real cost</a>" if a["slug"] == "tidio"
              else "see <a href='gorgias-alternatives.html'>all support apps by real cost</a>")
     qa = ("<div class='box quick-answer' role='region' aria-label='Quick answer'><b>Short answer:</b> " + _lc(cost_sentence(nm, a, money)) + " "
+          + ("These Shopify prices come from Vosaire's Shopify App Store listing. We assume the AI answers every conversation and sends 2 AI replies per conversation, on monthly billing. " if a["slug"] == "vosaire" else "")
           + (f"For a medium store, the lowest priced paid support app we track is <a href='{_cheap[0]['slug']}-pricing.html'>{e(short(_cheap[0]))}</a> at {money(_cheap[0]['est'][1])}. " if _cheap else "")
           + f"Run your own volume through the <a href='free-calculator.html'>free calculator</a>, or {_alts}.</div>")
     faq.append((f"Is {nm} worth it?", (f"It depends on volume. At {money(a['est'][1])} a month for a medium store on our assumptions, compare it with" if a['est'][1]['total'] is not None else "It depends on volume. The medium-store bill is not public, so compare the published plans with") + f" the other {len(A)-1} support apps we track and check what your own conversation count would cost."))
@@ -836,14 +855,19 @@ for x, y in COMPS:
         *[(f"{s['label']} ({s['conv']:,} conv)", f"<b>{money(oa)}</b><br><span class=muted>{e(oa['plan'])}</span>", f"<b>{money(ob)}</b><br><span class=muted>{e(ob['plan'])}</span>") for s, oa, ob in zip(SIZES, a["est"], b["est"])],
         ("Free Shopify alternative", e(a.get("free_alt") or "n/a"), e(b.get("free_alt") or "n/a")), ("Checked", a["checked"], b["checked"]),
         ("Details", f"<a href='{x}-pricing.html'>{e(na)} pricing & math</a>", f"<a href='{y}-pricing.html'>{e(nb)} pricing & math</a>")])
+    if "vosaire" in (x, y):
+        lines.append("<li>Vosaire: Shopify App Store monthly plans, assuming the AI answers every conversation and sends 2 AI replies per conversation (Stillprice assumption): 400, 2,000 and 8,000 AI replies for 200, 1,000 and 4,000 conversations.</li>")
+    _v_checked = hd(S['updated'])
+    if 'vosaire' in (x, y):
+        _v_checked = hd(a['checked']) + ' for ' + na + ' and ' + hd(b['checked']) + ' for ' + nb
     _alt = "gorgias" if "gorgias" in (x, y) else next((q for q in (x, y) if q in ALTS), "gorgias")
-    _faq = [(f"Is {na} or {nb} cheaper for a Shopify store?", plain("".join(lines)) + f" Prices checked {hd(S['updated'])}."),
+    _faq = [(f"Is {na} or {nb} cheaper for a Shopify store?", plain("".join(lines)) + f" Prices checked {_v_checked}."),
             (f"How does {na} bill for AI?", f"{na}: " + (a.get("ai_short") or a["ai_billing"])), (f"How does {nb} bill for AI?", f"{nb}: " + (b.get("ai_short") or b["ai_billing"]))]
     _pub = published_note(na, a, nb, b, [s_["label"] for s_ in SIZES], [o["total"] for o in a["est"]], [o["total"] for o in b["est"]])
     _t = f"{na} vs {nb} Pricing 2026: Which Costs Less for a Shopify Store? | Stillprice"
     _d = f"{na} vs {nb}: how each bills for AI, and the estimated monthly cost for small, medium and large Shopify stores side by side. Prices checked {S['updated']}."
     page(cslug(x, y), _t, _d,
-     f"<h1>{e(na)} vs {e(nb)} pricing</h1><p class=lead>How {e(na)} and {e(nb)} bill for AI, and what each would cost the same Shopify store, using official prices checked {hd(S['updated'])}.</p>{HERO_END}<div class='box quick-answer' role='region' aria-label='Quick answer'><b>Short answer:</b><ul>{''.join(lines)}</ul>Try your own numbers in the <a href='free-calculator.html'>free calculator</a>, or <a href='{_alt}-alternatives.html'>compare {e(short(BY[_alt]))} alternatives by real cost</a>.</div>{sizes_html}"
+     f"<h1>{e(na)} vs {e(nb)} pricing</h1><p class=lead>How {e(na)} and {e(nb)} bill for AI, and what each would cost the same Shopify store, using official prices checked {_v_checked}.</p>{HERO_END}<div class='box quick-answer' role='region' aria-label='Quick answer'><b>Short answer:</b><ul>{''.join(lines)}</ul>Try your own numbers in the <a href='free-calculator.html'>free calculator</a>, or <a href='{_alt}-alternatives.html'>compare {e(short(BY[_alt]))} alternatives by real cost</a>.</div>{sizes_html}"
      f"<div class=tw><table class=vs><thead><tr><th scope=col>Metric</th><th scope=col>{e(na)}</th><th scope=col>{e(nb)}</th></tr></thead><tbody>{rows}</tbody></table></div><h2>Bottom line on cost</h2><ul>{''.join(lines)}</ul>{_pub}" + vs_btns({**a, "_n": na}, {**b, "_n": nb}) +
      "<p class=muted>Cost is only one factor. Features, channels, integrations and AI quality differ, and your real volume and resolution rate will move these numbers. See the full math on each app's page.</p>" + faq_html(_faq) + NEWS,
      head=ld(webpage(cslug(x, y), _t, _d, S["updated"]), crumbs(("Stillprice", "index.html"), ("Support apps", SUPPORT), (f"{na} vs {nb} pricing", cslug(x, y)))) + faq_ld(_faq))
@@ -1156,7 +1180,7 @@ page("methodology.html", "How We Calculate Shopify AI App Costs | Stillprice", "
 <li>Each app shows the date we checked it and links the source. If a number isn't published, we say <b>"Not public / check site"</b> instead of guessing.</li><li>We re-check weekly and log changes on the <a href="changelog.html">change log</a>.</li></ul></div>
 <div class=box><h2 style="margin-top:0">Support apps: store sizes</h2>{sizes_html}<p>For support apps we size stores by <b>support conversations per month</b>, not orders, because conversations are what these apps bill. Seats are the number of human agents paying for a seat.</p></div>
 <div class=box><h2 style="margin-top:0">Assumptions</h2><ul><li><b>AI resolves {int(RATE*100)}% of conversations.</b> Vendors advertise 50–75%+; your rate may be higher or lower, and the cost scales with it.</li>
-<li><b>Per-resolution apps</b> (Zendesk, Intercom Fin, HubSpot, Re:amaze) are charged for the resolved {int(RATE*100)}%.</li><li><b>Per-interaction apps</b> (Gorgias): Gorgias plans come with a block of automated interactions. Each one past the block costs $1.50. We count the resolved {int(RATE*100)}% as interactions.</li><li><b>Per-conversation, per-session or per-reply apps</b> (Tidio Lyro, Richpanel, Freshdesk, Zipchat) are charged for every conversation the AI touches, which we assume is all of them.</li><li><b>Merrows</b> bills one credit per chat or email conversation the AI resolves or hands to a person. We assume every conversation is billed, count chat and email only, and pick the cheapest plan once extra credits ($0.45, $0.38 or $0.32 each) are added.</li><li><b>Chatty</b> plans include an AI conversation allowance. Each extra AI conversation is $0.40. We count every conversation as an AI conversation and pick the cheapest plan once extras are added.</li><li><b>Dori</b> bills per AI reply, not per conversation, and has no overage. We do not count one conversation as one AI reply. Dori's pricing page says its average is 1.6 AI replies per chat, so we count 1.6 AI replies per support conversation and pick the cheapest flat plan whose AI reply allowance fits. AI-answered searches also use AI replies and are not included.</li><li><b>Spur</b> bills 1 AI credit per AI reply and 1 more for each AI action or image read. Spur does not publish an average per conversation, so, as with other per-reply apps, we count 1 AI reply for every conversation and no AI actions or images. Extra credits are bought in packs of 1,000 at $12, with the bulk discounts shown in Spur's calculator. We add extra user seats at $15 a month where needed and pick the cheapest plan. WhatsApp message charges are excluded.</li>
+<li><b>Per-resolution apps</b> (Zendesk, Intercom Fin, HubSpot, Re:amaze) are charged for the resolved {int(RATE*100)}%.</li><li><b>Per-interaction apps</b> (Gorgias): Gorgias plans come with a block of automated interactions. Each one past the block costs $1.50. We count the resolved {int(RATE*100)}% as interactions.</li><li><b>Per-conversation, per-session or per-reply apps</b> (Tidio Lyro, Richpanel, Freshdesk, Zipchat) are charged for every conversation the AI touches, which we assume is all of them.</li><li><b>Merrows</b> bills one credit per chat or email conversation the AI resolves or hands to a person. We assume every conversation is billed, count chat and email only, and pick the cheapest plan once extra credits ($0.45, $0.38 or $0.32 each) are added.</li><li><b>Chatty</b> plans include an AI conversation allowance. Each extra AI conversation is $0.40. We count every conversation as an AI conversation and pick the cheapest plan once extras are added.</li><li><b>Dori</b> bills per AI reply, not per conversation, and has no overage. We do not count one conversation as one AI reply. Dori's pricing page says its average is 1.6 AI replies per chat, so we count 1.6 AI replies per support conversation and pick the cheapest flat plan whose AI reply allowance fits. AI-answered searches also use AI replies and are not included.</li><li><b>Spur</b> bills 1 AI credit per AI reply and 1 more for each AI action or image read. Spur does not publish an average per conversation, so, as with other per-reply apps, we count 1 AI reply for every conversation and no AI actions or images. Extra credits are bought in packs of 1,000 at $12, with the bulk discounts shown in Spur's calculator. We add extra user seats at $15 a month where needed and pick the cheapest plan. WhatsApp message charges are excluded.</li><li><b>Vosaire</b> bills per AI reply. Vosaire told us that each AI answer counts as one reply and a conversation usually uses more than one. Its Shopify App Store listing publishes no average, so we assume 2 AI replies for every conversation and pick the cheapest plan that fits. This is a Stillprice assumption, independent of the 50% AI resolution rate used for other apps. Only the Shopify App Store prices are used.</li>
 <li>Included allowances (e.g. 5 resolutions per agent, 3,000 HubSpot credits) are subtracted first.</li><li>We use <b>monthly-billing</b> prices where published; where only annual prices are public we say so. We pick the cheapest published plan that fits the size.</li>
 <li>Excluded: taxes, SMS/voice/WhatsApp fees, optional add-ons (Copilot etc.), one-time fees (shown separately) and negotiated discounts.</li></ul></div>
 <div class=box id=search><h2 style="margin-top:0">Search & recommendation apps: store sizes</h2>{ssizes_html}<p>These apps bill on different things, so each store size is described by every unit a vendor bills on: <b>active products</b> (Searchanise), <b>monthly sessions</b>, meaning all store visits (Fast Simon), <b>search requests</b> (Doofinder, Algolia), <b>orders per month</b> (Wiser, Rebuy) and <b>monthly online revenue/GMV</b> (Boost, LimeSpot, Nosto).</p>
@@ -1177,6 +1201,7 @@ page("disclosure.html", "Affiliate Disclosure | Stillprice", "How Stillprice mak
  """<h1>Affiliate disclosure</h1><!--/hero--><div class=box><p><b>Stillprice earns a commission from some apps.</b> If you sign up through a link labelled "affiliate link", the app maker may pay us, at no extra cost to you. Every "official pricing" link still goes straight to the vendor with no affiliate code added. We do count clicks on outbound vendor buttons, use of the calculators and price-alert signups, using cookieless analytics (Vercel Web Analytics and Umami). The price-alert box stores only the email address you type, the app or page you signed up from, and the date.</p>
 <p>Apps we're currently an affiliate of: Gorgias (since 18 Oct 2026), Searchanise (since 24 Oct 2026) and Omnisend (since 22 Dec 2026). This list is updated whenever that changes. Affiliate status never changes the prices we show, the math, or the sort order (always by estimated cost).</p>
 <p>Listing requested by Spur's team. Spur is not an affiliate. We read every Spur price on Spur's own pricing page.</p>
+<p>Listing requested by Vosaire's team. Vosaire is not an affiliate. We read every Vosaire price on its Shopify App Store listing.</p>
 <p>We may also offer clearly-labelled sponsored placements, such as the Founding Verified Sponsor slot on <a href="advertise.html">Advertise</a>. Sponsored content is always marked "Sponsor" or "Sponsored" and never changes an app's prices, math, verdicts, or sort order. Current sponsors: none yet. Any sponsor will be named on this page.</p></div>""")
 
 # ---- privacy and terms (marketplace and directory listings need both URLs)
@@ -1261,7 +1286,7 @@ page("free-calculator.html", _fct, _fcd,
 <p class=muted style="font-size:14px">Substack opens in a new tab to confirm your subscription. We never see or share your email beyond that.</p></div>
 <div id=c-full><h2>Every app, cheapest first</h2><p class=muted>Tap an app to see the math. List prices, monthly billing unless noted. Prices checked by hand {_asof}. Not public means the vendor does not publish a price at that size.</p><div id=c-rows class=crows></div>
 <p style="margin-top:18px"><a class="btn light" href="downloads/Stillprice-AI-Support-Cost-Calculator-LITE.xlsx" data-umami-event="lite-download" download>Download the spreadsheet <span class=arr>→</span></a></p></div>
-<p class=muted>Assumes every AI touched conversation is billed (resolution based apps may bill less). Taxes, setup and add-ons not included. Dori bills per AI reply, so its row counts 1.6 AI replies per conversation (Dori's published average), not one reply per conversation; open its row to see the math. Spur bills 1 AI credit per AI reply; its row counts 1 AI reply per conversation, plus any extra user seats, and excludes AI actions, images and WhatsApp message charges. See <a href="methodology.html">how we calculate</a>. Comparing email &amp; SMS? Try the <a href="klaviyo-cost-calculator.html">Klaviyo cost calculator</a>.</p>
+<p class=muted>Assumes every AI touched conversation is billed (resolution based apps may bill less). Taxes, setup and add-ons not included. Dori bills per AI reply, so its row counts 1.6 AI replies per conversation (Dori's published average), not one reply per conversation; open its row to see the math. Spur bills 1 AI credit per AI reply; its row counts 1 AI reply per conversation, plus any extra user seats, and excludes AI actions, images and WhatsApp message charges. Vosaire bills per AI reply; its row assumes 2 AI replies for every conversation, regardless of the AI resolution percentage. See <a href="methodology.html">how we calculate</a>. Comparing email &amp; SMS? Try the <a href="klaviyo-cost-calculator.html">Klaviyo cost calculator</a>.</p>
 <script>window.SP_APPS={json.dumps(_capps)};</script><script src="receipt.js" defer></script><script src="calc.js" defer></script>
 """ + NEWS,
  head=ld({"@context": "https://schema.org", "@type": "WebApplication", "name": "Stillprice AI Support Cost Calculator", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": curl("free-calculator.html"), "description": _fcd, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Stillprice", "url": S["base_url"] + "/"}}, crumbs(("Stillprice", "index.html"), ("Free calculator", "free-calculator.html"))))
@@ -1294,7 +1319,7 @@ for _p in sorted(O.glob("*-pricing.html")):
     if _m and _n:
         _vb_apps.append((_m.group(1), _n.group(1)))
 _vb_apps.sort(key=lambda x: html.unescape(x[1]).lower())
-assert len(_vb_apps) == 32, len(_vb_apps)
+assert len(_vb_apps) == 33, len(_vb_apps)
 _vb_dark = S["base_url"] + "/badges/pricing-verified.svg"
 _vb_light = S["base_url"] + "/badges/pricing-verified-light.svg"
 def _vb_snip(slug, src):
@@ -1357,6 +1382,7 @@ _llms = [
     "- Merrows, Aide and Dori were listed at their founders' request and are not affiliates.",
     "- Emailwish listing requested by Emailwish's team. Emailwish is not an affiliate.",
     "- Listing requested by Spur's team. Spur is not an affiliate.",
+    "- Listing requested by Vosaire's team. Vosaire is not an affiliate.",
     "- Unpublished prices are marked 'Not public' rather than estimated.",
     "",
     "## Key Hubs & Calculators",
@@ -1368,7 +1394,7 @@ _llms = [
     f"- [Klaviyo Cost Calculator]({S['base_url']}/klaviyo-cost-calculator): Interactive calculator for Klaviyo vs Omnisend vs Postscript",
     f"- [Essays & The Ledger]({S['base_url']}/essays): Deep-dive pricing analyses and newsletter archive",
     f"- [Price Moves]({S['base_url']}/price-moves): Dated log of verified vendor price changes",
-    f"- [Shopify App Price Index (December 2026)]({S['base_url']}/price-index): Real small, medium and large monthly bills for all 32 tracked Shopify AI apps, free to cite",
+    f"- [Shopify App Price Index (December 2026)]({S['base_url']}/price-index): Real small, medium and large monthly bills for all 33 tracked Shopify AI apps, free to cite",
     f"- [Stillprice MCP Server]({S['base_url']}/mcp): Free, read-only MCP server (endpoint {S['base_url']}/api/mcp, no API key) with verified pricing for {len(A)+len(SA)+4} Shopify apps; connect Claude, Cursor, ChatGPT or any MCP client",
     f"- [Methodology]({S['base_url']}/methodology): Store sizes, assumptions, and formulas",
     f"- [Disclosure]({S['base_url']}/disclosure): Affiliate and editorial independence policy",
@@ -1401,7 +1427,7 @@ _llms[_ix:_ix] = (["## Comparison Pages (head-to-head monthly cost at three stor
     + [f"- [{sshort(SBY[x])} vs {sshort(SBY[y])} pricing]({S['base_url']}/{cslug(x, y)[:-5]})" for x, y in SCOMPS]
     + [f"- [{ENAME[x]} vs {ENAME[y]} pricing]({S['base_url']}/{ecs(x, y)[:-5]})" for x, y in ECOMPS] + [""])
 for _a in ordered:
-    _llms.append(f"- [{_a['name']}]({S['base_url']}/{_a['slug']}-pricing): Small {money(_a['est'][0])}, Medium {money(_a['est'][1])}, Large {money(_a['est'][2])} (checked {_a['checked']})" + (" Listing requested by Spur's team. Spur is not an affiliate." if _a['slug'] == "spur" else ""))
+    _llms.append(f"- [{_a['name']}]({S['base_url']}/{_a['slug']}-pricing): Small {money(_a['est'][0])}, Medium {money(_a['est'][1])}, Large {money(_a['est'][2])} (checked {_a['checked']})" + (" Listing requested by Spur's team. Spur is not an affiliate." if _a['slug'] == "spur" else (" Listing requested by Vosaire's team. Vosaire is not an affiliate. Assumes 2 AI replies for every conversation." if _a['slug'] == "vosaire" else "")))
 _llms += ["", "## AI Search & Recommendation Apps (Small / Medium / Large store)"]
 for _a in sordered:
     _llms.append(f"- [{_a['name']}]({S['base_url']}/{_a['slug']}-pricing): Small {smoney(_a['est'][0])}, Medium {smoney(_a['est'][1])}, Large {smoney(_a['est'][2])} (checked {_a['checked']})")
