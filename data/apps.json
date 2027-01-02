@@ -1241,8 +1241,8 @@
       "name": "Vosaire",
       "type": "AI chatbot + helpdesk (store chat, WhatsApp, email)",
       "model": "vosaire",
-      "summary": "AI agent for Shopify stores that answers shoppers on store chat, WhatsApp, Gmail and Telegram, recommends products, tracks orders and books appointments. Each plan includes a monthly allowance of AI replies.",
-      "ai_billing": "Per AI reply, not per conversation. Vosaire has told us that each answer the AI agent sends counts as one reply, so a conversation usually uses more than one. Vosaire also told us that when a store reaches its limit, the AI stops replying until the 1st of the next month or until the store upgrades, there are no overage charges, and Vosaire emails the store owner before and when the limit is reached. These usage and limit details are not stated on the Shopify App Store listing.",
+      "summary": "AI agent and helpdesk for Shopify stores that answers shoppers on store chat, WhatsApp, Gmail and Telegram, recommends products, tracks orders and books appointments. According to Vosaire's team, the AI hands a chat to the store's team when a shopper asks for a person, and a store can add up to 20 team members at no extra cost. Each plan includes a monthly allowance of AI replies.",
+      "ai_billing": "Per AI reply, not per conversation. Vosaire has told us that each answer the AI agent sends counts as one reply, so a conversation usually uses more than one. Vosaire also told us that when a store reaches its limit, the AI stops replying until the 1st of the next month or until the store upgrades, there are no overage charges, and Vosaire emails the store owner before and when the limit is reached. These usage and limit details are not stated on the Shopify App Store listing. Vosaire's team also told us that replies written by the store's team don't use AI replies, and neither do order updates, back-in-stock messages or cart reminders. There are no seat fees. Meta charges its own WhatsApp fees directly to the store. Unused AI replies don't carry over, and the count resets on the 1st of each month. Pro, with 15,000 AI replies, is Vosaire's largest Shopify plan today.",
       "plans": [
         {
           "name": "Free",
@@ -1299,12 +1299,9 @@
       "site_url": "https://vosaire.com",
       "shopify_url": "https://apps.shopify.com/vosaire-ai-chatbot",
       "unconfirmed": [
-        "The Shopify App Store listing does not publish how many AI replies a typical conversation uses. Our estimate assumes 2 AI replies for every conversation.",
-        "Not stated on the Shopify App Store listing: whether proactive messages, such as order updates, back-in-stock updates and abandoned cart recovery, use AI replies. Our estimates do not add any.",
-        "Not stated on the Shopify App Store listing: whether there are extra fees for user seats or WhatsApp messages beyond the plan price. Our estimates include the plan price only.",
-        "Not stated on the Shopify App Store listing: whether unused AI replies carry over, and the price for more than 15,000 AI replies a month."
+        "The Shopify App Store listing does not publish how many AI replies a typical conversation uses. Our estimate assumes 2 AI replies for every conversation."
       ],
-      "notes": "Listing requested by Vosaire's team. Vosaire is not an affiliate. We read every Vosaire price on its Shopify App Store listing, https://apps.shopify.com/vosaire-ai-chatbot. This page covers the Shopify app only; prices for Vosaire's separate website version are not used. Vosaire told us each AI answer counts as one reply and a conversation usually uses more than one. We therefore assume 2 AI replies for every conversation at all three store sizes: 200 conversations = 400 AI replies, 1,000 = 2,000 and 4,000 = 8,000. This is our planning assumption, not a published Vosaire average, and it does not depend on the calculator's AI resolution percentage. The calculator picks the cheapest plan whose monthly allowance covers that number. If your chats use more or fewer replies, your cost can differ. Estimates use USD monthly billing and the plan price only. Yearly prices are $150, $490 and $1,990 a year; Shopify doesn't publish monthly equivalents, so the annual per-month column is left blank. Paid plans start with a 14-day free trial. Shopify's listing also says recurring and usage-based charges are billed every 30 days.",
+      "notes": "Listing requested by Vosaire's team. Vosaire is not an affiliate. We read every Vosaire price on its Shopify App Store listing, https://apps.shopify.com/vosaire-ai-chatbot. This page covers the Shopify app only; prices for Vosaire's separate website version are not used. Vosaire told us each AI answer counts as one reply and a conversation usually uses more than one. We therefore assume 2 AI replies for every conversation at all three store sizes: 200 conversations = 400 AI replies, 1,000 = 2,000 and 4,000 = 8,000. This is our planning assumption, not a published Vosaire average, and it does not depend on the calculator's AI resolution percentage. The calculator picks the cheapest plan whose monthly allowance covers that number. If your chats use more or fewer replies, your cost can differ. Estimates use USD monthly billing and the plan price only. According to Vosaire's team, there are no seat fees, and proactive messages don't use AI replies. Meta's separate WhatsApp fees are excluded from our estimates. Yearly prices are $150, $490 and $1,990 a year; Shopify doesn't publish monthly equivalents, so the annual per-month column is left blank. Paid plans start with a 14-day free trial. Shopify's listing also says recurring and usage-based charges are billed every 30 days.",
       "sources": [
         [
           "Vosaire on Shopify App Store",
@@ -1313,7 +1310,7 @@
       ],
       "checked": "2027-01-02",
       "affiliate_url": null,
-      "ai_short": "Per AI reply (flat plan allowances; we assume 2 AI replies per conversation)"
+      "ai_short": "Per AI reply (flat plan allowances, no seat fees; we assume 2 AI replies per conversation; Meta WhatsApp fees excluded)"
     }
   ],
   "changelog": [

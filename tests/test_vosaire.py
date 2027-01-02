@@ -84,6 +84,32 @@ class VosaireTests(unittest.TestCase):
         self.assertIn('Update, 2 Jan 2027:', essay)
         self.assertIn("Listing requested by Vosaire's team", essay)
 
+    def test_helpdesk_details_from_vosaire_team(self):
+        details = [
+            'According to Vosaire\'s team, Vosaire also works as a helpdesk.',
+            'the AI hands the chat to the store\'s team',
+            'shared inbox or from a link in their email',
+            'up to 20 team members at no extra cost',
+            'replies written by the team don\'t use AI replies',
+            'Vosaire charges no seat fees',
+            'Meta charges its own WhatsApp fees directly to the store',
+            'Order updates, back-in-stock messages and cart reminders don\'t use AI replies',
+            'Unused AI replies don\'t carry over',
+            'The count resets on the 1st of each month',
+            'Pro, with 15,000 AI replies, is Vosaire\'s largest Shopify plan today',
+        ]
+        for name in ('vosaire-pricing.html', 'gorgias-vs-vosaire-pricing.html'):
+            page = self.read(name)
+            for detail in details:
+                self.assertIn(detail, page, name)
+        comp = self.read('gorgias-vs-vosaire-pricing.html')
+        self.assertIn('Vosaire is also a helpdesk', comp)
+        self.assertEqual(len(self.app['unconfirmed']), 1)
+        self.assertNotIn('Not stated on the Shopify App Store listing', self.read('vosaire-pricing.html'))
+        above = MODELS['vosaire'](self.app['params'], 7501, 1, 0)
+        self.assertIsNone(above['total'])
+        self.assertIn('largest Shopify plan today', above['math'][0])
+
     def test_browser_calculator(self):
         script = r"""
 const fs=require('fs'),vm=require('vm'),assert=require('assert');
