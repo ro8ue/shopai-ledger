@@ -1235,9 +1235,97 @@
       "checked": "2026-12-30",
       "affiliate_url": null,
       "ai_short": "Per AI reply (1 credit), plus 1 credit per AI action or image; we count 1 AI reply per conversation"
+    },
+    {
+      "slug": "vosaire",
+      "name": "Vosaire",
+      "type": "AI chatbot + helpdesk (store chat, WhatsApp, email)",
+      "model": "vosaire",
+      "summary": "AI agent for Shopify stores that answers shoppers on store chat, WhatsApp, Gmail and Telegram, recommends products, tracks orders and books appointments. Each plan includes a monthly allowance of AI replies.",
+      "ai_billing": "Per AI reply, not per conversation. Vosaire has told us that each answer the AI agent sends counts as one reply, so a conversation usually uses more than one. Vosaire also told us that when a store reaches its limit, the AI stops replying until the 1st of the next month or until the store upgrades, there are no overage charges, and Vosaire emails the store owner before and when the limit is reached. These usage and limit details are not stated on the Shopify App Store listing.",
+      "plans": [
+        {
+          "name": "Free",
+          "monthly": 0,
+          "annual": null,
+          "includes": "100 AI replies/mo, store chat with product cards, order tracking in the chat, WhatsApp AI agent and Telegram, 10 bookings/mo, WhatsApp order updates and voice notes, lead capture and contact form; trains on up to 250 products"
+        },
+        {
+          "name": "Starter",
+          "monthly": 15,
+          "annual": null,
+          "includes": "1,000 AI replies/mo; everything in Free, plus your whole catalog, unlimited bookings, use from ChatGPT and Claude, WhatsApp voice replies, 60 days of analytics and email support; $150/year; 14-day free trial"
+        },
+        {
+          "name": "Growth",
+          "monthly": 49,
+          "annual": null,
+          "includes": "5,000 AI replies/mo; everything in Starter, plus Gmail or any email inbox, learning your team's writing style, remembering returning customers, live stock checks and sales reports, WhatsApp templates and results, and removing Vosaire branding; $490/year; 14-day free trial"
+        },
+        {
+          "name": "Pro",
+          "monthly": 199,
+          "annual": null,
+          "includes": "15,000 AI replies/mo; everything in Growth, plus checkout links and discount codes, up to 5 WhatsApp numbers, WhatsApp cart and stock messages, abandoned cart recovery emails, shopper topics and sales insights, and a dedicated AI consultant; $1,990/year; 14-day free trial"
+        }
+      ],
+      "params": {
+        "replies_per_chat": 2,
+        "plans": [
+          [
+            "Free",
+            0,
+            100
+          ],
+          [
+            "Starter",
+            15,
+            1000
+          ],
+          [
+            "Growth",
+            49,
+            5000
+          ],
+          [
+            "Pro",
+            199,
+            15000
+          ]
+        ]
+      },
+      "free_alt": "Vosaire's own Free plan covers 100 AI replies a month; Shopify Inbox is free for basic chat.",
+      "pricing_url": "https://apps.shopify.com/vosaire-ai-chatbot",
+      "site_url": "https://vosaire.com",
+      "shopify_url": "https://apps.shopify.com/vosaire-ai-chatbot",
+      "unconfirmed": [
+        "The Shopify App Store listing does not publish how many AI replies a typical conversation uses. Our estimate assumes 2 AI replies for every conversation.",
+        "Not stated on the Shopify App Store listing: whether proactive messages, such as order updates, back-in-stock updates and abandoned cart recovery, use AI replies. Our estimates do not add any.",
+        "Not stated on the Shopify App Store listing: whether there are extra fees for user seats or WhatsApp messages beyond the plan price. Our estimates include the plan price only.",
+        "Not stated on the Shopify App Store listing: whether unused AI replies carry over, and the price for more than 15,000 AI replies a month."
+      ],
+      "notes": "Listing requested by Vosaire's team. Vosaire is not an affiliate. We read every Vosaire price on its Shopify App Store listing, https://apps.shopify.com/vosaire-ai-chatbot. This page covers the Shopify app only; prices for Vosaire's separate website version are not used. Vosaire told us each AI answer counts as one reply and a conversation usually uses more than one. We therefore assume 2 AI replies for every conversation at all three store sizes: 200 conversations = 400 AI replies, 1,000 = 2,000 and 4,000 = 8,000. This is our planning assumption, not a published Vosaire average, and it does not depend on the calculator's AI resolution percentage. The calculator picks the cheapest plan whose monthly allowance covers that number. If your chats use more or fewer replies, your cost can differ. Estimates use USD monthly billing and the plan price only. Yearly prices are $150, $490 and $1,990 a year; Shopify doesn't publish monthly equivalents, so the annual per-month column is left blank. Paid plans start with a 14-day free trial. Shopify's listing also says recurring and usage-based charges are billed every 30 days.",
+      "sources": [
+        [
+          "Vosaire on Shopify App Store",
+          "https://apps.shopify.com/vosaire-ai-chatbot"
+        ]
+      ],
+      "checked": "2027-01-02",
+      "affiliate_url": null,
+      "ai_short": "Per AI reply (flat plan allowances; we assume 2 AI replies per conversation)"
     }
   ],
   "changelog": [
+    {
+      "date": "2027-01-02",
+      "title": "New support app: Vosaire",
+      "items": [
+        "Added Vosaire, an AI chatbot and helpdesk for Shopify. Shopify App Store monthly plans: Free $0 (100 AI replies), Starter $15 (1,000), Growth $49 (5,000) and Pro $199 (15,000). Yearly billing: $150, $490 and $1,990 a year.",
+        "Assuming 2 AI replies for every conversation: small store 400 AI replies, Starter $15; medium store 2,000 AI replies, Growth $49; large store 8,000 AI replies, Pro $199. Listing requested by Vosaire's team. Source: https://apps.shopify.com/vosaire-ai-chatbot, checked 2 Jan 2027.",
+        "The homepage now counts 33 apps we track."
+      ]
+    },
     {
       "date": "2026-12-30",
       "title": "New support app: Spur",

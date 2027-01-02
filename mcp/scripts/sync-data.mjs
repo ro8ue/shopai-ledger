@@ -46,7 +46,7 @@ function strip(a, category) {
     disclosure: null, // affiliate_url is deliberately NOT bundled
   };
   if (a.affiliate_url) { affiliate.push(a.slug); o.disclosure = "affiliate"; }
-  if (a.slug === "spur") { o.disclosure = "team_requested"; }
+  if (a.slug === "spur" || a.slug === "vosaire") { o.disclosure = "team_requested"; }
   else if (/Listing requested by|requested by .*founder|at the request of/i.test(a.notes || "")) { founderRequested.push(a.slug); o.disclosure = "founder_requested"; }
   return o;
 }
@@ -140,7 +140,7 @@ const expectAff = ["gorgias", "searchanise", "omnisend"].sort().join(","), expec
 if (affiliate.sort().join(",") !== expectAff) console.warn("WARN: affiliate set in data is " + affiliate + " (expected " + expectAff + "), review disclosure text in lib/format.mjs");
 if (founderRequested.sort().join(",") !== expectFounder) console.warn("WARN: founder-requested set is " + founderRequested + " (expected " + expectFounder + ")");
 const count = Object.keys(out.apps).length;
-if (count !== 32) console.warn("WARN: expected 32 tracked apps, found " + count);
+if (count !== 33) console.warn("WARN: expected 33 tracked apps, found " + count);
 for (const [slug, a] of Object.entries(out.apps)) if (!a.stillprice_url) console.warn("WARN: no Stillprice page in sitemap for " + slug);
 
 out.sizes.support = apps.site.sizes.map((s) => ({ key: s.key, label: s.label, monthly_conversations: s.conv, seats: s.seats, ai_resolved_conversations: Math.floor(s.conv * apps.site.ai_rate) }));

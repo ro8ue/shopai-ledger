@@ -70,6 +70,7 @@ export const DISCLOSURE_TEXT = {
 };
 export function disclosureFor(app) {
   if (app.disclosure === "team_requested" && app.slug === "spur") return "Listing disclosure: listing requested by Spur's team. It is not an affiliate. Stillprice checked every number on the vendor's official pricing pages itself.";
+  if (app.disclosure === "team_requested" && app.slug === "vosaire") return "Listing disclosure: Listing requested by Vosaire's team. It is not an affiliate. Stillprice checked every number on the vendor's official pricing pages itself.";
   return app.disclosure ? DISCLOSURE_TEXT[app.disclosure] : null;
  }
 

@@ -39,7 +39,7 @@ await t("GET discovery/health describes the server and its 3 tools", async () =>
   const res = await fetch(URL_); const j = await res.json();
   assert.equal(res.status, 200); assert.equal(j.status, "ok"); assert.equal(j.name, "stillprice");
   assert.deepEqual(j.tools.map((x) => x.name).sort(), ["compare_shopify_apps", "estimate_app_cost", "get_recent_price_moves"]);
-  assert.equal(j.data.apps, 32); assert.equal(j.authentication, "none");
+  assert.equal(j.data.apps, 33); assert.equal(j.authentication, "none");
   const root = await fetch(URL_.replace("/api/mcp", "/")); assert.equal(root.status, 200);
   const hz = await fetch(URL_.replace("/api/mcp", "/healthz")); assert.equal(await hz.text(), "ok\n");
 });
@@ -55,7 +55,7 @@ await t("GET /api/mcp with Accept */* (curl), application/json, no Accept or ?fo
   ]) {
     const res = await fetch(url, { headers, redirect: "manual" }); assert.equal(res.status, 200, label);
     assert.match(res.headers.get("content-type"), /application\/json/, label); assert.match(res.headers.get("vary"), /accept/i, label);
-    const j = await res.json(); assert.equal(j.status, "ok", label); assert.equal(j.tools.length, 3, label); assert.equal(j.data.apps, 32, label);
+    const j = await res.json(); assert.equal(j.status, "ok", label); assert.equal(j.tools.length, 3, label); assert.equal(j.data.apps, 33, label);
   }
 });
 await t("GET /api/mcp with Accept text/html,application/xhtml+xml (a browser) gets 302 to /mcp; POST is untouched", async () => {
@@ -198,7 +198,7 @@ await t("Support math off the sample sizes: Gorgias 2,500 conv / 0% AI; Zendesk 
 });
 await t("Category ranking for support is sorted cheapest-first with not-public apps last", async () => {
   const r = await call("estimate_app_cost", { category: "support", monthly_conversations: 1000, seats: 2 });
-  const e = r.structuredContent.estimates; assert.equal(e.length, 17);
+  const e = r.structuredContent.estimates; assert.equal(e.length, 18);
   const priced = e.filter((x) => x.estimated_monthly_usd !== null).map((x) => x.estimated_monthly_usd);
   assert.deepEqual([...priced].sort((a, b) => a - b), priced);
   assert.equal(e[e.length - 1].estimated_monthly_usd, null); assert.equal(est(r, "siena-ai").status, "not_public");
@@ -291,17 +291,35 @@ await t("Spur estimates = $39 / $51 / $132 from Spur's website, with its own lis
   const e = await call("estimate_app_cost", { app: "Spur", monthly_conversations: 1000, seats: 2 });
   assert.equal(est(e, "spur").estimated_monthly_usd, 51);
 });
+await t("Vosaire estimates = $15 / $49 / $199 from its Shopify listing, with its own listing disclosure", async () => {
+  const a = DATA.apps.vosaire;
+  assert.deepEqual(sampleBills(a).map((b) => b.total), [15, 49, 199]);
+  assert.deepEqual(a.sources.map((s) => s[1]), ["https://apps.shopify.com/vosaire-ai-chatbot"]);
+  assert.equal(a.official_pricing_url, "https://apps.shopify.com/vosaire-ai-chatbot");
+  assert.equal(a.params.replies_per_chat, 2);
+  for (const [c, want] of [[50, 0], [51, 15], [500, 15], [501, 49], [2500, 49], [2501, 199], [7500, 199], [7501, null]]) {
+    assert.equal(supportBill(a, c, 1, 0).total, want);
+  }
+  const r = await call("compare_shopify_apps", { apps: ["Gorgias", "Vosaire"] });
+  const out = JSON.stringify(r.structuredContent);
+  assert.ok(out.includes("Listing requested by Vosaire's team"));
+  assert.ok(/affiliate/i.test(out));
+  assert.equal(out.includes("Spur's team"), false);
+  assert.equal(out.includes("Emailwish's team"), false);
+  const e = await call("estimate_app_cost", { app: "Vosaire", monthly_conversations: 1000, seats: 2 });
+  assert.equal(est(e, "vosaire").estimated_monthly_usd, 49);
+});
 console.log("Data integrity and parity with Stillprice's Python models");
-await t("bundle: 32 apps (17 support / 11 search / 4 email), every app has a Stillprice page, no affiliate URLs", async () => {
-  assert.equal(APPS.length, 32);
-  const c = {}; for (const a of APPS) c[a.category] = (c[a.category] || 0) + 1; assert.deepEqual(c, { support: 17, search_recs: 11, email_sms: 4 });
+await t("bundle: 33 apps (18 support / 11 search / 4 email), every app has a Stillprice page, no affiliate URLs", async () => {
+  assert.equal(APPS.length, 33);
+  const c = {}; for (const a of APPS) c[a.category] = (c[a.category] || 0) + 1; assert.deepEqual(c, { support: 18, search_recs: 11, email_sms: 4 });
   for (const a of APPS) { assert.match(a.stillprice_url, /^https:\/\/stillprice\.com\/[a-z0-9-]+-pricing$/, a.slug); assert.ok(a.checked, a.slug + " checked date"); }
   assert.equal(JSON.stringify(DATA).includes("affiliate_url"), false); assert.equal(JSON.stringify(DATA).includes("partner."), false); assert.equal(JSON.stringify(DATA).includes("your.omnisend.com"), false, "affiliate URL must never be served");
   assert.deepEqual(APPS.filter((a) => a.disclosure === "affiliate").map((a) => a.slug).sort(), ["gorgias", "omnisend", "searchanise"]);
   assert.deepEqual(APPS.filter((a) => a.disclosure === "founder_requested").map((a) => a.slug).sort(), ["aide", "dori", "merrows"]);
-  assert.deepEqual(APPS.filter((a) => a.disclosure === "team_requested").map((a) => a.slug).sort(), ["emailwish", "spur"]);
+  assert.deepEqual(APPS.filter((a) => a.disclosure === "team_requested").map((a) => a.slug).sort(), ["emailwish", "spur", "vosaire"]);
 });
-await t("all 32 apps x 3 sample stores: JS engine == Stillprice's Python models (exact totals and plans)", async () => {
+await t("all 33 apps x 3 sample stores: JS engine == Stillprice's Python models (exact totals and plans)", async () => {
   let n = 0;
   for (const a of APPS) {
     const mine = sampleBills(a);
@@ -316,7 +334,7 @@ await t("all 32 apps x 3 sample stores: JS engine == Stillprice's Python models 
       mine.forEach((b, i) => { assert.equal(b.total, ref[i].total, a.slug + " " + i); assert.equal(b.plan, ref[i].plan); assert.deepEqual(b.math, ref[i].math, a.slug + " " + i + " math text"); n++; });
     }
   }
-  assert.equal(n, 96);
+  assert.equal(n, 99);
 });
 await t("support grid: " + REF.grid.support.length + " (conversations, seats, AI%) points match the Python models", async () => {
   for (const g of REF.grid.support) {
