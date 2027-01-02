@@ -306,6 +306,10 @@ await t("Vosaire estimates = $15 / $49 / $199 from its Shopify listing, with its
   assert.ok(/affiliate/i.test(out));
   assert.equal(out.includes("Spur's team"), false);
   assert.equal(out.includes("Emailwish's team"), false);
+  for (const detail of ["Vosaire's team", "helpdesk", "up to 20 team members", "no seat fees", "Meta charges its own WhatsApp fees", "don't carry over", "largest Shopify plan today"]) {
+    assert.ok(out.includes(detail), detail);
+  }
+  assert.equal(a.unconfirmed.length, 1);
   const e = await call("estimate_app_cost", { app: "Vosaire", monthly_conversations: 1000, seats: 2 });
   assert.equal(est(e, "vosaire").estimated_monthly_usd, 49);
 });

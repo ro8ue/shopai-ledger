@@ -139,10 +139,10 @@ const SUPPORT = {
     const lead = n(conv) + " conversations × " + ratio + " AI replies per conversation (Stillprice assumption for every conversation) = " + n(replies) + " AI replies";
     for (const [name, price, included] of p.plans) {
       if (replies <= included) return { total: price, plan: name, math: [lead,
-        n(replies) + " AI replies fits " + name + " (" + n(included) + " AI replies/mo included) → " + m(price) + "/mo (monthly billing, plan price only)"] };
+        n(replies) + " AI replies fits " + name + " (" + n(included) + " AI replies/mo included) → " + m(price) + "/mo (monthly billing, plan price only, no seat fees; excludes Meta's WhatsApp fees)"] };
     }
     const top = p.plans[p.plans.length - 1];
-    return { total: null, plan: "Above published plans", math: [lead + ", above " + top[0] + " (" + n(top[2]) + " AI replies/mo). Price not confirmed, check site."] };
+    return { total: null, plan: "Above published plans", math: [lead + ", above " + top[0] + " (" + n(top[2]) + " AI replies/mo). According to Vosaire's team, Pro is Vosaire's largest Shopify plan today."] };
   },
   merrows(p, conv) {
     const credits = conv, opts = [];

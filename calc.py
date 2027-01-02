@@ -213,8 +213,8 @@ def vosaire(p, conv, seats, ai):
     for name, price, included in p["plans"]:
         if replies <= included:
             return dict(total=price, plan=name, math=[lead,
-                f"{r_txt} AI replies fits {name} ({included:,} AI replies/mo included) → {m(price)}/mo (monthly billing, plan price only)"])
+                f"{r_txt} AI replies fits {name} ({included:,} AI replies/mo included) → {m(price)}/mo (monthly billing, plan price only, no seat fees; excludes Meta's WhatsApp fees)"])
     top = p["plans"][-1]
     return dict(total=None, plan="Above published plans", math=[
-        f"{lead}, above {top[0]} ({top[2]:,} AI replies/mo). Price not confirmed, check site."])
+        f"{lead}, above {top[0]} ({top[2]:,} AI replies/mo). According to Vosaire's team, Pro is Vosaire's largest Shopify plan today."])
 MODELS["vosaire"] = vosaire

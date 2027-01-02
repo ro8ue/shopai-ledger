@@ -86,6 +86,7 @@ export function mechanicsFor(app) {
 }
 export function caveatsFor(app) {
   const c = [];
+  if (app.slug === "vosaire") c.push("Vosaire also works as a helpdesk. According to Vosaire's team, when a shopper asks for a person, the AI hands the chat to the store's team, who reply from a shared inbox or from a link in their email. A store can add up to 20 team members at no extra cost, and replies written by the team don't use AI replies. There are no seat fees. Meta charges its own WhatsApp fees directly to the store. Order updates, back-in-stock messages and cart reminders don't use AI replies. Unused AI replies don't carry over; the count resets on the 1st of each month. Pro, with 15,000 AI replies, is Vosaire's largest Shopify plan today.");
   if (app.notes) c.push(app.notes);
   if (app.unconfirmed && app.unconfirmed.length) c.push("Not fully confirmed: " + app.unconfirmed.join("; "));
   if (app.free_alt) c.push("Free alternative: " + app.free_alt);

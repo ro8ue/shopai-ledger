@@ -96,7 +96,7 @@ Last updated: 2026-12-21
 ## AI Support Apps (Small 200 / Medium 1,000 / Large 4,000 conv/mo, 50% AI)
 - [Shopify Inbox](https://stillprice.com/shopify-inbox-pricing): Small $0, Medium $0, Large $0 (checked 2026-12-21)
 - [Aide](https://stillprice.com/aide-pricing): Small $39, Medium $39, Large $149 (checked 2026-12-21)
-- [Vosaire](https://stillprice.com/vosaire-pricing): Small $15, Medium $49, Large $199 (checked 2027-01-02) Listing requested by Vosaire's team. Vosaire is not an affiliate. Assumes 2 AI replies for every conversation.
+- [Vosaire](https://stillprice.com/vosaire-pricing): Small $15, Medium $49, Large $199 (checked 2027-01-02) Listing requested by Vosaire's team. Vosaire is not an affiliate. Assumes 2 AI replies for every conversation. According to Vosaire's team, Vosaire also works as a helpdesk with up to 20 team members at no extra cost and no seat fees; Meta's WhatsApp fees are separate.
 - [Spur](https://stillprice.com/spur-pricing): Small $39, Medium $51, Large $132 (checked 2026-12-30) Listing requested by Spur's team. Spur is not an affiliate.
 - [HelpCenter: AI Helpdesk & Chat](https://stillprice.com/helpcenter-pricing): Small $40, Medium $70, Large $320 (checked 2026-12-21)
 - [Dori](https://stillprice.com/dori-pricing): Small $29, Medium $89, Large $429 (checked 2026-12-29)
